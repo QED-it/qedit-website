@@ -33,7 +33,6 @@ const Footer = () => {
             <ul className="space-y-3">
               <li><Link href="/zsa-hub/" className="text-gray-400 hover:text-white">Zcash Shielded Assets</Link></li>
               <li><Link href="https://zkproof.org/" className="text-gray-400 hover:text-white">ZKProof Standards</Link></li>
-              <li><Link href="/news/" className="text-gray-400 hover:text-white">News</Link></li>
             </ul>
           </div>
           

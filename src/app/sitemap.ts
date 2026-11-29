@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { getServiceSlugs, getServiceWorks } from '@/lib/services'
+import { getPosts } from '@/lib/blog'
 import fs from 'fs'
 import path from 'path'
 
@@ -104,6 +105,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+    })),
+
+    // Blog posts (/blog/<slug>/)
+    ...getPosts().map((post) => ({
+      url: url(baseUrl, `/blog/${post.slug}`),
+      lastModified: new Date(post.date),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
   ]
 }

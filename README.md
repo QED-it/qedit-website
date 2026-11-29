@@ -41,6 +41,7 @@ src/
 ├── app/                    # Next.js app directory
 ├── components/            # Reusable React components
 ├── content/              # Markdown content files
+│   ├── blog/            # Blog posts
 │   ├── pages/           # Static page content
 │   └── services/        # Service pages and case studies
 ├── lib/                 # Utility functions
@@ -52,6 +53,7 @@ src/
 The website uses Markdown files for content management. Content is organized into several categories:
 
 - **Pages**: Static page content in `src/content/pages/`
+- **Blog**: Posts in `src/content/blog/<slug>.md`, served at `/blog/<slug>/`. Front matter: `title`, `description`, `date`, `authors`, optional `image`. Callouts (`:::info`, `:::warning`, ...) and KaTeX maths (`$...$`, `$$...$$`) are supported. Images go in `public/images/blog/<slug>/`.
 - **Services**: Service pages and case studies in `src/content/services/`
 
 Each Markdown file includes frontmatter for metadata and content organization.

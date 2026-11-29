@@ -11,13 +11,15 @@ type WorkCardData = {
 export default function WorkCard({
   service,
   work,
+  href,
 }: {
-  service: string;
+  service?: string;
   work: WorkCardData;
+  href?: string;
 }) {
   return (
     <Link
-      href={`/services/${service}/${work.slug}`}
+      href={href ?? `/services/${service}/${work.slug}`}
       className="group block bg-white p-6 rounded-xl border border-gray-200 hover:border-[#38b1df] transition-colors"
     >
       {work.context && (

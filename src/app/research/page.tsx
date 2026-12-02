@@ -6,7 +6,7 @@ import { OG_DEFAULTS, TWITTER_DEFAULTS } from '@/lib/seo';
 
 export default function Research() {
   const { data } = getMarkdownData<ResearchPageContent>('pages', 'research.md');
-  const { hero, expertise, zkproof, ecosystems, darpa, closing } = data;
+  const { hero, expertise, zkproof, initiatives, ecosystems, darpa, closing } = data;
 
   return (
     <>
@@ -85,6 +85,44 @@ export default function Research() {
         </div>
       </section>
 
+      {/* Initiatives */}
+      <section className="bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <p className="text-sm uppercase tracking-widest text-[#38b1df] font-medium mb-3">
+            {initiatives.eyebrow}
+          </p>
+          <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 mb-3">
+            {initiatives.title}
+          </h2>
+          {initiatives.subtitle && (
+            <p className="text-xl text-gray-600 max-w-3xl mb-12">
+              {initiatives.subtitle}
+            </p>
+          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {initiatives.items.map((item) => (
+              <div
+                key={item.name}
+                className="p-8 rounded-xl border border-gray-200 flex flex-col"
+              >
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                  {item.name}
+                </h3>
+                <p className="text-gray-600 mb-6 flex-1">{item.description}</p>
+                <a
+                  href={item.linkHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#38b1df] font-medium hover:text-[#2c97c2] transition-colors"
+                >
+                  {item.linkText} →
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Ecosystems */}
       <section className="bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -153,7 +191,7 @@ export default function Research() {
 export const metadata = {
   title: 'Research - ZKProof, Zero-Knowledge & Applied Cryptography | QEDIT',
   description:
-    "QEDIT's cryptography research: co-founders of the ZKProof standardization effort, with R&D across Zcash, Solana, Ethereum, permissioned networks, and DARPA-funded zero-knowledge work. We bring academic cryptography to production in Rust.",
+    "QEDIT's cryptography research: co-founders of the ZKProof standardization effort, part of post-quantum and crypto agility initiatives, with R&D across Zcash, Solana, Ethereum, permissioned networks, and DARPA-funded zero-knowledge work. We bring academic cryptography to production in Rust.",
   alternates: {
     canonical: 'https://qed-it.com/research/',
   },

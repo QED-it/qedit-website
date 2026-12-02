@@ -178,6 +178,20 @@ export interface ResearchEcosystems {
   items: ResearchEcosystemItem[];
 }
 
+export interface ResearchInitiativeItem {
+  name: string;
+  description: string;
+  linkText: string;
+  linkHref: string;
+}
+
+export interface ResearchInitiatives {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  items: ResearchInitiativeItem[];
+}
+
 export interface ResearchClosing {
   title: string;
   subtitle?: string;
@@ -189,6 +203,7 @@ export interface ResearchPageContent {
   hero: ResearchHero;
   expertise: ResearchExpertise;
   zkproof: ResearchCallout;
+  initiatives: ResearchInitiatives;
   ecosystems: ResearchEcosystems;
   darpa: ResearchCallout;
   closing: ResearchClosing;

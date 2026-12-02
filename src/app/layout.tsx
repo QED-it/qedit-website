@@ -1,4 +1,4 @@
-import { Red_Hat_Text, Red_Hat_Display, Poppins } from 'next/font/google';
+import localFont from 'next/font/local';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CookieConsentBanner from '@/components/CookieConsent';
@@ -6,24 +6,25 @@ import { OG_DEFAULTS, TWITTER_DEFAULTS } from '@/lib/seo';
 import './globals.css';
 import 'katex/dist/katex.min.css';
 
-const redHatText = Red_Hat_Text({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+// Self-hosted (latin subset) so builds do not depend on Google Fonts
+const redHatText = localFont({
+  src: './fonts/red-hat-text-latin.woff2',
+  weight: '300 700',
   display: 'swap',
   fallback: ['sans-serif'],
 });
 
-const redHatDisplay = Red_Hat_Display({
-  subsets: ['latin'],
-  weight: ['700', '900'],
+const redHatDisplay = localFont({
+  src: './fonts/red-hat-display-latin.woff2',
+  weight: '700 900',
   display: 'swap',
   fallback: ['sans-serif'],
   variable: '--font-display',
 });
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['600'],
+const poppins = localFont({
+  src: './fonts/poppins-600-latin.woff2',
+  weight: '600',
   display: 'swap',
   fallback: ['sans-serif'],
   variable: '--font-accent',

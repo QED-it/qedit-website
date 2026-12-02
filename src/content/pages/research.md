@@ -22,6 +22,20 @@ zkproof:
   linkText: "Visit ZKProof.org"
   linkHref: "https://zkproof.org/"
 
+initiatives:
+  eyebrow: "Post-quantum and crypto agility"
+  title: "Part of the community tracking new attacks"
+  subtitle: "Advances in AI and quantum computing put pressure on the assumptions today's cryptography relies on. We take part in community efforts that follow these advances and help the ecosystem respond, and bring what we learn to the systems we build and run."
+  items:
+    - name: "Lattice Frontier"
+      description: "An invitation-only workshop hosted at MIT CSAIL and co-organized by ZKProof, bringing together cryptographers to assess progress in lattice cryptanalysis, from hardness estimates to AI-assisted and quantum attacks. QEDIT supports the initiative."
+      linkText: "Visit latticefrontier.org"
+      linkHref: "https://latticefrontier.org/"
+    - name: "Cryptography Incident Review Group (CIRG)"
+      description: "A group of cryptographers who review cryptanalytic advances and advise on disclosure, communication with affected parties, and planning for cryptographic resilience. QEDIT CEO Jonathan Rouach is among its members, serving in a personal capacity."
+      linkText: "Visit cirg.org"
+      linkHref: "https://cirg.org/"
+
 ecosystems:
   title: "Research across ecosystems"
   subtitle: "We've taken on R&D projects across public chains and bespoke permissioned networks."

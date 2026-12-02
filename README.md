@@ -43,7 +43,7 @@ src/
 ├── content/              # Markdown content files
 │   ├── blog/            # Blog posts
 │   ├── pages/           # Static page content
-│   └── press-releases/  # Press releases
+│   └── services/        # Service pages and case studies
 ├── lib/                 # Utility functions
 └── types/               # TypeScript type definitions
 ```
@@ -53,8 +53,8 @@ src/
 The website uses Markdown files for content management. Content is organized into several categories:
 
 - **Pages**: Static page content in `src/content/pages/`
-- **Blog Posts**: Blog articles in `src/content/blog/`
-- **Press Releases**: News and press releases in `src/content/press-releases/`
+- **Blog**: Posts in `src/content/blog/<slug>.md`, served at `/blog/<slug>/`. Front matter: `title`, `description`, `date`, `authors`, optional `image`. Callouts (`:::info`, `:::warning`, ...) and KaTeX maths (`$...$`, `$$...$$`) are supported. Images go in `public/images/blog/<slug>/`.
+- **Services**: Service pages and case studies in `src/content/services/`
 
 Each Markdown file includes frontmatter for metadata and content organization.
 

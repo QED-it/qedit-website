@@ -1,20 +1,10 @@
 import { MetadataRoute } from 'next'
-import { getMarkdownFiles } from '@/lib/markdown'
 import { getServiceSlugs, getServiceWorks } from '@/lib/services'
+import { getPosts } from '@/lib/blog'
 import fs from 'fs'
 import path from 'path'
 
 export const dynamic = 'force-static'
-
-interface BlogPost {
-  date: string;
-  priority?: boolean;
-}
-
-interface PressRelease {
-  date: string;
-  priority?: boolean;
-}
 
 // Deprecated pages: kept live but set to noindex and excluded from the sitemap.
 const EXCLUDED_ROUTES = new Set<string>([
@@ -34,11 +24,9 @@ const APP_ROUTE_PRIORITY: Record<string, number> = {
   '/zsa-hub': 0.9,      // flagship positioning
   '/research': 0.9,     // flagship positioning
   '/services': 0.9,     // services index
-  '/news': 0.7,         // press hub
   // low-value utility / deprecated index pages
   '/privacy-policy': 0.3,
   '/careers': 0.3,
-  '/blog': 0.3,
 }
 const DEFAULT_APP_PRIORITY = 0.7  // about, security, contact, partners, faq, ...
 
@@ -94,32 +82,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .map((w) => `/services/${service}/${w.slug}`)
   )
 
-  // Get all content
-  const blogPosts = getMarkdownFiles<BlogPost>('blog')
-  const pressReleases = getMarkdownFiles<PressRelease>('press-releases')
-
-  // Calculate total pages for blog and news pagination
-  const blogItemsPerPage = 9;
-  const newsItemsPerPage = 12;
-  const totalBlogPages = Math.ceil(blogPosts.length / blogItemsPerPage);
-  const totalNewsPages = Math.ceil(pressReleases.length / newsItemsPerPage);
-
-  // Generate blog pagination URLs
-  const blogPaginationUrls = Array.from({ length: totalBlogPages - 1 }, (_, i) => ({
-    url: url(baseUrl, `/blog/page/${i + 2}`),
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.4,
-  }));
-
-  // Generate news pagination URLs
-  const newsPaginationUrls = Array.from({ length: totalNewsPages - 1 }, (_, i) => ({
-    url: url(baseUrl, `/news/page/${i + 2}`),
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.4,
-  }));
-
   return [
     // Dynamic app routes — tiered via APP_ROUTE_PRIORITY, default 0.7
     ...appRoutes.map((route) => ({
@@ -145,26 +107,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })),
 
-    // Blog pagination pages
-    ...blogPaginationUrls,
-
-    // News pagination pages
-    ...newsPaginationUrls,
-
-    // Blog posts (legacy archive — kept indexed but low priority)
-    // NOTE: root-level URLs. If posts move under /blog/, change to:
-    //   url(baseUrl, `/blog/${post.fileName.replace(/\.md$/, '')}`)
-    ...blogPosts.map((post) => ({
-      url: url(baseUrl, `/${post.fileName.replace(/\.md$/, '')}`),
-      lastModified: new Date(post.data.date),
+    // Blog posts (/blog/<slug>/)
+    ...getPosts().map((post) => ({
+      url: url(baseUrl, `/blog/${post.slug}`),
+      lastModified: new Date(post.date),
       changeFrequency: 'monthly' as const,
-      priority: 0.3,
+      priority: 0.7,
     })),
-
-    // NOTE: press releases are deliberately NOT in the sitemap.
-    // The files in content/press-releases/ are card metadata only — there is no
-    // /news/<slug> route, and each card links straight out to `externalUrl`.
-    // Emitting them produced ~35 URLs that 404. Only /news/ and its pagination
-    // are real pages and belong in the sitemap.
   ]
 }

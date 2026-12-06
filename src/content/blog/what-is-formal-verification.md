@@ -1,7 +1,7 @@
 ---
 title: "What is formal verification? A primer for the age of AI"
 description: "What is formal verification, and how does it work? Proof assistants, type theory, what AI can and cannot automate, the usual gotchas, and tools like Lean and Rocq."
-date: "2026-12-01"
+date: "2026-11-25"
 authors: ["Antoine Rondelet"]
 ---
 
@@ -15,13 +15,19 @@ In this post, we go back to the basics. I will explain what formal verification 
 
 **Prerequisites.** Some programming experience is enough to follow along. Familiarity with basic logic (implication, "for all", "there exists") will help, and code examples are written in [Lean 4](https://lean-lang.org/), but no prior knowledge of Lean is assumed.
 
-## First things first: what is formal verification?
+## Formal verification vs testing
 
-**Formal verification is the use of machine-checked mathematical proofs to show that a program meets its specification for every possible input, not just the ones that were tested.** To see why this matters, let's start with testing.
+**Formal verification is the use of mathematically rigorous, machine-checked reasoning to show that a program meets its specification for every possible input, not just the ones that were tested.** To see why this matters, let's start with testing.
 
-In his manuscript ["Concern for Correctness as a Guiding Principle for Program Composition"](https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD288.html) Dijkstra famously observed that testing can show the presence of bugs, but never their absence. What this means is that however thorough a test suite may be, it only ever checks a sample of the possible inputs. For example, a function taking one 64-bit integer as input would need $2^{64}$ test cases to be fully tested, which is not practical. Hence, if a bug is triggered only by an input nobody thought to test, every test passes and the bug ships anyway.
+![A grid of possible inputs. Six inputs are tested and pass, while one untested input contains a bug that ships.](/images/blog/testing-vs-sample.png)
 
-Formal verification takes a different route from testing. Rather than running the program on examples, we *prove* that it behaves correctly on **all** inputs. Informally, a formal verification effort has four ingredients:
+In his manuscript ["Concern for Correctness as a Guiding Principle for Program Composition"](https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD288.html) Dijkstra famously observed that **testing can show the presence of bugs, but never their absence**. What this means is that however thorough a test suite may be, it only ever checks a sample of the possible inputs. For example, a function taking one 64-bit integer as input would need $2^{64}$ test cases to be fully tested, which is not practical. Hence, if a bug is triggered only by an input nobody thought to test, every test passes and the bug ships anyway.
+
+Formal verification takes a different route from testing. Rather than running the program on examples, we *prove* that it behaves correctly on **all** inputs.
+
+![The same grid of inputs, entirely covered by one proof: a specification, a proof and a kernel check that holds for every input.](/images/blog/formal-verification-all-inputs.png)
+
+Informally, a formal verification effort has four ingredients:
 
 1. **A model of the system.** A precise, mathematical description of what the program does. This may be the program itself (if it is written in a language with a formal semantics), or a model obtained by translating real code (e.g. Rust or C) into the language of a proof tool.
 2. **A specification.** A precise statement of what the program *should* do, e.g. "the output is sorted and is a permutation of the input", or "no execution of this circuit accepts a witness for a false statement".
@@ -30,9 +36,13 @@ Formal verification takes a different route from testing. Rather than running th
 
 The last point is what makes formal verification different from a pen-and-paper proof. A human reviewer can be tired, rushed, or convinced by a plausible-looking argument. A proof checker cannot.
 
+That said, formal verification does not replace testing; it complements it. A proof typically covers a slice of the system, e.g. the core logic of a library. Everything outside that slice (I/O, dependencies treated as black boxes, the tools that build the model, the compiler, the hardware) stays in the *trusted computing base* (TCB): the parts we trust rather than prove. Tests, fuzzing and audits exercise the system end to end, TCB included, which is exactly where they complement the proofs.
+
+![A code base where most functions are proved correct while some, such as I/O and a hash function kept as a black box, are trusted, along with the toolchain and platform beneath them. Tests and audits run end to end through the whole stack.](/images/blog/fv-and-testing-in-practice.png)
+
 Formal methods actually cover a spectrum of techniques, ranging from lightweight to heavyweight:
 
-- **Type systems.** Every time the Rust compiler accepts your code, it has (formally!) proved a property of your program, e.g. that no reference outlives the data it points to. The properties are simple, but the proofs are fully automatic.
+- **Type systems.** Every time the Rust compiler accepts your code, it has enforced a property of your program, e.g. that no reference outlives the data it points to. The properties are simple, but the checks are fully automatic.
 - **Model checking.** Exhaustively exploring the states of a (finite or bounded) model of the system, e.g. to find a deadlock in a distributed protocol.
 - **Automated deductive verification.** Annotating code with pre-conditions, post-conditions and invariants, and letting an SMT solver discharge the resulting proof obligations.
 - **Interactive theorem proving.** Writing the specification and the proof in a *proof assistant* (Lean, Rocq, Isabelle, etc.), where a human (or, increasingly, a machine) guides the proof and a small trusted kernel checks it.
@@ -65,9 +75,9 @@ Modern proof assistants go one step further and use *dependent types*, i.e. type
 
 ### Why does this all work?
 
-Here is the key insight: **checking a proof is type-checking a term**. Type-checking is a mechanical, decidable procedure that can be implemented in a small program, called the *kernel*. The kernel is the only part of the proof assistant that needs to be trusted. Everything else (the parser, the elaborator, the user interface, the automation, the AI writing the proof) can be buggy, clever, or adversarial: whatever it produces is re-checked by the kernel.
+Here is the key insight: **checking a proof is type-checking a term**. Type-checking is a mechanical procedure that can be implemented in a small program, called the *kernel*. The kernel is the only part of the proof assistant that needs to be trusted. Everything else (the parser, the [elaborator](https://inria.hal.science/hal-05706444/document), the user interface, the automation, the AI writing the proof) can be buggy, clever, or adversarial: whatever it produces is re-checked by the kernel.
 
-This design principle is sometimes called the *de Bruijn criterion*, and it is what makes proof assistants so well suited to automation. In practice, nobody writes proof terms by hand for real-world statements. Instead, we write *tactic* scripts, i.e. small programs that search for and build the proof term for us. Tactics can be as sophisticated as we like, precisely because we do not need to trust them.
+This design principle is sometimes called the [*de Bruijn criterion*](https://en.wikipedia.org/wiki/De_Bruijn_criterion), and it is what makes proof assistants so well suited to automation. In practice, nobody writes proof terms by hand for real-world statements. Instead, we write [*tactic*](https://lean-lang.org/theorem_proving_in_lean4/Tactics/) scripts, i.e. small programs that search for and build the proof term for us. Tactics can be as sophisticated as we like, precisely because we do not need to trust them.
 
 ## How formal verification works on real software
 
@@ -90,13 +100,13 @@ Real verification efforts are, of course, much larger. The proof of the [seL4](h
 
 ### Connecting proofs to real code
 
-The attentive reader will have noticed that `myMax` is written in Lean, not in the language the production system is written in. This is the crux of software verification: **the proof is about a *model*, and we need some assurance that the model faithfully captures the code we actually ship.** There are a few ways to get there:
+In the example above, `myMax` is written in Lean, not in the language the production system is written in. This is the crux of software verification: **the proof is about a *model*, and we need some assurance that the model faithfully captures the code we actually ship.** There are a few ways to get there:
 
 - **Write the code in the proof assistant**, prove it correct, and *extract* executable code from it (e.g. Rocq's extraction to OCaml, which is how CompCert is built).
 - **Write the code in a verification-aware language** (e.g. Dafny or F\*, which compile to mainstream languages, or Verus, which verifies annotated Rust directly).
 - **Translate existing code into the proof assistant.** For instance, [Charon](https://github.com/AeneasVerif/charon) and [Aeneas](https://github.com/AeneasVerif/aeneas) translate Rust into a pure, functional model in Lean, on which we can then state and prove properties. Similarly, [hax](https://github.com/cryspen/hax) translates Rust into backends such as F\* and Rocq.
 
-Each approach moves the trust boundary to a different place, which brings us to an important point: **a formal proof is only ever as good as the assumptions it rests on.** We will come back to this in the gotchas section.
+Translating the code with a tool, rather than writing the model by hand, keeps the model close to what the code actually does, and lets it be regenerated when the code changes. Each approach moves the trust boundary to a different place, which brings us to an important point: **a formal proof is only ever as good as the assumptions it rests on.** We will come back to this in the gotchas section.
 
 ## AI and formal verification: what can be automated (and what cannot)?
 
@@ -121,7 +131,7 @@ In [our formal verification work](/services/formal-verification/), the following
 Here is the catch. The kernel guarantees that the proof proves the theorem. **It says nothing about whether the theorem is the right one.** Hence, the parts of the work that are about *meaning* rather than *mechanics* still need expert humans:
 
 - **Writing the specification.** Deciding what "correct" means is a modelling and security question, not a proof-search problem. An AI asked to make a proof go through will happily prove a weaker statement, or exploit a loose specification. Researchers have observed exactly this kind of [*specification hacking*](https://arxiv.org/abs/2605.30914) when training models to generate verified programs.
-- **Choosing the model and the trust boundary.** What is abstracted away? Which libraries are axiomatised? Is the arithmetic modelled with unbounded integers or with 64-bit machine words? These choices determine what the final theorem actually means.
+- **Choosing the model and the trust boundary.** Every project builds on dependencies, so a line has to be drawn: what is modelled, and what is abstracted away as a black box? When verifying a Fiat-Shamir transform, for instance, is the hash function part of the model, or is it treated as a random oracle? Is the arithmetic modelled with unbounded integers or with 64-bit machine words? These choices determine what the final theorem actually means, and making them well takes domain expertise (e.g. in cryptography) as much as proof skills.
 - **Auditing assumptions.** Every axiom, every admitted lemma and every trusted external component needs to be reviewed by someone who understands its consequences (see below).
 - **Proof architecture.** For large developments, the hard part is designing the intermediate definitions and lemmas so that the proof is tractable and maintainable. Good abstractions are still a matter of taste and experience.
 - **Adversarial review of the output.** Models trained with reinforcement learning against a proof checker will find any loophole that makes the checker say "yes". For example, a [study of Lean benchmarks](https://arxiv.org/abs/2606.29493) found that DeepSeek-Prover-V2 claimed proofs that relied on a (since fixed) Lean bug which let an incomplete proof pass without the usual warning.
@@ -134,7 +144,7 @@ A proof checker gives an extremely strong guarantee, but a narrow one: *this* th
 
 ### 1. An unsound axiom proves everything
 
-Proof assistants let you postulate facts without proof using axioms. This is useful (e.g. to model a cryptographic assumption or an external library), but dangerous. If a set of axioms is inconsistent, i.e. if it allows you to derive `False`, then *every* statement becomes provable (this is the principle of explosion, *ex falso quodlibet*).
+Proof assistants let you postulate facts without proof using axioms. This is useful (e.g. to model a cryptographic assumption or an external library), but dangerous. If a set of axioms is inconsistent, i.e. if it allows you to derive `False`, then *every* statement becomes provable (this is the [principle of explosion](https://en.wikipedia.org/wiki/Principle_of_explosion), *ex falso quodlibet*).
 
 **Example.** Here is a blatantly wrong axiom, and a "proof" of any proposition whatsoever:
 
@@ -149,7 +159,7 @@ theorem anything (P : Prop) : P :=
 
 Nobody would write `oops` on purpose. The problem is that inconsistent axioms are rarely this obvious. Consider a verification project that models a hash function as `hash : ByteArray → UInt256` and, to simplify proofs, assumes it is injective (i.e. collision-free). This sounds like a reasonable model of collision resistance, but it is *false*: there are more byte arrays than 256-bit values, so by the pigeonhole principle collisions must exist. From such an axiom, one can derive `False`, and from `False`, anything. Every theorem that depends on this axiom becomes meaningless, yet everything still compiles and the proof checker happily accepts it.
 
-The same applies to the foundations themselves: naively assuming that `Type` is a member of itself, for instance, leads to a paradox (Girard's paradox) and an inconsistent system. Hence:
+The same applies to the foundations themselves: naively assuming that `Type` is a member of itself, for instance, leads to a paradox ([Girard's paradox](https://en.wikipedia.org/wiki/System_U#Girard's_paradox)) and an inconsistent system. Hence:
 
 - Keep axioms to an absolute minimum, and review each one as you would review a security-critical line of code.
 - Model cryptographic assumptions *computationally* or as explicit hypotheses of the theorems that need them, rather than as global axioms that "cannot fail".
@@ -165,19 +175,21 @@ When proofs are produced by AI, it is good practice to check them with tooling t
 
 This is the most common and the most insidious failure. A few classic variants:
 
-- **Vacuous hypotheses.** A theorem of the form "if $H$ then $P$" is trivially true when $H$ can never hold. If a hypothesis is accidentally contradictory (e.g. requiring a natural number to be negative), the theorem proves nothing.
+- **Vacuous hypotheses.** A theorem of the form "if $H$ then $P$" is [trivially true](https://en.wikipedia.org/wiki/Vacuous_truth) when $H$ can never hold. If a hypothesis is accidentally contradictory (e.g. requiring a natural number to be negative), the theorem proves nothing.
 - **A specification that is too weak.** "The function returns a sorted list" is satisfied by a function that always returns the empty list. The specification must also say that the output is a permutation of the input.
-- **A specification that is subtly different.** E.g. proving a property about unbounded integers when the code uses 64-bit arithmetic, or proving that a circuit is *complete* when the security-critical property is that it is *sound*.
+- **A specification that is subtly different.** E.g. proving a property about unbounded integers when the code uses 64-bit arithmetic, or proving that a zero-knowledge proof system is *complete* when the security-critical property is that it is *sound*.
 
 Some useful sanity checks: prove that the hypotheses are satisfiable (exhibit an example), prove the specification fails on known-bad implementations, and have someone who did not write the proof read the statement (and only the statement) carefully.
 
 ### 4. The gap between the model and the code
 
-A theorem about a model is a theorem about the code **only if the model is faithful.** Translation tools may not support every language feature, may model some library functions as opaque axioms, or may themselves have bugs. Beyond the model, there is the compiler, the runtime, the hardware, and side-channels (e.g. timing), which most functional correctness proofs simply do not talk about. None of this makes verification less valuable, but it means a serious verification report should state **precisely** what is trusted, what is modelled, and what is out of scope.
+A theorem about a model is a theorem about the code **only if the model is faithful.** Translation tools may not support every language feature, may model some library functions as opaque axioms, or may themselves have bugs. Beyond the model, there is the compiler, the runtime, the hardware, and side-channels (e.g. timing), which most functional correctness proofs simply do not talk about. For instance, a proof about Rust source code says nothing about the binary or bytecode the compiler produces from it: a compiler bug can make the program that runs differ from the program that was proved in unexpected ways. Even the proof checker's kernel is part of the TCB, and kernels have had soundness bugs too.
+
+There is always a trusted computing base. None of this makes verification less valuable, but it means a serious verification report should state **precisely** what is trusted, what is modelled, and what is out of scope.
 
 ### 5. Termination and partiality
 
-In a logic, every function must be total: if a non-terminating function were allowed, one could "prove" anything by appealing to its non-existent output. Proof assistants therefore require you to prove that recursive definitions terminate, or treat non-terminating ones as opaque. In Lean, for instance, functions marked `partial` are executable but cannot be unfolded in proofs. This often surprises newcomers who wonder why their perfectly reasonable loop cannot be reasoned about.
+In the logic of a proof assistant, every function must be total: if a non-terminating function were allowed, one could "prove" anything by appealing to its non-existent output. Proof assistants therefore require you to prove that recursive definitions terminate, or treat non-terminating ones as opaque. In Lean, for instance, functions marked `partial` are executable but [cannot be unfolded in proofs](https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/#partial-functions).
 
 ## A short tour of formal verification tools
 
@@ -205,7 +217,7 @@ A few remarks:
 
 ## Conclusion
 
-Formal verification replaces "we tested it" with "we proved it". Thanks to the Curry-Howard correspondence, proving a theorem becomes writing a program that type-checks, and a small trusted kernel can mechanically check proofs no matter who (or what) wrote them. This is exactly why AI and proof assistants are such a good match: the AI can propose, and the kernel disposes.
+Formal verification adds "we proved it" to "we tested it". Thanks to the Curry-Howard correspondence, proving a theorem becomes writing a program that type-checks, and a small trusted kernel can mechanically check proofs no matter who (or what) wrote them. This is exactly why AI and proof assistants are such a good match: the AI can propose, and the kernel disposes.
 
 To recap:
 
@@ -213,8 +225,9 @@ To recap:
 - AI can increasingly automate proof *writing*: routine obligations, proof repair, library search and boilerplate.
 - Humans remain essential for proof *meaning*: writing the specification, choosing the model and trust boundary, auditing axioms, and adversarially reviewing what the AI produced.
 - The usual gotchas are inconsistent axioms, leftover `sorry`s and over-trusting tactics, proving the wrong theorem, the gap between model and code, and non-termination.
+- There is always a trusted computing base (the compiler, the translation tools, the kernel itself), and tests and audits remain the way to cover it.
 - Lean, Rocq and Isabelle/HOL dominate interactive proving; SMT-based tools and model checkers fill the rest of the spectrum.
 
-All in all, a proof is only as good as the question it answers. The kernel checks the answer; it is still on us to ask the right question.
+Done carefully, formal verification is the strongest assurance one can get that code does what it should. It does not make failure impossible, but it makes it extremely unlikely. All in all, a proof is only as good as the question it answers. The kernel checks the answer; it is still on us to ask the right question.
 
 *Interested in formally verifying a cryptographic protocol, a zero-knowledge circuit or consensus-critical code? See our [formal verification services](/services/formal-verification/) or [get in touch](/contact-us/).*

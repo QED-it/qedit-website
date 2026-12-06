@@ -234,4 +234,6 @@ To recap:
 
 Done carefully, formal verification is the strongest assurance one can get that code does what it should. It does not make failure impossible, but it makes it extremely unlikely. All in all, a proof is only as good as the question it answers. The kernel checks the answer; it is still on us to ask the right question.
 
-*Interested in formally verifying a cryptographic protocol, a zero-knowledge circuit or consensus-critical code? See our [formal verification services](/services/formal-verification/) or [get in touch](/contact-us/).*
+:::cta /contact-us/ Get in touch
+**Interested in formally verifying a cryptographic protocol, a zero-knowledge circuit or consensus-critical code?** See our [formal verification services](/services/formal-verification/), or tell us about your project.
+:::

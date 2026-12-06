@@ -5,6 +5,8 @@ export default {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    // The classes markdown.ts gives callouts and CTAs
+    "./src/lib/**/*.{js,ts}",
   ],
   safelist: [
     'border-red-300', 'bg-red-50', 'text-red-900',

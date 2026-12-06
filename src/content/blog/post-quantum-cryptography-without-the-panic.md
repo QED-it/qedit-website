@@ -122,7 +122,7 @@ A useful way to think about it is a Venn diagram with three circles: *small* (ke
 
 ![A Venn diagram of three properties: small, fast and conservative. ML-KEM and ML-DSA are fast, FN-DSA is small and fast, SLH-DSA is conservative. Only Ed25519, which is not post-quantum, sits at the intersection of all three.](/images/blog/pq-tradeoffs-venn.png)
 
-- **ML-KEM and ML-DSA** are fast, with keys and signatures of a few kilobytes. Their security rests on structured lattices, which are well studied but younger than the assumptions they replace.
+- **ML-KEM and ML-DSA** are fast, with keys and signatures of a few kilobytes. Their security rests on [structured lattices](/blog/post-quantum-cryptography-primer/#structured-lattices-efficiency-at-a-price), which are well studied but younger than the assumptions they replace.
 - **FN-DSA** (Falcon) is the most compact and is fast to verify. However, signing relies on floating-point arithmetic that is notoriously hard to implement in constant time, and its standard (FIPS 206) is still a draft.
 - **SLH-DSA** only relies on the security of a hash function, which is the most conservative assumption available. The price is large signatures and slow signing.
 
@@ -145,7 +145,7 @@ Every change in a migration should be justified by a property that is actually a
 
 ### Do not rush
 
-Rushing a migration is the best recipe for this kind of overreaction, and for mistakes along the way. Post-quantum implementations are young. In late 2023, [KyberSlash](https://kyberslash.cr.yp.to/) showed that several Kyber implementations, including the official reference code, leaked secret keys through the timing of division instructions. These were patched quickly, but they are a reminder that a scheme is only as secure as its implementation. Schemes themselves can fall too: SIKE, a candidate in NIST's standardisation process, was broken in 2022 by a classical attack that recovers keys in about an hour on a single CPU core.
+Rushing a migration is the best recipe for this kind of overreaction, and for mistakes along the way. Post-quantum implementations are young. In late 2023, [KyberSlash](https://kyberslash.cr.yp.to/) showed that several Kyber implementations, including the official reference code, leaked secret keys through the timing of division instructions. These were patched quickly, but they are a reminder that a scheme is only as secure as its implementation. Schemes themselves can fall too: SIKE, a candidate in NIST's standardisation process, was broken in 2022 by a [classical attack](https://eprint.iacr.org/2022/975) that recovers its keys in minutes on a single CPU core.
 
 Picking an immature or unaudited library to tick a box can leave a system less secure than it was before the migration. A careful assessment comes first, and it is what makes the migration both proportionate and safe.
 

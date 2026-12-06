@@ -100,7 +100,11 @@ Real verification efforts are, of course, much larger. The proof of the [seL4](h
 
 ### Connecting proofs to real code
 
-In the example above, `myMax` is written in Lean, not in the language the production system is written in. This is the crux of software verification: **the proof is about a *model*, and we need some assurance that the model faithfully captures the code we actually ship.** There are a few ways to get there:
+In the example above, `myMax` is written in Lean, not in the language the production system is written in. This is the crux of software verification: **the proof is about a *model*, and we need some assurance that the model faithfully captures the code we actually ship.**
+
+![The code is modelled in Lean and the specification is formalised in Lean; a kernel-checked proof shows the two are equivalent.](/images/blog/model-vs-spec.png)
+
+There are a few ways to get there:
 
 - **Write the code in the proof assistant**, prove it correct, and *extract* executable code from it (e.g. Rocq's extraction to OCaml, which is how CompCert is built).
 - **Write the code in a verification-aware language** (e.g. Dafny or F\*, which compile to mainstream languages, or Verus, which verifies annotated Rust directly).

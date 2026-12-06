@@ -6,7 +6,8 @@ import {
   getServiceMeta,
   getServiceWorks,
 } from '@/lib/services';
-import { markdownToHtml } from '@/lib/markdown';
+import { markdownToArticle } from '@/lib/markdown';
+import ArticleBody from '@/components/ArticleBody';
 import WorkCard from '@/components/WorkCard';
 
 type Params = Promise<{ service: string; work: string }>;
@@ -50,7 +51,7 @@ export default async function WorkPage({ params }: { params: Params }) {
   if (!w) notFound();
 
   const svc = getServiceMeta(service);
-  const bodyHtml = w.content ? await markdownToHtml(w.content) : '';
+  const body = w.content ? await markdownToArticle(w.content) : null;
 
   // Sibling works in the same service, excluding the current one.
   const otherWorks = getServiceWorks(service).filter((x) => x.slug !== work);
@@ -58,7 +59,7 @@ export default async function WorkPage({ params }: { params: Params }) {
   return (
     <>
       <article className="bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-44 pb-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-44 pb-24">
           <Link
             href={`/services/${service}`}
             className="text-sm text-[#38b1df] font-medium hover:underline"
@@ -71,7 +72,7 @@ export default async function WorkPage({ params }: { params: Params }) {
               {w.context}
             </p>
           )}
-          <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-gray-900 mb-4">
+          <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-gray-900 mb-4 max-w-4xl">
             {w.title}
           </h1>
 
@@ -89,7 +90,7 @@ export default async function WorkPage({ params }: { params: Params }) {
           )}
 
           {w.summary && (
-            <p className="text-xl text-gray-700 mb-8">{w.summary}</p>
+            <p className="text-xl text-gray-700 mb-8 max-w-3xl">{w.summary}</p>
           )}
 
           {w.report && (
@@ -103,14 +104,7 @@ export default async function WorkPage({ params }: { params: Params }) {
             </a>
           )}
 
-          {bodyHtml && (
-            <div className="min-w-0 max-w-full overflow-hidden">
-              <div
-                className="prose prose-lg max-w-none min-w-0 prose-headings:font-semibold prose-a:text-[#38b1df] [&_pre]:max-w-full [&_pre]:overflow-x-auto"
-                dangerouslySetInnerHTML={{ __html: bodyHtml }}
-              />
-            </div>
-          )}
+          {body && <ArticleBody html={body.html} headings={body.headings} />}
         </div>
       </article>
 

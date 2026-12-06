@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPost, getPosts } from '@/lib/blog';
-import { markdownToHtml } from '@/lib/markdown';
+import { markdownToArticle } from '@/lib/markdown';
+import ArticleBody from '@/components/ArticleBody';
 import { formatDate } from '@/lib/utils';
 import { OG_DEFAULTS, TWITTER_DEFAULTS } from '@/lib/seo';
 
@@ -53,7 +54,7 @@ export default async function PostPage({ params }: { params: Params }) {
   const post = getPost(slug);
   if (!post) notFound();
 
-  const bodyHtml = await markdownToHtml(post.content);
+  const { html, headings } = await markdownToArticle(post.content);
 
   return (
     <article className="bg-white">
@@ -72,7 +73,7 @@ export default async function PostPage({ params }: { params: Params }) {
           }),
         }}
       />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-44 pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-44 pb-24">
         <Link href="/blog" className="text-sm text-[#38b1df] font-medium hover:underline">
           ← Blog
         </Link>
@@ -80,19 +81,14 @@ export default async function PostPage({ params }: { params: Params }) {
         <p className="text-xs uppercase tracking-widest text-[#38b1df] font-medium mt-8 mb-2">
           {formatDate(post.date)}
         </p>
-        <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-gray-900 mb-4">
+        <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-gray-900 mb-4 max-w-4xl">
           {post.title}
         </h1>
         {post.authors.length > 0 && (
           <p className="text-gray-600 mb-8">By {post.authors.join(', ')}</p>
         )}
 
-        <div className="min-w-0 max-w-full overflow-hidden">
-          <div
-            className="prose prose-lg max-w-none min-w-0 prose-headings:font-semibold prose-a:text-[#38b1df] [&_pre]:max-w-full [&_pre]:overflow-x-auto"
-            dangerouslySetInnerHTML={{ __html: bodyHtml }}
-          />
-        </div>
+        <ArticleBody html={html} headings={headings} label="In this post" />
       </div>
     </article>
   );

@@ -5,7 +5,8 @@ import {
   getServiceMeta,
   getServiceWorks,
 } from '@/lib/services';
-import { markdownToHtml } from '@/lib/markdown';
+import { markdownToArticle } from '@/lib/markdown';
+import ArticleBody from '@/components/ArticleBody';
 import WorkCard from '@/components/WorkCard';
 
 type Params = Promise<{ service: string }>;
@@ -44,7 +45,7 @@ export default async function ServicePage({ params }: { params: Params }) {
   if (!meta) notFound();
 
   const works = getServiceWorks(service);
-  const bodyHtml = meta.content ? await markdownToHtml(meta.content) : '';
+  const body = meta.content ? await markdownToArticle(meta.content) : null;
 
   // Other services, excluding the current one. Skip any with missing meta.
   const otherServices = getServiceSlugs()
@@ -77,13 +78,10 @@ export default async function ServicePage({ params }: { params: Params }) {
       </section>
 
       {/* Long-form body (from the markdown below the frontmatter) */}
-      {bodyHtml && (
+      {body && (
         <section className="bg-white">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div
-              className="prose prose-lg max-w-none prose-headings:font-semibold prose-a:text-[#38b1df] [&_pre]:max-w-full [&_pre]:overflow-x-auto"
-              dangerouslySetInnerHTML={{ __html: bodyHtml }}
-            />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <ArticleBody html={body.html} headings={body.headings} />
           </div>
         </section>
       )}

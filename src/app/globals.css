@@ -17,6 +17,17 @@ html {
   }
 }
 
+/* Sections linked from a table of contents land below the fixed header */
+.prose :is(h2, h3)[id] {
+  scroll-margin-top: 6rem;
+}
+
+@media (min-width: 768px) {
+  .prose :is(h2, h3)[id] {
+    scroll-margin-top: 9rem;
+  }
+}
+
 body {
   color: var(--foreground);
   background: var(--background);

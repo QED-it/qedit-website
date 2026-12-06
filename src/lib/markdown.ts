@@ -97,3 +97,49 @@ export function getMarkdownFiles<T>(subFolder: string): Array<{ fileName: string
 export async function markdownToHtml(md: string): Promise<string> {
   return marked.parse(md);
 }
+
+export interface Heading {
+  id: string;
+  text: string;
+  depth: number;
+}
+
+function slugify(text: string): string {
+  return (
+    text
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'section'
+  );
+}
+
+const plainText = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .trim();
+
+/** Markdown to HTML with an id on each h2 and h3, and those headings for a table of contents. */
+export async function markdownToArticle(md: string): Promise<{ html: string; headings: Heading[] }> {
+  const headings: Heading[] = [];
+  const used = new Map<string, number>();
+  const html = (await marked.parse(md)).replace(
+    /<h([23])>([\s\S]*?)<\/h\1>/g,
+    (_, depth: string, inner: string) => {
+      const text = plainText(inner);
+      const base = slugify(text);
+      const n = used.get(base) ?? 0;
+      used.set(base, n + 1);
+      const id = n ? `${base}-${n + 1}` : base;
+      headings.push({ id, text, depth: Number(depth) });
+      return `<h${depth} id="${id}">${inner}</h${depth}>`;
+    },
+  );
+  return { html, headings };
+}

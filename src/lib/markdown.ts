@@ -48,6 +48,47 @@ const calloutExtension = {
   },
 };
 
+const escapeAttr = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+interface CtaToken extends Tokens.Generic {
+  href: string;
+  label: string;
+  text: string;
+}
+
+// A call to action: `:::cta /contact-us/ Get in touch`, then the text, then `:::`.
+// The link and button label are optional: they default to the contact page.
+const CTA_HREF = '/contact-us/';
+const CTA_LABEL = 'Get in touch';
+const ctaExtension = {
+  name: 'cta',
+  level: 'block' as const,
+  start(src: string) {
+    return src.match(/^:::cta/m)?.index;
+  },
+  tokenizer(src: string) {
+    const m = /^:::cta(?:[ \t]+(\S+)(?:[ \t]+([^\n]+?))?)?[ \t]*\n([\s\S]*?)\n:::/.exec(src);
+    if (m) {
+      return {
+        type: 'cta',
+        raw: m[0],
+        href: m[1] ?? CTA_HREF,
+        label: m[2]?.trim() || CTA_LABEL,
+        text: m[3].trim(),
+        tokens: [],
+      };
+    }
+  },
+  renderer(token: CtaToken) {
+    const inner = marked.parse(token.text);
+    return `<aside class="not-prose my-12 rounded-2xl border border-sky-100 bg-sky-50 px-6 py-8 md:px-10 md:py-10">
+<div class="text-lg leading-relaxed text-gray-800 [&_a]:text-[#38b1df] [&_a]:underline [&_p+p]:mt-3 [&_strong]:text-gray-900">${inner}</div>
+<a href="${escapeAttr(token.href)}" class="mt-6 inline-block rounded-full bg-[#38b1df] px-8 py-3 text-lg font-medium text-white no-underline transition-colors hover:bg-[#2c97c2]">${escapeAttr(token.label)} &rarr;</a>
+</aside>`;
+  },
+};
+
 // Config to nicely render latex equations in markdown
 const mathBlock = {
   name: 'mathBlock',
@@ -74,7 +115,7 @@ const mathInline = {
   },
 };
 
-marked.use({ extensions: [calloutExtension, mathBlock, mathInline] });
+marked.use({ extensions: [calloutExtension, ctaExtension, mathBlock, mathInline] });
 
 export function getMarkdownData<T>(subFolder: string, fileName: string): { data: T; content: string } {
     const filePath = path.join(contentDirectory, subFolder, fileName);

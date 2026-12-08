@@ -14,7 +14,7 @@ hero:
       value: "2021 · 5+ years"
 
 overview:
-  title: "What are Zcash Shielded Assets?"
+  title: "What are ZSAs (Zcash Shielded Assets)?"
   paragraphs:
     - "OrchardZSA extends Zcash's Orchard shielded protocol so that any user-defined asset can be issued, transferred, and burned inside the same shielded pool as ZEC, with the same privacy guarantees. Where most chains expose the sender, receiver, amount, and asset type of every token transfer, a ZSA transfer reveals none of them."
     - "OrchardZSA is a full protocol, not a feature. It defines new issuance keys and asset identifiers, a note and commitment structure for custom assets, Action Groups and a new transaction format, consensus rules for supply tracking and finalization, and an updated fee model. It is specified across interdependent ZIPs, independently audited, and implemented across multiple repositories of the Zcash stack, from the halo2 proving system to the Zebra node."

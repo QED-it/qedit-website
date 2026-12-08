@@ -3,8 +3,8 @@ shortTitle: "security audit"
 title: "Security Audits for Zero-Knowledge & Cryptographic Systems"
 tagline: "We find the bugs that matter in ZK circuits, proof systems, and cryptographic protocols, before they reach production."
 intro: "Our audits go deep into the cryptography itself, not just the surrounding code. We review circuit constraints, soundness and zero-knowledge properties, protocol design, and implementation, and we report findings teams can act on."
-metaTitle: "ZK & Cryptography Security Audits - Circuits, Proof Systems, Protocols"
-metaDescription: "Deep security audits of ZK circuits, proof systems, and cryptographic protocols. We review Rust, C, C++, and Go codebases for soundness, zero-knowledge, and implementation bugs — before they reach production."
+metaTitle: "Cryptography & ZK Audits - Circuits, Proof Systems, Protocols"
+metaDescription: "QEDIT audits zero-knowledge circuits, proof systems, and cryptographic protocols. We review Rust, C, C++, and Go codebases for soundness, zero-knowledge, and implementation bugs before they ship."
 order: 1
 ---
 

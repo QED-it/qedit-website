@@ -15,7 +15,7 @@ The same goes for quantum computers. A large enough quantum computer would break
 4. A good migration is proportionate and not rushed. Swapping a scheme that did not need swapping only adds cost and risk.
 
 :::info
-**Important note.** This post favours intuition over rigour. For a closer look at the problems that post-quantum schemes are built on, and why we believe they resist quantum attacks, see our [primer on post-quantum cryptography](/blog/post-quantum-cryptography-primer/).
+**Important note.** This post favours intuition over rigour. For a closer look at the problems that post-quantum schemes are built on, and why we believe they resist quantum attacks, see our upcoming primer on post-quantum cryptography.
 :::
 
 ## What a quantum computer actually breaks
@@ -45,7 +45,7 @@ The last line needs a closer look, because "broken" hides an important distincti
 
 ## Computational vs information-theoretic security
 
-A security guarantee is **computational** when it holds against adversaries with bounded resources, under the assumption that some problem is hard. RSA is secure *as long as* factoring large integers is infeasible. If someone finds a fast way to factor, the guarantee disappears.
+A security guarantee is **computational** when it holds against adversaries with bounded resources, under the assumption that some problem is hard. RSA is secure only as long as factoring large integers is infeasible. If someone finds a fast way to factor, the guarantee disappears.
 
 A guarantee is **information-theoretic** (also called statistical or perfect, depending on the details) when it holds against adversaries with *unbounded* computing power. No hardness assumption is involved: the information an attacker needs is simply not there. The one-time pad and Shamir secret sharing are classic examples.
 
@@ -68,7 +68,7 @@ Now bring in a quantum adversary. With Shor's algorithm, they compute $\alpha = 
 
 Hiding, however, is untouched. A commitment published today reveals nothing about its message, today or after a quantum computer is built.
 
-This is not a corner case: it is a general trade-off. No commitment scheme can be both perfectly hiding and perfectly binding, so every scheme chooses which property rests on a computational assumption. The same pattern appears in zero-knowledge proofs. Many SNARKs, such as Groth16, are *perfectly* zero-knowledge but only *computationally* sound. A quantum adversary could forge proofs of false statements, but could not extract the secrets hidden in proofs that were already published.
+This is not a corner case: it is a general trade-off. No commitment scheme can be both perfectly hiding and perfectly binding, so at least one of the two must rest on a computational assumption; Pedersen chooses binding. The same pattern appears in zero-knowledge proofs. Many SNARKs, such as Groth16, are *perfectly* zero-knowledge but only *computationally* sound. A quantum adversary could forge proofs of false statements, but could not extract the secrets hidden in proofs that were already published.
 
 ### Why this matters for planning
 
@@ -77,13 +77,15 @@ The question "is this system quantum-safe?" is too coarse. The useful question i
 - **Privacy** is information-theoretic, so data that was committed to or proven about in the past stays private.
 - **Integrity** is computational, so the system must be migrated *before* a quantum adversary appears, otherwise they can forge commitments or proofs from that point on.
 
+One caveat: this applies to the commitments and proofs themselves. Deployed systems often add computational components around them, for example by encrypting transaction details to their recipient with an elliptic-curve key exchange. That data can be recorded today and decrypted once a quantum computer exists (see Harvest now, decrypt later below).
+
 These two answers lead to very different migration timelines. Treating them as the same risk leads either to panic or to complacency.
 
 ## Why public-key cryptography is the weak link
 
 A common objection goes like this: "We encrypt our data with AES-256, and AES-256 is quantum-safe, so we are fine." Unfortunately, this misses how encryption is used in practice.
 
-Symmetric encryption requires both parties to share a secret key. On the internet, parties who have never met cannot share a key in advance, so they *agree* on one using public-key cryptography. This is what happens in every TLS connection:
+Symmetric encryption requires both parties to share a secret key. On the internet, parties who have never met cannot share a key in advance, so they *agree* on one using public-key cryptography. In a typical TLS connection:
 
 1. The client and server run a key exchange, typically elliptic-curve Diffie-Hellman (ECDHE).
 2. They derive symmetric session keys from the shared secret.
@@ -122,8 +124,8 @@ A useful way to think about it is a Venn diagram with three circles: *small* (ke
 
 ![A Venn diagram of three properties: small, fast and conservative. ML-KEM and ML-DSA are fast, FN-DSA is small and fast, SLH-DSA is conservative. Only Ed25519, which is not post-quantum, sits at the intersection of all three.](/images/blog/pq-tradeoffs-venn.png)
 
-- **ML-KEM and ML-DSA** are fast, with keys and signatures of a few kilobytes. Their security rests on [structured lattices](/blog/post-quantum-cryptography-primer/#structured-lattices-efficiency-at-a-price), which are well studied but younger than the assumptions they replace.
-- **FN-DSA** (Falcon) is the most compact and is fast to verify. However, signing relies on floating-point arithmetic that is notoriously hard to implement in constant time, and its standard (FIPS 206) is still a draft.
+- **ML-KEM and ML-DSA** are fast, with keys and signatures of a few kilobytes. Their security rests on structured lattices, which are well studied but younger than the assumptions they replace.
+- **FN-DSA** (Falcon) is the most compact and is fast to verify. However, signing relies on floating-point arithmetic that is notoriously hard to implement in constant time, and its standard (FIPS 206) is not yet finalised.
 - **SLH-DSA** only relies on the security of a hash function, which is the most conservative assumption available. The price is large signatures and slow signing.
 
 And no post-quantum scheme sits where Ed25519 used to: in the middle. Hence, the right choice depends on what your system needs to maximise:

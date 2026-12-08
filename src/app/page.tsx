@@ -278,14 +278,14 @@ export default function Home() {
 }
 
 export const metadata = {
-  title: 'Applied Cryptography, ZK Proofs & Security Audits | QEDIT',
+  title: 'QEDIT - Applied Cryptography, ZK Proofs & Security Audits',
   description:
     "Security audits, protocol design, and formal verification for zero-knowledge proofs and cryptographic systems. The team behind Zcash Shielded Assets and the ZKProof standards effort.",
   alternates: {
     canonical: 'https://qed-it.com/',
   },
   openGraph: {
-    title: 'Applied Cryptography, ZK Proofs & Security Audits | QEDIT',
+    title: 'QEDIT - Applied Cryptography, ZK Proofs & Security Audits',
     description:
       'Security audits, protocol design, and formal verification for zero-knowledge proofs and cryptographic systems.',
     url: 'https://qed-it.com/',

@@ -3,8 +3,8 @@ title: "Security audit of Solana's Token-2022 Confidential Transfer"
 context: "Solana"
 types: ["Audit"]
 summary: "Security audit of Solana's confidential token extension."
-metaTitle: "Solana Token-2022 Confidential Transfer Security Audit"
-metaDescription: "QEDIT's cryptographic audit of Solana's Token-2022 Confidential Transfer extension: twisted ElGamal encryption, sigma protocols, and Bulletproof range proofs for private token amounts."
+metaTitle: "Solana Token-2022 Confidential Transfers - Security Audit"
+metaDescription: "QEDIT's audit of the Solana Token-2022 confidential transfer extension: twisted ElGamal encryption, sigma protocols, range proofs, auditor keys, and the zk-elgamal-proof program."
 date: "2025-12-22"
 report: ""
 order: 2

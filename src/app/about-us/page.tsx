@@ -46,9 +46,9 @@ export default function AboutUs() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": "About Us - Meet Qedits' Professional Team | QEDIT",
-            "description": "Want to know all About Us? So just Click Here and Meet Qedit Professional Team at your service! For Further Information About us - Click Here >>>",
+            "@type": "AboutPage",
+            "name": "About QEDIT - The Applied Cryptography Team",
+            "description": "QEDIT is an applied cryptography firm. Meet the cryptographers, protocol engineers, and formal-methods specialists who design, audit, and prove cryptographic systems correct.",
             "url": "https://qed-it.com/about-us/",
             "dateModified": "2024-11-24T11:15:13+00:00"
           })
@@ -273,7 +273,7 @@ export default function AboutUs() {
 }
 
 export const metadata = {
-  title: 'About Us - The Team | QEDIT',
+  title: 'About QEDIT - The Applied Cryptography Team',
   description:
     'QEDIT is an applied cryptography firm. Meet the cryptographers, protocol engineers, and formal-methods specialists who design, audit, and prove cryptographic systems correct.',
   alternates: {
@@ -281,13 +281,13 @@ export const metadata = {
   },
   openGraph: {
     ...OG_DEFAULTS,
-    title: 'About Us - The Team | QEDIT',
+    title: 'About QEDIT - The Applied Cryptography Team',
     description:
       'Meet the cryptographers, protocol engineers, and formal-methods specialists behind QEDIT.',
     url: 'https://qed-it.com/about-us/',
   },
   twitter: {
     ...TWITTER_DEFAULTS,
-    title: 'About Us - The Team | QEDIT',
+    title: 'About QEDIT - The Applied Cryptography Team',
   },
 };

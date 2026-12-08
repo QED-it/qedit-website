@@ -3,8 +3,8 @@ shortTitle: "formal verification"
 title: "Formal Verification for Cryptographic & Zero-Knowledge Systems"
 tagline: "We prove cryptographic systems correct with machine-checked proofs in Lean. No critical edge case left to chance."
 intro: "Formal verification replaces 'we tested it' with 'we proved it.' We model protocols and circuits and produce machine-checked proofs of their core security properties."
-metaTitle: "Formal Verification of Cryptographic Systems & ZK Circuits in Lean"
-metaDescription: "Machine-checked proofs for consensus-critical cryptography. We model protocols and ZK circuits in Lean and formally verify soundness, correctness, and balance conservation — proven, not just tested."
+metaTitle: "Formal Verification for Cryptography & ZK Circuits (Lean 4)"
+metaDescription: "Formal verification of cryptographic protocols and zero-knowledge circuits. We write machine-checked proofs in Lean 4 for soundness, correctness, and balance conservation. Proven, not just tested."
 order: 2
 ---
 

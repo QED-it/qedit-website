@@ -37,7 +37,7 @@ const ORGANIZATION_SCHEMA = {
   '@type': 'Organization',
   '@id': 'https://qed-it.com/#organization',
   name: 'QEDIT',
-  alternateName: 'QED-it',
+  alternateName: ['QED-it', 'QED It', 'Quedit', 'Q Edit'],
   url: 'https://qed-it.com/',
   logo: {
     '@type': 'ImageObject',

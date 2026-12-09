@@ -9,6 +9,10 @@ aboutUs:
     Our team combines world leading cryptographers, protocol engineers, and formal-methods specialists, working across zero-knowledge proofs, privacy-preserving protocol design, and formal verification.
 
     We co-founded ZKProof, the open industry-and-academia initiative standardizing zero-knowledge proofs, and we continue to help shape how the field is specified and verified. The work we take on is the kind where correctness cannot fail - and where a proof, not a test suite, is the standard of evidence.
+  nameLink:
+    text: "Our name comes from QED, the words that close a mathematical proof."
+    label: "Why we're called QEDIT"
+    href: "/about/our-name/"
 groupImage:
   image: "/images/team/group-2025-short.png"
   alt: "QEDIT Team Group Photo 2025"

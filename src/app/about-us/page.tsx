@@ -1,5 +1,6 @@
 import { getMarkdownData } from '@/lib/markdown';
 import Image from 'next/image';
+import Link from 'next/link';
 import { OG_DEFAULTS, TWITTER_DEFAULTS } from '@/lib/seo';
 
 interface TeamMember {
@@ -25,6 +26,11 @@ interface AboutUsContent {
     title: string;
     description: string;
     subtitle?: string;
+    nameLink?: {
+      text: string;
+      label: string;
+      href: string;
+    };
   };
   partners: {
     title: string;
@@ -204,6 +210,17 @@ export default function AboutUs() {
                   {paragraph}
                 </p>
               ))}
+              {pageData.aboutUs.nameLink && (
+                <p className="text-gray-600 mb-6">
+                  {pageData.aboutUs.nameLink.text}{' '}
+                  <Link
+                    href={pageData.aboutUs.nameLink.href}
+                    className="text-[#38b1df] hover:text-[#2d8eb2]"
+                  >
+                    {pageData.aboutUs.nameLink.label}
+                  </Link>
+                </p>
+              )}
             </div>
           </div>
         </div>

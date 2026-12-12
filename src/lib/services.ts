@@ -31,6 +31,7 @@ export interface WorkMeta {
   canonical?: string; // SEO canonical URL override; defaults to self
   date?: string;
   report?: string; // link to the report / repo / talk
+  reportLabel?: string; // report button text, default "Read the report"
   order?: number;
   content: string; // markdown body = the write-up
 }
@@ -121,6 +122,7 @@ export function getWork(service: string, work: string): WorkMeta | null {
     canonical: data.canonical,
     date: data.date,
     report: data.report,
+    reportLabel: data.reportLabel,
     order: data.order,
     content,
   };

@@ -26,7 +26,7 @@ Our formal verification work spans the same layers as our audits, and we can eng
 
 A verification engagement is a cryptography problem before it is a proof-engineering problem. We start by turning a system's security-critical mechanisms into precise mathematical statements — capturing the structure that actually matters, such as sigma-protocol soundness, range-proof correctness, or balance conservation — and only then design the theorem boundaries, proof strategy, and reusable Lean libraries needed to discharge them.
 
-We then connect the formal model back to the real codebase, building the extraction and checking workflow that keeps the proof tied to the implementation it is meant to be about. Where repetitive proof work can be accelerated with automation and LLM-assisted proof engineering, we use it — without weakening review standards.
+We then connect the formal model back to the real codebase, building the extraction and checking workflow that keeps the proof tied to the implementation it is meant to be about. For Rust, that workflow is [Keal](/services/formal-verification/keal/), our open-source tool for formal verification of Rust in Lean 4. Where repetitive proof work can be accelerated with automation and LLM-assisted proof engineering, we use it — without weakening review standards.
 
 ## The team
 

@@ -99,6 +99,7 @@ export type WorkType =
   | 'Design'
   | 'Implementation'
   | 'Formal Verification'
+  | 'Open Source'
   | 'Research';
 
 export interface WorkItem {

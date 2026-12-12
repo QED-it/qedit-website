@@ -100,7 +100,7 @@ export default async function WorkPage({ params }: { params: Params }) {
               rel="noopener noreferrer"
               className="inline-block bg-[#38b1df] text-white px-6 py-3 rounded-full font-medium hover:bg-[#2c97c2] transition-colors mb-12"
             >
-              Read the report →
+              {w.reportLabel ?? 'Read the report'} →
             </a>
           )}
 

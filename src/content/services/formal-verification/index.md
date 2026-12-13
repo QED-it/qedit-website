@@ -26,7 +26,7 @@ Our formal verification work spans the same layers as our audits, and we can eng
 
 A verification engagement is a cryptography problem before it is a proof-engineering problem. We start by turning a system's security-critical mechanisms into precise mathematical statements — capturing the structure that actually matters, such as sigma-protocol soundness, range-proof correctness, or balance conservation — and only then design the theorem boundaries, proof strategy, and reusable Lean libraries needed to discharge them.
 
-We then connect the formal model back to the real codebase, building the extraction and checking workflow that keeps the proof tied to the implementation it is meant to be about. For Rust, that workflow is [Keal](/services/formal-verification/keal/), our open-source tool for formal verification of Rust in Lean 4. Where repetitive proof work can be accelerated with automation and LLM-assisted proof engineering, we use it — without weakening review standards.
+We then connect the formal model back to the real codebase, building the extraction and checking workflow that keeps the proof tied to the implementation it is meant to be about. For Rust, one of the tools we use to structure and automate that workflow is [Keal](/services/formal-verification/keal/), which we have open-sourced. Where repetitive proof work can be accelerated with automation and LLM-assisted proof engineering, we use it — without weakening review standards.
 
 ## The team
 
@@ -34,7 +34,7 @@ Our formal-verification work combines three kinds of expertise:
 
 - **Formal-methods expertise.** Deep Lean 4 experience across smart-contract verification, cryptographic primitives, and blockchain protocol verification. This is what shapes the formal architecture: definitions, theorem boundaries, proof strategy, reusable libraries, and the final composition argument.
 - **Applied cryptography.** Cryptographers with production experience in Zcash, shielded assets, and other privacy protocols. This is what ensures the formal model captures what the implementation actually does.
-- **Protocol engineering.** Engineers with Rust, protocol, and verification backgrounds who connect the model back to the codebase and build the tooling that makes verification repeatable.
+- **Protocol engineering.** Engineers with Rust, protocol, and verification backgrounds who connect the formal model back to the codebase and build the tooling that makes verification repeatable.
 
 ## Advancing the field: Verified Verifiers
 

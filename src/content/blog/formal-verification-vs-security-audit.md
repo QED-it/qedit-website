@@ -78,7 +78,7 @@ A machine-checked proof is only as meaningful as what it proves and what it assu
 - **The axioms.** Is the axiomatic system sound? If the assumptions allow deriving `False`, every theorem becomes provable and the whole effort collapses. See [an unsound axiom proves everything](/blog/what-is-formal-verification/#1-an-unsound-axiom-proves-everything).
 - **The trusted computing base.** What is trusted rather than proved: the translation tools, the compiler, the proof checker, the platform? Is that acceptable for the guarantee you need?
 
-An independent review of a formal verification project is a form of audit in its own right, and a valuable one.
+An independent review of a formal verification project is a form of audit in its own right, and a valuable one. Our post on [formal verification pitfalls](/blog/formal-verification-pitfalls/) covers what such a review looks for, with real cases.
 
 ## The strongest guarantees combine both
 

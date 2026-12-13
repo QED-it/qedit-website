@@ -8,6 +8,7 @@ import {
 import { markdownToArticle } from '@/lib/markdown';
 import ArticleBody from '@/components/ArticleBody';
 import WorkCard from '@/components/WorkCard';
+import { socialMetadata } from '@/lib/seo';
 
 type Params = Promise<{ service: string }>;
 
@@ -30,12 +31,15 @@ export async function generateMetadata({ params }: { params: Params }) {
   // SEO description: explicit metaDescription, else intro, else tagline.
   const description = meta.metaDescription ?? meta.intro ?? meta.tagline;
 
+  const url = `https://qed-it.com/services/${service}/`;
+
   return {
     title,
     description,
     alternates: {
-      canonical: `https://qed-it.com/services/${service}/`,
+      canonical: url,
     },
+    ...socialMetadata({ title, description, url, image: meta.ogImage, imageAlt: meta.ogImageAlt }),
   };
 }
 

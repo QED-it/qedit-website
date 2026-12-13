@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
@@ -9,6 +10,7 @@ import {
 import { markdownToArticle } from '@/lib/markdown';
 import ArticleBody from '@/components/ArticleBody';
 import WorkCard from '@/components/WorkCard';
+import { socialMetadata } from '@/lib/seo';
 
 type Params = Promise<{ service: string; work: string }>;
 
@@ -42,6 +44,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     alternates: {
       canonical,
     },
+    ...socialMetadata({ title, description, url: canonical, image: w.ogImage, imageAlt: w.ogImageAlt }),
   };
 }
 
@@ -102,6 +105,17 @@ export default async function WorkPage({ params }: { params: Params }) {
             >
               {w.reportLabel ?? 'Read the report'} →
             </a>
+          )}
+
+          {w.heroImage && (
+            <Image
+              src={w.heroImage}
+              alt={w.heroImageAlt ?? w.title}
+              width={1200}
+              height={630}
+              priority
+              className="w-full max-w-3xl h-auto rounded-2xl mb-12"
+            />
           )}
 
           {body && <ArticleBody html={body.html} headings={body.headings} />}

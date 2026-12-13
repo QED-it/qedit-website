@@ -125,6 +125,25 @@ export interface ZsaHubContent {
   ctaHref: string;
 }
 
+export interface ToolItem {
+  name: string;
+  logo?: string;
+  status?: string;
+  tagline: string;
+  description: string;
+  link: string;
+  linkText: string;
+  repo?: string;
+  repoText?: string;
+}
+
+export interface ToolsContent {
+  eyebrow: string;
+  title: string;
+  description: string;
+  items: ToolItem[];
+}
+
 export interface ClosingCtaContent {
   title: string;
   subtitle?: string;
@@ -137,6 +156,7 @@ export interface HomePageContent {
   trustedBy: TrustedByContent;
   capabilities: CapabilitiesContent;
   work: WorkContent;
+  tools?: ToolsContent;
   zsaHub: ZsaHubContent;
   closing: ClosingCtaContent;
 }

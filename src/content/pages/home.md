@@ -92,6 +92,21 @@ work:
       description: "US government-funded research advancing zero-knowledge proofs under DARPA's SIEVE program."
       link: "/research"
 
+tools:
+  eyebrow: "Open source"
+  title: "Contributing to open-source formal verification"
+  description: "Our work builds on open-source tools such as Lean, Charon and Aeneas, and we give back to that community. Keal, our tool for formal verification of Rust in Lean 4, is our latest open-source release."
+  items:
+    - name: "Keal"
+      logo: "/images/tools/keal-mark.svg"
+      status: "v0.1.0 · Experimental"
+      tagline: "Formal verification of Rust in Lean 4"
+      description: "Keal orchestrates Charon and Aeneas to extract Rust to Lean, pins the toolchain, records every run, and gives your specs and proofs a place to live."
+      link: "/services/formal-verification/keal"
+      linkText: "About Keal"
+      repo: "https://github.com/QED-it/keal"
+      repoText: "View on GitHub"
+
 zsaHub:
   title: "The home of Zcash Shielded Assets"
   description: "We designed ZSAs and the protocol that lets arbitrary assets move privately on Zcash. The ZSA Hub is the reference for the specs, the swap protocol, talks, and everything we're building next."

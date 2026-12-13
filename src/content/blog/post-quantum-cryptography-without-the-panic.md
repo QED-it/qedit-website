@@ -176,5 +176,5 @@ A quantum computer breaks hardness assumptions, not cryptography as a whole. To 
 All in all, the right response to "cryptography is broken" is a question: which assumption, and which property depends on it?
 
 :::cta /contact-us/ Get in touch
-**Preparing your systems for quantum adversaries?** We help teams assess what a quantum computer would actually break in their systems, [audit their cryptography](/services/audits/), and plan a migration that is proportionate to the risk. We have worked on systems where bandwidth and speed are critical, from banking infrastructure to blockchains, so we know the right scheme depends on your use case. Tell us about your needs.
+**Preparing your systems for quantum adversaries?** We help teams assess what a quantum computer would actually break in their systems, [audit their cryptography](/services/audits/), and plan a [migration to post-quantum cryptography](/services/protocol-design/) that is proportionate to the risk. We have worked on systems where bandwidth and speed are critical, from banking infrastructure to blockchains, so we know the right scheme depends on your use case. Tell us about your needs.
 :::

@@ -68,21 +68,21 @@ export default function FAQ() {
 }
 
 export const metadata = {
-  title: 'FAQ - Applied Cryptography, Audits & Formal Verification | QEDIT',
+  title: 'FAQ - Post-Quantum Migration, Audits & Rust Formal Verification | QEDIT',
   description:
-    'Common questions about QEDIT: what we do, how a cryptography audit differs from a standard code review, when formal verification is worth it, and how engagements start.',
+    'Common questions about QEDIT: post-quantum cryptography migration and crypto agility, formal verification of Rust code, how a cryptography audit works, and how engagements start.',
   alternates: {
     canonical: 'https://qed-it.com/faq/',
   },
   openGraph: {
     ...OG_DEFAULTS,
-    title: 'FAQ - Applied Cryptography, Audits & Formal Verification | QEDIT',
+    title: 'FAQ - Post-Quantum Migration, Audits & Rust Formal Verification | QEDIT',
     description:
-      'Common questions about QEDIT: what we do, how cryptography audits work, and when formal verification is worth it.',
+      'Common questions about QEDIT: post-quantum migration, crypto agility, Rust formal verification, and cryptography audits.',
     url: 'https://qed-it.com/faq/',
   },
   twitter: {
     ...TWITTER_DEFAULTS,
-    title: 'FAQ - Applied Cryptography, Audits & Formal Verification | QEDIT',
+    title: 'FAQ - Post-Quantum Migration, Audits & Rust Formal Verification | QEDIT',
   },
 };

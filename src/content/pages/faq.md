@@ -26,5 +26,5 @@ questions:
     answer: "ZKProof is the open, industry-and-academia initiative standardizing the use of zero-knowledge proofs. QEDIT was a founding contributor and remains active in the effort. You can read more on our <a href=\"/research\">Research</a> page."
 
   - question: "How do engagements typically start?"
-    answer: "Get in touch with a short description of what you are building, the scope you have in mind, and your timeline. We will tell you honestly whether we are the right fit, what we would look at, and what an engagement would involve. If your problem is outside our expertise, we will say so."
+    answer: "Get in touch with a short description of what you are building, the scope you have in mind, and your timeline. We will get back to you to discuss what we would look at and what an engagement would involve."
 ---

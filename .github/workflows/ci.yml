@@ -28,7 +28,6 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://qed-it.com
-          NEXT_PUBLIC_WEB3FORMS_KEY: ${{ secrets.NEXT_PUBLIC_WEB3FORMS_KEY }}
 
       # Fail the PR if the sitemap advertises URLs that were never built.
       # Catches things like /news/<slug> entries with no matching route.

@@ -100,7 +100,7 @@ zsaHub:
 
 closing:
   title: "Secure what you're building"
-  subtitle: "Talk to the team about an audit, a protocol design, or a formal-verification engagement."
+  subtitle: "Talk to the team about an audit, a post-quantum cryptography migration, or a formal-verification engagement."
   ctaText: "Get in touch"
   ctaHref: "/contact-us"
 ---

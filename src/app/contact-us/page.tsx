@@ -1,34 +1,77 @@
-import ContactForm from '@/components/ContactForm';
 import Image from 'next/image';
+import Script from 'next/script';
+import { getMarkdownData } from '@/lib/markdown';
 import { OG_DEFAULTS, TWITTER_DEFAULTS } from '@/lib/seo';
 
+interface ContactContent {
+  title: string;
+  intro: string;
+  email: string;
+  emailLabel: string;
+  emailNote: string;
+  formTitle: string;
+  tallyFormId: string;
+}
+
 export default function ContactUs() {
+  const { data } = getMarkdownData<ContactContent>('pages', 'contact-us.md');
+  const tallySrc = `https://tally.so/embed/${data.tallyFormId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`;
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": "Contact us & Leverage your company's data | QEDIT",
-            "description": "Want to know more about how QEDIT's Privacy Enhancing Technology can help leverage your company's data? Interested in becoming a partner? Contact us.",
-            "url": "https://qed-it.com/contact-us/",
-            "dateModified": "2021-04-18T06:53:25+00:00"
-          })
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'Contact QEDIT',
+            url: 'https://qed-it.com/contact-us/',
+            about: { '@id': 'https://qed-it.com/#organization' },
+            mainEntity: {
+              '@type': 'ContactPoint',
+              contactType: 'sales',
+              email: data.email,
+              url: 'https://qed-it.com/contact-us/',
+            },
+          }),
         }}
       />
       <div className="min-h-screen bg-white relative pb-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="max-w-2xl mx-auto">
-            <h1 className="text-4xl font-semibold text-gray-900 mb-6">
-              Contact Us
-            </h1>
-            <p className="text-xl text-gray-600 mb-12">
-              Have a question or want to learn more about our solutions? We&apos;d love to hear from you.
-            </p>
+            <h1 className="text-4xl font-semibold text-gray-900 mb-6">{data.title}</h1>
+            <p className="text-xl text-gray-600 mb-10">{data.intro}</p>
 
-            <ContactForm key={Date.now()} />
+            <div className="rounded-2xl border border-[#38b1df] bg-[#EAF9FF] p-6 sm:p-8 mb-12">
+              <p className="text-sm font-semibold uppercase tracking-widest text-[#1E97C8] mb-2">
+                {data.emailLabel}
+              </p>
+              <a
+                href={`mailto:${data.email}`}
+                className="block break-all text-2xl sm:text-3xl font-semibold text-gray-900 hover:text-[#1E97C8]"
+              >
+                {data.email}
+              </a>
+              <p className="text-gray-600 mt-3">{data.emailNote}</p>
+            </div>
+
+            <h2 className="text-2xl font-semibold text-gray-900 mb-4">{data.formTitle}</h2>
+            <iframe
+              src={tallySrc}
+              data-tally-src={tallySrc}
+              loading="lazy"
+              width="100%"
+              height="600"
+              title={data.formTitle}
+              className="w-full border-0"
+            />
+            <noscript>
+              <p className="text-gray-600 mt-4">
+                The form needs JavaScript. Email us at{' '}
+                <a href={`mailto:${data.email}`} className="text-[#38b1df]">{data.email}</a>.
+              </p>
+            </noscript>
           </div>
         </div>
 
@@ -45,6 +88,7 @@ export default function ContactUs() {
           />
         </div>
       </div>
+      <Script src="https://tally.so/widgets/embed.js" strategy="lazyOnload" />
     </>
   );
 }
@@ -52,7 +96,7 @@ export default function ContactUs() {
 export const metadata = {
   title: 'Contact QEDIT - Audits, Protocol Design & Formal Verification',
   description:
-    'Talk to QEDIT about a security audit, a protocol design, or a formal-verification engagement. Tell us what you are building and we will tell you honestly whether we are the right fit.',
+    'Talk to QEDIT about a security audit, a post-quantum cryptography migration, or a formal-verification engagement. Tell us what you are building and where you would like our expertise, and we will get back to you.',
   alternates: {
     canonical: 'https://qed-it.com/contact-us/',
   },
@@ -60,7 +104,7 @@ export const metadata = {
     ...OG_DEFAULTS,
     title: 'Contact QEDIT - Audits, Protocol Design & Formal Verification',
     description:
-      'Talk to QEDIT about a security audit, a protocol design, or a formal-verification engagement.',
+      'Talk to QEDIT about a security audit, a post-quantum cryptography migration, or a formal-verification engagement.',
     url: 'https://qed-it.com/contact-us/',
   },
   twitter: {

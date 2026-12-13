@@ -144,7 +144,7 @@ All in all, AI is turning proof *writing* into a commodity, but proof *meaning* 
 
 ## The usual gotchas of formal verification
 
-A proof checker gives an extremely strong guarantee, but a narrow one: *this* theorem follows from *these* assumptions. Most failures of formal verification in practice are not bugs in the kernel; they are problems with the theorem or the assumptions. Here are the ones to watch out for.
+A proof checker gives an extremely strong guarantee, but a narrow one: *this* theorem follows from *these* assumptions. Most failures of formal verification in practice are not bugs in the kernel; they are problems with the theorem or the assumptions. Here are the ones to watch out for. For real-world cases and a review checklist, see [formal verification pitfalls](/blog/formal-verification-pitfalls/).
 
 ### 1. An unsound axiom proves everything
 

@@ -1,7 +1,7 @@
 import type { Heading } from '@/lib/markdown';
 
 const PROSE =
-  'prose prose-lg max-w-none min-w-0 prose-headings:font-semibold prose-a:text-[#38b1df] [&_pre]:max-w-full [&_pre]:overflow-x-auto';
+  'prose prose-lg max-w-none min-w-0 prose-headings:font-semibold prose-a:text-[#38b1df] [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto';
 
 // Fewer sections than this: no table of contents
 const MIN_SECTIONS = 3;

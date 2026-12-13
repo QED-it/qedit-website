@@ -15,6 +15,8 @@ export interface ServiceMeta {
   intro?: string;
   metaTitle?: string; // SEO <title>, independent of on-page <h1>
   metaDescription?: string; // SEO meta description
+  ogImage?: string; // social share image, defaults to the QEDIT image
+  ogImageAlt?: string;
   order?: number;
   content: string; // markdown body (long-form intro)
 }
@@ -29,6 +31,10 @@ export interface WorkMeta {
   metaTitle?: string; // SEO <title>, independent of on-page <h1>
   metaDescription?: string; // SEO meta description
   canonical?: string; // SEO canonical URL override; defaults to self
+  ogImage?: string; // social share image, defaults to the QEDIT image
+  ogImageAlt?: string;
+  heroImage?: string; // image above the write-up, 1200x630
+  heroImageAlt?: string;
   date?: string;
   report?: string; // link to the report / repo / talk
   reportLabel?: string; // report button text, default "Read the report"
@@ -62,6 +68,8 @@ export function getServiceMeta(slug: string): ServiceMeta | null {
     intro: data.intro,
     metaTitle: data.metaTitle,
     metaDescription: data.metaDescription,
+    ogImage: data.ogImage,
+    ogImageAlt: data.ogImageAlt,
     order: data.order,
     content,
   };
@@ -120,6 +128,10 @@ export function getWork(service: string, work: string): WorkMeta | null {
     metaTitle: data.metaTitle,
     metaDescription: data.metaDescription,
     canonical: data.canonical,
+    ogImage: data.ogImage,
+    ogImageAlt: data.ogImageAlt,
+    heroImage: data.heroImage,
+    heroImageAlt: data.heroImageAlt,
     date: data.date,
     report: data.report,
     reportLabel: data.reportLabel,

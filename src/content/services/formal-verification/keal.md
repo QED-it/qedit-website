@@ -8,6 +8,10 @@ metaDescription: "Keal is QEDIT's open-source formal verification tool for Rust.
 date: "2026-12-12"
 report: "https://github.com/QED-it/keal"
 reportLabel: "View Keal on GitHub"
+ogImage: "/images/og/keal.png"
+ogImageAlt: "Keal: formal verification of Rust in Lean 4, by QEDIT"
+heroImage: "/images/og/keal.png"
+heroImageAlt: "Keal: formal verification of Rust in Lean 4, by QEDIT"
 order: 1
 ---
 

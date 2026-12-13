@@ -229,7 +229,7 @@ To recap:
 - AI can increasingly automate proof *writing*: routine obligations, proof repair, library search and boilerplate.
 - Humans remain essential for proof *meaning*: writing the specification, choosing the model and trust boundary, auditing axioms, and adversarially reviewing what the AI produced.
 - The usual gotchas are inconsistent axioms, leftover `sorry`s and over-trusting tactics, proving the wrong theorem, the gap between model and code, and non-termination.
-- There is always a trusted computing base (the compiler, the translation tools, the kernel itself), and tests and audits remain the way to cover it.
+- There is always a trusted computing base (the compiler, the translation tools, the kernel itself), and tests and audits remain the way to cover it. For how the two fit together, see [formal verification or security audit?](/blog/formal-verification-vs-security-audit/)
 - Lean, Rocq and Isabelle/HOL dominate interactive proving; SMT-based tools and model checkers fill the rest of the spectrum.
 
 Done carefully, formal verification is the strongest assurance one can get that code does what it should. It does not make failure impossible, but it makes it extremely unlikely. All in all, a proof is only as good as the question it answers. The kernel checks the answer; it is still on us to ask the right question.

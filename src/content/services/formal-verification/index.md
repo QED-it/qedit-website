@@ -1,10 +1,10 @@
 ---
 shortTitle: "formal verification"
-title: "Formal Verification for Cryptographic & Zero-Knowledge Systems"
+title: "Formal Verification of Rust & Cryptographic Code"
 tagline: "We prove cryptographic systems correct with machine-checked proofs in Lean. No critical edge case left to chance."
 intro: "Formal verification replaces 'we tested it' with 'we proved it.' We model protocols and circuits and produce machine-checked proofs of their core security properties."
-metaTitle: "Formal Verification for Cryptography & ZK Circuits (Lean 4)"
-metaDescription: "Formal verification of cryptographic protocols and zero-knowledge circuits. We write machine-checked proofs in Lean 4 for soundness, correctness, and balance conservation. Proven, not just tested."
+metaTitle: "Formal Verification of Rust & Cryptographic Code in Lean 4"
+metaDescription: "Formal verification of critical Rust and cryptographic code. We prove implementations correct with machine-checked proofs in Lean 4, using tooling such as our open-source Keal."
 order: 2
 ---
 
@@ -14,6 +14,14 @@ Testing shows the presence of bugs, never their absence. For consensus-critical 
 
 We work primarily in **Lean 4**, and we apply verification where it earns its cost: consensus-critical code, smart contracts and systems securing significant value, and protocols whose edge cases are impossible to enumerate by hand.
 
+## Formal verification of Rust code
+
+Rust removes whole classes of memory-safety bugs, but the compiler cannot tell you whether a signature check, a range proof or a balance update computes the right thing. That is where formal verification of Rust comes in: we prove that a Rust implementation meets its specification, for every input.
+
+We translate the Rust you ship into Lean 4 with Charon and Aeneas, state what each function must do, and prove that the translated code does it. The proofs are about your actual Rust source, pinned at a commit, not about a separate hand-written model. When code changes, the model is re-derived and the proofs are checked again. We structure this work with [Keal](/services/formal-verification/keal/), our open-source tool for formal verification of Rust in Lean 4.
+
+This is how we help teams ship secure Rust implementations of cryptography: proving Rust code correct where testing and audits can only sample it.
+
 ## What we verify
 
 Our formal verification work spans the same layers as our audits, and we can engage at any one of them — a single property, or an end-to-end proof, depending on what your project needs:
@@ -21,6 +29,7 @@ Our formal verification work spans the same layers as our audits, and we can eng
 1. **ZK circuit verification.** We prove that an arithmetic circuit encodes exactly the statement it is meant to, so that no under-constrained or missing wire lets a prover forge a valid proof for a false statement — the machine-checked counterpart to a circuit soundness audit.
 2. **Proof-system soundness.** We formalize the security properties of the schemes themselves — SNARK soundness, sigma-protocol soundness, and range-proof correctness — and prove they hold under their stated assumptions.
 3. **Protocol and smart-contract verification.** We verify the properties the whole system depends on, such as balance conservation (no value is created or destroyed), nullifier correctness, and the state-transition logic of smart contracts and consensus-critical code.
+4. **Post-quantum cryptography implementations.** Post-quantum schemes such as ML-KEM and ML-DSA are new, intricate code with little production history. We can prove that an implementation matches its specification, so the [migration to post-quantum cryptography](/services/protocol-design/) does not trade one risk for another.
 
 ## How we approach it
 

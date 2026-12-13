@@ -94,7 +94,7 @@ export default function ContactUs() {
 }
 
 export const metadata = {
-  title: 'Contact QEDIT - Audits, Protocol Design & Formal Verification',
+  title: 'Contact QEDIT - Audits, Post-Quantum Migration & Formal Verification',
   description:
     'Talk to QEDIT about a security audit, a post-quantum cryptography migration, or a formal-verification engagement. Tell us what you are building and where you would like our expertise, and we will get back to you.',
   alternates: {
@@ -102,13 +102,13 @@ export const metadata = {
   },
   openGraph: {
     ...OG_DEFAULTS,
-    title: 'Contact QEDIT - Audits, Protocol Design & Formal Verification',
+    title: 'Contact QEDIT - Audits, Post-Quantum Migration & Formal Verification',
     description:
       'Talk to QEDIT about a security audit, a post-quantum cryptography migration, or a formal-verification engagement.',
     url: 'https://qed-it.com/contact-us/',
   },
   twitter: {
     ...TWITTER_DEFAULTS,
-    title: 'Contact QEDIT - Audits, Protocol Design & Formal Verification',
+    title: 'Contact QEDIT - Audits, Post-Quantum Migration & Formal Verification',
   },
 };

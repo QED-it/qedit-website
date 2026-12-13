@@ -31,7 +31,7 @@ const CAPABILITY_META: Record<string, { icon: CapabilityIconName; eyebrow: strin
     icon: 'point-field',
     eyebrow: 'Audits',
   },
-  'Protocol Design': {
+  'Post-Quantum & Protocol Design': {
     icon: 'round-transcript',
     eyebrow: 'Engineering',
   },
@@ -278,16 +278,16 @@ export default function Home() {
 }
 
 export const metadata = {
-  title: 'QEDIT - Applied Cryptography, ZK Proofs & Security Audits',
+  title: 'QEDIT - Formal Verification, Cryptography Audits & Post-Quantum Migration',
   description:
-    "Security audits, protocol design, and formal verification for zero-knowledge proofs and cryptographic systems. The team behind Zcash Shielded Assets and the ZKProof standards effort.",
+    "Formal verification of critical Rust and cryptographic code in Lean, cryptography audits, and post-quantum cryptography migration. The team behind Zcash Shielded Assets.",
   alternates: {
     canonical: 'https://qed-it.com/',
   },
   openGraph: {
-    title: 'QEDIT - Applied Cryptography, ZK Proofs & Security Audits',
+    title: 'QEDIT - Formal Verification, Cryptography Audits & Post-Quantum Migration',
     description:
-      'Security audits, protocol design, and formal verification for zero-knowledge proofs and cryptographic systems.',
+      'Formal verification of critical Rust and cryptographic code, cryptography audits, and post-quantum cryptography migration.',
     url: 'https://qed-it.com/',
     locale: 'en_US',
     type: 'website',

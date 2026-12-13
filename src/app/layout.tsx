@@ -44,7 +44,7 @@ const ORGANIZATION_SCHEMA = {
     url: 'https://qed-it.com/images/logos/qedit-logo.svg',
   },
   description:
-    'QEDIT is an applied cryptography firm. We design cryptographic protocols, audit the systems that implement them, and prove them correct with machine-checked proofs. Our work spans zero-knowledge proofs, formal verification, and privacy-preserving protocol design.',
+    'QEDIT is an applied cryptography firm. We formally verify critical Rust and cryptographic code with machine-checked proofs in Lean, audit cryptographic protocols and their implementations, and help organizations migrate to post-quantum cryptography.',
   foundingDate: '2016',
   knowsAbout: [
     'Zero-Knowledge Proofs',
@@ -53,6 +53,11 @@ const ORGANIZATION_SCHEMA = {
     'Cryptographic Protocol Design',
     'Security Audits',
     'Zcash Shielded Assets',
+    'Post-Quantum Cryptography',
+    'Post-Quantum Cryptography Migration',
+    'Crypto Agility',
+    'Rust Formal Verification',
+    'Lean 4',
   ],
   sameAs: [
     'https://x.com/qeditzkp',
@@ -68,24 +73,24 @@ const ORGANIZATION_SCHEMA = {
 };
 
 export const metadata = {
-  title: 'QEDIT - Applied Cryptography, ZK Proofs & Formal Verification',
+  title: 'QEDIT - Formal Verification, Cryptography Audits & Post-Quantum Migration',
   description:
-    'QEDIT designs cryptographic protocols, audits the systems that implement them, and proves them correct with machine-checked proofs. The team behind Zcash Shielded Assets and a co-founder of the ZKProof standardization effort.',
+    'QEDIT formally verifies critical Rust and cryptographic code with machine-checked proofs in Lean, audits cryptographic protocols, and helps teams migrate to post-quantum cryptography.',
   metadataBase: new URL('https://qed-it.com'),
   // No site-wide canonical: a default here is inherited by every page that
   // doesn't override it, pointing them all at the homepage. Each page sets its own.
   openGraph: {
     ...OG_DEFAULTS,
-    title: 'QEDIT - Applied Cryptography, ZK Proofs & Formal Verification',
+    title: 'QEDIT - Formal Verification, Cryptography Audits & Post-Quantum Migration',
     description:
-      'Security audits, protocol design, and formal verification for zero-knowledge proofs and cryptographic systems.',
+      'Formal verification of critical Rust and cryptographic code, cryptography audits, and post-quantum cryptography migration.',
     url: 'https://qed-it.com/',
   },
   twitter: {
     ...TWITTER_DEFAULTS,
-    title: 'QEDIT - Applied Cryptography, ZK Proofs & Formal Verification',
+    title: 'QEDIT - Formal Verification, Cryptography Audits & Post-Quantum Migration',
     description:
-      'Security audits, protocol design, and formal verification for zero-knowledge proofs and cryptographic systems.',
+      'Formal verification of critical Rust and cryptographic code, cryptography audits, and post-quantum cryptography migration.',
   },
   robots: {
     index: true,

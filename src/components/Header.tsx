@@ -19,7 +19,7 @@ const Header = () => {
       title: 'Services',
       items: [
         { title: 'Security Audits', href: '/services/audits/' },
-        { title: 'Protocol Design', href: '/services/protocol-design/' },
+        { title: 'Post-Quantum & Protocol Design', href: '/services/protocol-design/' },
         { title: 'Formal Verification', href: '/services/formal-verification/' }
       ]
     },

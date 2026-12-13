@@ -59,8 +59,8 @@ export default function ServicesPage() {
             Secure what you&apos;re building
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-10">
-            Talk to the team about an audit, a protocol design, or a
-            formal-verification engagement.
+            Talk to the team about an audit, a post-quantum cryptography
+            migration, or a formal-verification engagement.
           </p>
           <Link
             href="/contact-us"
@@ -75,21 +75,21 @@ export default function ServicesPage() {
 }
 
 export const metadata = {
-  title: 'Services — Security Audits, Protocol Design & Formal Verification | QEDIT',
+  title: 'Services - Cryptography Audits, Post-Quantum Migration & Formal Verification | QEDIT',
   description:
-    'QEDIT designs cryptographic protocols, audits the systems that implement them, and proves them correct with machine-checked proofs in Lean.',
+    'QEDIT formally verifies critical Rust and cryptographic code in Lean 4, audits cryptographic protocols and their implementations, and helps teams migrate to post-quantum cryptography.',
   alternates: {
     canonical: 'https://qed-it.com/services/',
   },
   openGraph: {
     ...OG_DEFAULTS,
-    title: 'Services — Security Audits, Protocol Design & Formal Verification | QEDIT',
+    title: 'Services - Cryptography Audits, Post-Quantum Migration & Formal Verification | QEDIT',
     description:
-      'Security audits, protocol design, and formal verification for zero-knowledge proofs and cryptographic systems.',
+      'Formal verification of critical Rust and cryptographic code, cryptography audits, and post-quantum cryptography migration.',
     url: 'https://qed-it.com/services/',
   },
   twitter: {
     ...TWITTER_DEFAULTS,
-    title: 'Services — Security Audits, Protocol Design & Formal Verification | QEDIT',
+    title: 'Services - Cryptography Audits, Post-Quantum Migration & Formal Verification | QEDIT',
   },
 };

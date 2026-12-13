@@ -55,7 +55,7 @@ const BADGE_TONE_NEUTRAL = 'bg-[#EEF1F3] text-[#39434A]';
 
 export default function Home() {
   const { data } = getMarkdownData<HomePageContent>('pages', 'home.md');
-  const { hero, trustedBy, capabilities, work, zsaHub, closing } = data;
+  const { hero, trustedBy, capabilities, work, tools, zsaHub, closing } = data;
 
   return (
     <>
@@ -220,6 +220,61 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Open-source tools */}
+      {tools && (
+        <section className="bg-white">
+          <div className={`${CONTAINER} py-[104px] grid grid-cols-1 min-[860px]:grid-cols-2 gap-12 min-[860px]:items-center`}>
+            <div className="max-w-[520px]">
+              <span className={`${EYEBROW} mb-4`}>{tools.eyebrow}</span>
+              <h2 className="font-display font-bold text-[32px] min-[860px]:text-[44px] leading-[1.15] tracking-[-0.02em] text-[#1E252B] mb-5">
+                {tools.title}
+              </h2>
+              <p className="text-[18px] leading-[1.6] text-[#39434A]">{tools.description}</p>
+            </div>
+            <div className="flex flex-col gap-6">
+              {tools.items.map((tool) => (
+                <div
+                  key={tool.name}
+                  className="bg-white border border-[#DCE3E7] rounded-2xl p-7 flex flex-col gap-3"
+                >
+                  <div className="flex items-center gap-4">
+                    {tool.logo && (
+                      <Image src={tool.logo} alt="" width={48} height={48} className="w-12 h-12" />
+                    )}
+                    <h3 className="font-display font-bold text-[26px] leading-[1.2] tracking-[-0.02em] text-[#1E252B]">
+                      {tool.name}
+                    </h3>
+                    {tool.status && (
+                      <span className={`${BADGE} ${BADGE_TONE_NEUTRAL} ml-auto`}>{tool.status}</span>
+                    )}
+                  </div>
+                  <p className="font-semibold text-[#1E252B]">{tool.tagline}</p>
+                  <p className="text-sm leading-[1.6] text-[#39434A]">{tool.description}</p>
+                  <div className="flex flex-wrap gap-6 mt-2">
+                    <Link
+                      href={tool.link}
+                      className={`font-bold text-[#1E97C8] hover:opacity-[0.72] ${MOTION}`}
+                    >
+                      {tool.linkText} →
+                    </Link>
+                    {tool.repo && (
+                      <a
+                        href={tool.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`font-bold text-[#39434A] hover:opacity-[0.72] ${MOTION}`}
+                      >
+                        {tool.repoText ?? 'GitHub'} ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ZSA Hub spotlight */}
       <section className="relative bg-[#09053A] text-white overflow-hidden">

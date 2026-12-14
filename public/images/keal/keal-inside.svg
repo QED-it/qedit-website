@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1038" role="img" aria-labelledby="t d">
+<title id="t">Inside Keal: an iterative cycle from Rust to a Lean model</title><desc id="d">A four-step cycle. 1 Extract: Charon and Aeneas translate the pinned Rust into a Lean model, generated. 2 Find the gaps: every function that did not translate, listed by name in the gap report, generated and committed. 3 Patch: rewrite the Rust, or patch the Lean as a fallback, with optional agent skills or by hand; same behavior on all inputs, no new axioms; committed. 4 Review: each patch says why it is safe and ships its tests, is reviewed in a pull request and re-checked by CI. Then re-extract. Every run is recorded.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56CDEE"/></marker><marker id="o" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F08A4B"/></marker></defs>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="960" height="1038" rx="26" fill="#09053A"/>
+
+<g transform="translate(26 24) scale(0.42)"><path d="M14 38H106C102 62 84 76 60 76C36 76 18 62 14 38Z" fill="#FFFFFF"/><path d="M55 74H65L62.5 108H57.5Z" fill="#E8692E"/></g>
+<text x="84" y="58" font-size="26" fill="#FFFFFF" font-weight="700">Inside Keal</text>
+<rect x="24" y="96" width="410" height="188" rx="18" fill="#FFFFFF" fill-opacity="0.07"/>
+<circle cx="60" cy="134" r="17" fill="#56CDEE"/>
+<text x="60" y="140" font-size="17" fill="#09053A" font-weight="700" text-anchor="middle">1</text>
+<text x="88" y="142" font-size="24" fill="#FFFFFF" font-weight="700">Extract</text>
+<text x="46" y="180" font-size="17" fill="#FFFFFF" fill-opacity="0.9">Charon and Aeneas translate the pinned Rust</text>
+<text x="46" y="204" font-size="17" fill="#FFFFFF" fill-opacity="0.9">into a Lean model.</text>
+<rect x="321.6" y="240" width="92.39999999999999" height="26" rx="13" fill="#56CDEE" fill-opacity="0.16"/>
+<text x="367.8" y="258" font-size="13" fill="#56CDEE" font-weight="700" text-anchor="middle">Generated</text>
+<text x="46" y="259" font-size="14" fill="#56CDEE" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill-opacity="0.85">libs/</text>
+<rect x="526" y="96" width="410" height="188" rx="18" fill="#FFFFFF" fill-opacity="0.07"/>
+<circle cx="562" cy="134" r="17" fill="#56CDEE"/>
+<text x="562" y="140" font-size="17" fill="#09053A" font-weight="700" text-anchor="middle">2</text>
+<text x="590" y="142" font-size="24" fill="#FFFFFF" font-weight="700">Find the gaps</text>
+<text x="548" y="180" font-size="17" fill="#FFFFFF" fill-opacity="0.9">Every function that did not translate,</text>
+<text x="548" y="204" font-size="17" fill="#FFFFFF" fill-opacity="0.9">listed by name.</text>
+<rect x="823.6" y="240" width="92.39999999999999" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.16"/>
+<text x="869.8000000000001" y="258" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle">Committed</text>
+<rect x="723.2" y="240" width="92.39999999999999" height="26" rx="13" fill="#56CDEE" fill-opacity="0.16"/>
+<text x="769.4000000000001" y="258" font-size="13" fill="#56CDEE" font-weight="700" text-anchor="middle">Generated</text>
+<text x="548" y="259" font-size="14" fill="#56CDEE" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill-opacity="0.85">docs/gap-report.md</text>
+<rect x="526" y="376" width="410" height="240" rx="18" fill="#FFFFFF" fill-opacity="0.07"/>
+<circle cx="562" cy="414" r="17" fill="#56CDEE"/>
+<text x="562" y="420" font-size="17" fill="#09053A" font-weight="700" text-anchor="middle">3</text>
+<text x="590" y="422" font-size="24" fill="#FFFFFF" font-weight="700">Patch</text>
+<text x="548" y="460" font-size="17" fill="#FFFFFF" fill-opacity="0.9">Rewrite the Rust, or patch the Lean as a</text>
+<text x="548" y="484" font-size="17" fill="#FFFFFF" fill-opacity="0.9">fallback.</text>
+<text x="548" y="516" font-size="16" fill="#F08A4B" font-weight="700">Assisted by Keal's agent skills</text>
+<rect x="823.6" y="572" width="92.39999999999999" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.16"/>
+<text x="869.8000000000001" y="590" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle">Committed</text>
+<text x="548" y="591" font-size="14" fill="#56CDEE" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill-opacity="0.85">patches/</text>
+<rect x="24" y="376" width="410" height="240" rx="18" fill="#FFFFFF" fill-opacity="0.07"/>
+<circle cx="60" cy="414" r="17" fill="#56CDEE"/>
+<text x="60" y="420" font-size="17" fill="#09053A" font-weight="700" text-anchor="middle">4</text>
+<text x="88" y="422" font-size="24" fill="#FFFFFF" font-weight="700">Review</text>
+<text x="46" y="460" font-size="17" fill="#FFFFFF" fill-opacity="0.9">Each patch says why it is safe, and ships</text>
+<text x="46" y="484" font-size="17" fill="#FFFFFF" fill-opacity="0.9">its tests.</text>
+<text x="46" y="518" font-size="16" fill="#FFFFFF" fill-opacity="0.95"><tspan fill="#7BE0A6" font-weight="700">✓</tspan>  Reviewed in a pull request</text>
+<text x="46" y="544" font-size="16" fill="#FFFFFF" fill-opacity="0.95"><tspan fill="#7BE0A6" font-weight="700">✓</tspan>  Re-checked by CI</text>
+<rect x="329.2" y="572" width="84.8" height="26" rx="13" fill="#7BE0A6" fill-opacity="0.16"/>
+<text x="371.59999999999997" y="590" font-size="13" fill="#7BE0A6" font-weight="700" text-anchor="middle">Reviewed</text>
+<path d="M444 156 H516" fill="none" stroke="#56CDEE" stroke-width="3" marker-end="url(#a)"/>
+<path d="M731.0 294 V366" fill="none" stroke="#56CDEE" stroke-width="3" marker-end="url(#a)"/>
+<path d="M516 436 H444" fill="none" stroke="#56CDEE" stroke-width="3" marker-end="url(#a)"/>
+<path d="M229.0 366 V294" fill="none" stroke="#56CDEE" stroke-width="3" marker-end="url(#a)"/>
+<text x="245.0" y="336.0" font-size="16" fill="#56CDEE" font-weight="700">Re-extract</text>
+<rect x="24" y="672" width="912" height="338" rx="18" fill="#F08A4B" fill-opacity="0.06" stroke="#F08A4B" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="46" y="712" font-size="22" fill="#FFFFFF" font-weight="700">Keal's agent skills</text>
+<rect x="258" y="693" width="78" height="26" rx="13" fill="#F08A4B" fill-opacity="0.2"/>
+<text x="297" y="711" font-size="13" fill="#F08A4B" font-weight="700" text-anchor="middle">optional</text>
+<text x="914" y="712" font-size="15" fill="#F08A4B" font-family="SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end">.agent/skills/</text>
+<text x="46" y="744" font-size="16" fill="#FFFFFF" fill-opacity="0.85">Shipped with Keal and written for one task: closing an extraction gap. Your coding agent follows them, one</text>
+<text x="46" y="767" font-size="16" fill="#FFFFFF" fill-opacity="0.85">gap at a time.</text>
+<rect x="46.0" y="800" width="427.0" height="64" rx="10" fill="#FFFFFF" fill-opacity="0.08"/>
+<text x="62.0" y="827" font-size="16" fill="#F08A4B" font-weight="700" font-family="SFMono-Regular, Menlo, Consolas, monospace">extract-pre</text>
+<text x="457.0" y="827" font-size="13" fill="#FFFFFF" fill-opacity="0.6" text-anchor="end">preferred</text>
+<text x="62.0" y="850" font-size="15.5" fill="#FFFFFF" fill-opacity="0.95">Rewrite the Rust</text>
+<rect x="487.0" y="800" width="427.0" height="64" rx="10" fill="#FFFFFF" fill-opacity="0.08"/>
+<text x="503.0" y="827" font-size="16" fill="#F08A4B" font-weight="700" font-family="SFMono-Regular, Menlo, Consolas, monospace">extract-post</text>
+<text x="898.0" y="827" font-size="13" fill="#FFFFFF" fill-opacity="0.6" text-anchor="end">fallback</text>
+<text x="503.0" y="850" font-size="15.5" fill="#FFFFFF" fill-opacity="0.95">Replay the call in Lean</text>
+<text x="46" y="896" font-size="14" fill="#7BE0A6" font-weight="700">Guardrails built into the skills</text>
+<text x="46.0" y="924" font-size="16" fill="#FFFFFF" fill-opacity="0.95"><tspan fill="#7BE0A6" font-weight="700">✓</tspan>  Same behavior on all inputs</text>
+<text x="487.0" y="924" font-size="16" fill="#FFFFFF" fill-opacity="0.95"><tspan fill="#7BE0A6" font-weight="700">✓</tspan>  No new axioms</text>
+<text x="46.0" y="951" font-size="16" fill="#FFFFFF" fill-opacity="0.95"><tspan fill="#7BE0A6" font-weight="700">✓</tspan>  Tests and a mutation check</text>
+<text x="487.0" y="951" font-size="16" fill="#FFFFFF" fill-opacity="0.95"><tspan fill="#7BE0A6" font-weight="700">✓</tspan>  What was tried, recorded in the patch</text>
+<text x="46" y="986" font-size="15" fill="#FFFFFF" fill-opacity="0.65">Or patch by hand, under the same rules.</text>
+<path d="M731.0 666 V626" fill="none" stroke="#F08A4B" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#o)"/>
+</g>
+</svg>

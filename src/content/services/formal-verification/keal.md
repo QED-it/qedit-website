@@ -2,7 +2,7 @@
 title: "Keal: formal verification of Rust in Lean 4"
 context: "Open-source tool"
 types: ["Formal Verification", "Open Source"]
-summary: "Our open-source tool for facilitating the formal verification of Rust in Lean 4. Keal extracts Rust to Lean with Charon and Aeneas, and keeps the source, the Lean model, the extraction gaps and the proofs in one auditable project."
+summary: "Our open-source tool for facilitating the formal verification of Rust in Lean 4. Keal extracts Rust to Lean with Charon and Aeneas, and keeps the source, the Lean model, the extraction gaps and the proofs in one auditable project. Optional agent skills help close the extraction gaps faster."
 metaTitle: "Keal: Open-Source Formal Verification Tool for Rust in Lean 4"
 metaDescription: "Keal is QEDIT's open-source formal verification tool for Rust. It extracts Rust to Lean 4 with Charon and Aeneas, pins the toolchain, records every run, and names what did not translate."
 date: "2026-12-12"
@@ -28,8 +28,10 @@ Keal is an open-source formal verification tool for Rust. It builds a Lean 4 ver
 <source media="(max-width: 639px)" srcset="/images/keal/keal-workflow-mobile.svg">
 <img src="/images/keal/keal-workflow.svg" width="1120" height="530" alt="Your Rust crate, pinned at a commit, goes into Keal. Keal pins the toolchain, applies your patches, runs Charon then Aeneas, records the run and reports the extraction gaps. It generates a Lean model of the Rust, and sets up the place for the spec and proofs you write. Lean's kernel checks that the model meets the spec.">
 </picture>
-<figcaption>Keal turns a pinned Rust crate into a Lean model, and sets up the place for the spec and proofs you write. Lean checks that the model meets the spec.</figcaption>
+<figcaption>Extract, find the gaps, patch, review, then re-extract. Keal's agent skills are optional, and every patch is committed and reviewed, whoever wrote it.</figcaption>
 </figure>
+
+**Every run is recorded.** Each extraction keeps, in `extractions/`, every Charon and Aeneas call with its exact command line, flags and exit code, the full logs and the intermediate files. Anyone can audit how the Lean model was produced, and re-run any step by hand.
 
 We built Keal to support our own [formal verification](/services/formal-verification/) work on Rust cryptography, and we have open-sourced it under the Apache 2.0 license.
 
@@ -50,16 +52,40 @@ Charon and Aeneas do the translation. Keal is everything around it that a real v
 
 Charon and Aeneas translate a subset of Rust. That subset grows as the community contributes to both tools, but Rust is a broad language, and real crates use much more of it than any translator covers today. On a large crate, some code will not extract as written. Keal bakes in a methodology that turns this from a dead end into a routine, auditable process: more of the crate gets through extraction, every step can be reviewed, and the proof work starts from a ready-made structure.
 
+<figure>
+<picture>
+<source media="(max-width: 639px)" srcset="/images/keal/keal-inside-mobile.svg">
+<img src="/images/keal/keal-inside.svg" width="960" height="1038" loading="lazy" alt="Inside Keal, a four-step cycle. 1 Extract: Charon and Aeneas translate the pinned Rust into a Lean model, generated. 2 Find the gaps: every function that did not translate, listed by name in the gap report, generated and committed. 3 Patch: rewrite the Rust, or patch the Lean as a fallback, committed. 4 Review: each patch says why it is safe and ships its tests, is reviewed in a pull request and re-checked by CI. Then re-extract. Step 3 is assisted by Keal's optional agent skills in .agent/skills/: extract-pre rewrites the Rust, preferred, and extract-post replays the call in Lean, as a fallback. Guardrails built into the skills: same behavior on all inputs, no new axioms, tests and a mutation check, and what was tried recorded in the patch. Or patch by hand, under the same rules.">
+</picture>
+<figcaption>Extract, find the gaps, patch, review, then re-extract. The agent skills are optional, and every patch is committed and reviewed, whoever wrote it.</figcaption>
+</figure>
+
 ### Extracting more Rust to Lean with patches
 
 When code falls outside the supported subset, it often only needs to be written slightly differently, for example an iterator closure rewritten as a `for` loop. Keal gives these rewrites a place and a process:
 
 - **Patches** rewrite the Rust before Charon runs.
 - **Each patch is minimal and named.** It is the smallest change that makes the code extract, and it names the gap it closes.
-- **Each rewrite is checked against the original.** A rewrite comes with tests that run it against the original code, so changing the *form* of the code does not change what it does.
+- **Each rewrite is tested.** A Rust rewrite comes with tests that cover every branch of the rewritten code, and a mutation check: break the rewrite on purpose and confirm the tests catch it. Changing the *form* of the code must not change what it does.
 - **Patches are reviewed like code.** They are committed to the project and go through pull requests and CI. Every run resets the source to its pinned commit and re-applies them in order. If the upstream code moves and a patch no longer applies, the run fails instead of drifting.
 
 What still does not translate is not lost: each remaining gap shows up as a named hole in a committed inventory, the gap report, and is closed on the record by a patch, a handwritten fill or a trusted axiom.
+
+### Agent-assisted extraction with Keal's agent skills
+
+Closing extraction gaps is the slowest part of starting a Rust verification project. Each gap means reading a Charon or Aeneas error, finding a rewrite that extracts, and showing a reviewer that it does not change what the code does. Keal ships two agent skills that guide a coding agent through exactly this, one gap at a time:
+
+- **`extract-pre` rewrites the Rust**, the preferred side. It first tries to cut the problem away in the target configuration, then tries at most three distinct rewrite strategies, and only keeps a rewrite that performs the same operations on all inputs.
+- **`extract-post` replays the call in Lean**, the fallback. When a Rust rewrite would change too much, it writes in the extracted Lean the Rust call that Aeneas failed to emit, with its literals, operations and error paths matching.
+
+The skills hold the agent to the same rules as a person:
+
+- **No change in behavior.** A rewrite that drops or adds a guard, changes the output, changes a public signature or swallows an error is refused.
+- **No new trust.** No new axiom in the generated Lean, and no handwritten model instead of the Rust without your approval.
+- **Evidence in the patch.** A Rust patch ships its tests and its mutation check. Each patch opens with a heading that names the gap, the error, what was tried and why the result is equivalent, so a reviewer reads the patch, not the chat.
+- **A clear definition of done.** The function has a Lean body that typechecks, and the gap report is no worse than before.
+
+The skills are optional. They live in the project, and you invoke them explicitly. You can close every gap by hand under the same rules. Because Keal pins every input, records every run, versions every patch and re-checks it all in CI, an agent's work is reviewed exactly like a person's. That is what makes the speed-up safe: the agent accelerates the patching, and the record and the checks keep it honest. The result is a Lean 4 model of your Rust codebase, reached much faster.
 
 ### Auditable Rust-to-Lean extraction
 

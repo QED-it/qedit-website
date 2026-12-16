@@ -39,7 +39,7 @@ The name is **keel + Lean**, pronounced like "keel". A keel is the spine of a sh
 
 ## How formal verification of Rust in Lean 4 works
 
-Keal orchestrates two existing tools, [Charon](https://github.com/AeneasVerif/charon) and [Aeneas](https://github.com/AeneasVerif/aeneas), which translate Rust to Lean:
+Keal orchestrates two existing tools, [Charon](https://github.com/AeneasVerif/charon) and [Aeneas](https://github.com/AeneasVerif/aeneas), which translate Rust to Lean (our primer explains [how proofs connect to real code](/blog/what-is-formal-verification/#connecting-proofs-to-real-code)):
 
 1. **Charon** lowers the Rust source to LLBC, an intermediate language where borrows are made explicit.
 2. **Aeneas** turns LLBC into pure, functional Lean definitions: the Lean model of your Rust code.
@@ -89,7 +89,7 @@ The skills are optional. They live in the project, and you invoke them explicitl
 
 ### Auditable Rust-to-Lean extraction
 
-- **It pins.** The source under verification, Charon, Aeneas, Lean and Mathlib are pinned by commit. Re-running on a new commit of the source re-derives the model instead of letting it drift from the code. What no file can pin, such as the platform, is recorded with each run.
+- **It pins.** The source under verification, Charon, Aeneas, Lean and Mathlib are pinned by commit. Re-running on a new commit of the source re-derives the model instead of letting it [drift from the code](/blog/formal-verification-pitfalls/#7-proofs-that-drift-from-the-code). What no file can pin, such as the platform, is recorded with each run.
 - **It records every run.** Each extraction keeps every Charon and Aeneas call with its exact command line and exit code, the full logs and the intermediate files. Anyone can review how the Lean was produced and re-run any step by hand. A project can publish these records alongside its proofs, for others to check.
 
 ### A project structure for Lean specs and proofs

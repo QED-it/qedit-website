@@ -15,4 +15,4 @@ OrchardZSA is a full protocol, not a feature. Extending Zcash's Orchard shielded
 
 Funded by several Zcash Community Grants over five years, independently audited by Least Authority, and being merged into Zcash's consensus-critical crates ahead of the NU7 upgrade, ZSAs are among the most substantial protocol design efforts we've undertaken.
 
-For the complete technical reference — specifications, audits, research threads, tooling, and talks — see the [ZSA Hub](/zsa-hub).
+For the complete technical reference — specifications, audits, research threads, tooling, and talks — see the [ZSA Hub](/zsa-hub/).

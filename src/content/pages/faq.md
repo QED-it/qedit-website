@@ -11,7 +11,7 @@ questions:
     answer: "A cryptography audit goes into the mathematics, not just the code. We review constraint systems for missing or under-constrained checks, examine whether soundness and zero-knowledge properties actually hold, verify that primitives are correctly instantiated, and check that the implementation matches the specification. Bugs at this level do not show up in conventional code review, and they are the ones that break a protocol outright."
 
   - question: "What is formal verification, and when do I need it?"
-    answer: "Formal verification replaces \"we tested it\" with \"we proved it.\" We build a mathematical model of your protocol or circuit and produce a machine-checked proof that its critical properties hold in every case, not just the cases someone thought to test. It is worth it when a failure would be catastrophic and irreversible — consensus-critical code, systems securing significant value, or anything where an edge case cannot be patched after the fact."
+    answer: "Formal verification replaces \"we tested it\" with \"we proved it.\" We build a mathematical model of your protocol or circuit and produce a machine-checked proof that its critical properties hold in every case, not just the cases someone thought to test. It is worth it when a failure would be catastrophic and irreversible — consensus-critical code, systems securing significant value, or anything where an edge case cannot be patched after the fact. Read our <a href=\"/blog/what-is-formal-verification/\">primer on formal verification</a>, or how to choose between <a href=\"/blog/formal-verification-vs-security-audit/\">formal verification and a security audit</a>."
 
   - question: "Can you formally verify Rust code?"
     answer: "Yes. We translate the Rust you ship into Lean 4 with Charon and Aeneas, write a specification of what each function must do, and prove that the code meets it. The proofs are about your actual Rust source at a pinned commit, and they are re-checked when the code changes. We structure this work with <a href=\"/services/formal-verification/keal/\">Keal</a>, our open-source tool for formal verification of Rust in Lean 4. See our <a href=\"/services/formal-verification/\">formal verification services</a>."
@@ -26,13 +26,13 @@ questions:
     answer: "We work across public blockchains and bespoke permissioned networks. Recent work includes Zcash (protocol design and audits, including Zcash Shielded Assets), Solana (confidential token standards), Ethereum, and enterprise and central bank systems. Our implementation work is largely in Rust, and our formal verification work in Lean."
 
   - question: "What are Zcash Shielded Assets (ZSAs)?"
-    answer: "ZSAs bring arbitrary assets — stablecoins, tokens, NFTs — into Zcash's shielded pool, so they inherit the same privacy as ZEC. QEDIT designed the OrchardZSA protocol. Our <a href=\"/zsa-hub\">ZSA Hub</a> is the canonical reference for the specifications, audits, tooling, and research behind it."
+    answer: "ZSAs bring arbitrary assets — stablecoins, tokens, NFTs — into Zcash's shielded pool, so they inherit the same privacy as ZEC. QEDIT designed the OrchardZSA protocol. Our <a href=\"/zsa-hub/\">ZSA Hub</a> is the canonical reference for the specifications, audits, tooling, and research behind it."
 
   - question: "Are your audit reports public?"
-    answer: "Where the client agrees, yes. Published reports are available on the individual work pages under <a href=\"/services/audits\">Security Audits</a>. Some engagements are confidential and are not published."
+    answer: "Where the client agrees, yes. Published reports are available on the individual work pages under <a href=\"/services/audits/\">Security Audits</a>. Some engagements are confidential and are not published."
 
   - question: "What is ZKProof, and what is QEDIT's role in it?"
-    answer: "ZKProof is the open, industry-and-academia initiative standardizing the use of zero-knowledge proofs. QEDIT was a founding contributor and remains active in the effort. You can read more on our <a href=\"/research\">Research</a> page."
+    answer: "ZKProof is the open, industry-and-academia initiative standardizing the use of zero-knowledge proofs. QEDIT was a founding contributor and remains active in the effort. You can read more on our <a href=\"/research/\">Research</a> page."
 
   - question: "How do engagements typically start?"
     answer: "Get in touch with a short description of what you are building, the scope you have in mind, and your timeline. We will get back to you to discuss what we would look at and what an engagement would involve."

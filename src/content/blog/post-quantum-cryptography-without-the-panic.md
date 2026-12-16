@@ -170,7 +170,7 @@ A quantum computer breaks hardness assumptions, not cryptography as a whole. To 
 - Information-theoretic guarantees, such as the hiding property of Pedersen commitments or the zero-knowledge property of Groth16, survive any adversary, quantum or not. Computational guarantees, such as binding or soundness, do not.
 - Symmetric encryption is only as secure as the key exchange that produced its key. Recorded traffic can be decrypted later, so key exchange is the first thing to migrate.
 - Post-quantum schemes trade size and speed for security. Pick them according to what your system needs to maximise.
-- Migrate proportionately and carefully: what does not need to change should not change, and what does needs well-reviewed, audited implementations.
+- Migrate proportionately and carefully: what does not need to change should not change, and what does needs well-reviewed implementations, audited or [formally verified](/blog/what-is-formal-verification/).
 - Plan by property and by assumption, not by headline.
 
 All in all, the right response to "cryptography is broken" is a question: which assumption, and which property depends on it?

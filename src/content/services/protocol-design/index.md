@@ -17,7 +17,7 @@ We help teams navigate the post-quantum transition, step by step:
 1. **Cryptographic inventory.** We map where a system depends on quantum-vulnerable primitives, in protocols, code, dependencies and stored data, and which of those uses are exposed first.
 2. **Migration plan.** We decide what must move first and how, using hybrid schemes (classical and post-quantum together) where they reduce risk during the transition.
 3. **Quantum-secure design.** We design the quantum-secure version of your protocols, built on standardized schemes such as ML-KEM, ML-DSA and SLH-DSA, and tailored to your target security level and your bandwidth, storage and speed requirements. Post-quantum keys, signatures and ciphertexts are larger than the ones they replace, so these requirements shape the design.
-4. **Integration and review.** We integrate the chosen schemes into your protocols and code, or review your team's integration, and can formally verify the parts that matter most.
+4. **Integration and review.** We integrate the chosen schemes into your protocols and code, or review your team's integration, and can [formally verify](/services/formal-verification/) the parts that matter most.
 
 ## Crypto agility
 

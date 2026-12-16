@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124 418" role="img" aria-labelledby="t d">
+  <title id="t">Two ways to verify Rust in Lean 4: extraction and semantics</title>
+  <desc id="d">Keal's route: your Rust goes through Charon and Aeneas and becomes pure Lean functions. The theorem says the function returns what the spec says. Anneal's route: your Rust is compiled to rustc's MIR, which is captured as data in Lean and run by a Lean model of MIR. The theorem says running the program has no undefined behavior and meets the spec. In both, you write the spec and the proof, and Lean's kernel checks them.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38B1DF"/></marker></defs>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <text x="20" y="34" font-size="12" font-weight="700" letter-spacing="1.6" fill="#1E97C8">KEAL: EXTRACTION</text>
+    <rect x="20" y="48" width="244" height="104" rx="14" fill="#F7F9FA" stroke="#DCE3E7" stroke-width="2"/><text x="38" y="97" font-size="17" font-weight="700" fill="#1E252B">Your Rust</text><text x="38" y="120" font-size="14" fill="#39434A">safe Rust, pinned commit</text>
+    <line x1="269" y1="100" x2="295" y2="100" stroke="#38B1DF" stroke-width="2.5" marker-end="url(#a)"/>
+    <rect x="300" y="48" width="244" height="104" rx="14" fill="#09053A" stroke="#09053A" stroke-width="2"/><text x="318" y="97" font-size="17" font-weight="700" fill="#FFFFFF">Charon + Aeneas</text><text x="318" y="120" font-size="14" fill="#BFE9F7">extract the Rust to Lean</text>
+    <line x1="549" y1="100" x2="575" y2="100" stroke="#38B1DF" stroke-width="2.5" marker-end="url(#a)"/>
+    <rect x="580" y="48" width="244" height="104" rx="14" fill="#EAF9FF" stroke="#38B1DF" stroke-width="2"/><text x="598" y="97" font-size="17" font-weight="700" fill="#1E252B">Lean functions</text><text x="598" y="120" font-size="14" fill="#39434A">pure, no memory model</text>
+    <line x1="829" y1="100" x2="855" y2="100" stroke="#38B1DF" stroke-width="2.5" marker-end="url(#a)"/>
+    <rect x="860" y="48" width="244" height="104" rx="14" fill="#FFF6DF" stroke="#FFC02E" stroke-width="2"/><text x="878" y="88" font-size="17" font-weight="700" fill="#1E252B">Theorem</text><text x="878" y="111" font-size="14" fill="#39434A">the function returns what</text><text x="878" y="129" font-size="14" fill="#39434A">the spec says</text>
+    <text x="20" y="204" font-size="12" font-weight="700" letter-spacing="1.6" fill="#1E97C8">ANNEAL: SEMANTICS</text>
+    <rect x="20" y="218" width="244" height="104" rx="14" fill="#F7F9FA" stroke="#DCE3E7" stroke-width="2"/><text x="38" y="267" font-size="17" font-weight="700" fill="#1E252B">Your Rust</text><text x="38" y="290" font-size="14" fill="#39434A">safe or unsafe</text>
+    <line x1="269" y1="270" x2="295" y2="270" stroke="#38B1DF" stroke-width="2.5" marker-end="url(#a)"/>
+    <rect x="300" y="218" width="244" height="104" rx="14" fill="#09053A" stroke="#09053A" stroke-width="2"/><text x="318" y="258" font-size="17" font-weight="700" fill="#FFFFFF">rustc MIR, captured</text><text x="318" y="281" font-size="14" fill="#BFE9F7">the program, as data in</text><text x="318" y="299" font-size="14" fill="#BFE9F7">Lean</text>
+    <line x1="549" y1="270" x2="575" y2="270" stroke="#38B1DF" stroke-width="2.5" marker-end="url(#a)"/>
+    <rect x="580" y="218" width="244" height="104" rx="14" fill="#EAF9FF" stroke="#38B1DF" stroke-width="2"/><text x="598" y="258" font-size="17" font-weight="700" fill="#1E252B">Lean model of MIR</text><text x="598" y="281" font-size="14" fill="#39434A">runs it step by step, with</text><text x="598" y="299" font-size="14" fill="#39434A">memory</text>
+    <line x1="829" y1="270" x2="855" y2="270" stroke="#38B1DF" stroke-width="2.5" marker-end="url(#a)"/>
+    <rect x="860" y="218" width="244" height="104" rx="14" fill="#FFF6DF" stroke="#FFC02E" stroke-width="2"/><text x="878" y="258" font-size="17" font-weight="700" fill="#1E252B">Theorem</text><text x="878" y="281" font-size="14" fill="#39434A">running it has no undefined</text><text x="878" y="299" font-size="14" fill="#39434A">behavior and meets the spec</text>
+    <rect x="20" y="360" width="1084" height="38" rx="19" fill="#FFC02E"/><text x="562.0" y="384" font-size="14" font-weight="700" fill="#1E252B" text-anchor="middle">In both: you write the spec and the proof in Lean, and Lean's kernel checks them</text>
+  </g>
+</svg>

@@ -20,7 +20,7 @@ For an introduction to the topic, read our [primer on formal verification](/blog
 
 Rust removes whole classes of memory-safety bugs, but the compiler cannot tell you whether a signature check, a range proof or a balance update computes the right thing. That is where formal verification of Rust comes in: we prove that a Rust implementation meets its specification, for every input.
 
-We translate the Rust you ship into Lean 4 with Charon and Aeneas, state what each function must do, and prove that the translated code does it. The proofs are about your actual Rust source, pinned at a commit, not about a separate hand-written model. When code changes, the model is re-derived and the proofs are checked again. We structure this work with [Keal](/services/formal-verification/keal/), our open-source tool for formal verification of Rust in Lean 4.
+We translate the Rust you ship into Lean 4 with Charon and Aeneas, state what each function must do, and prove that the translated code does it. The proofs are about your actual Rust source, pinned at a commit, not about a separate hand-written model. When code changes, the model is re-derived and the proofs are checked again. We structure this work with [Keal](/services/formal-verification/keal/), our open-source tool for formal verification of Rust in Lean 4. Our post on [Anneal and Keal](/blog/anneal-vs-keal-rust-formal-verification/) compares two ways to bring Rust into Lean.
 
 This is how we help teams ship secure Rust implementations of cryptography: proving Rust code correct where testing and audits can only sample it.
 

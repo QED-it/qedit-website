@@ -1,8 +1,12 @@
-// External links are nofollow by default. To let one be followed, add it here:
-//   'example.com'           every page on that host (subdomains are separate)
-//   'github.com/some-org'   that path and everything under it
+// External links are nofollow by default.
+// Only the external domains below get a `follow` link attribute (good for SEO)
 /** @type {string[]} */
-export const FOLLOW = [];
+export const FOLLOW = [
+  'zkproof.org',        // the whole site
+  'github.com/QED-it',  // that path and everything under it
+  'x.com/qeditzkp',
+  'linkedin.com/company/qedit',
+];
 
 const SITE_HOST = 'qed-it.com';
 

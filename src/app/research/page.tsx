@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { ResearchPageContent } from '@/types/blocks';
 import { OG_DEFAULTS, TWITTER_DEFAULTS } from '@/lib/seo';
+import { linkRel } from '@/lib/links.mjs';
 
 export default function Research() {
   const { data } = getMarkdownData<ResearchPageContent>('pages', 'research.md');
@@ -62,7 +63,7 @@ export default function Research() {
               <a
                 href={zkproof.linkHref}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={linkRel(zkproof.linkHref)}
                 className="inline-block bg-[#38b1df] text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-[#2c97c2] transition-colors"
               >
                 {zkproof.linkText} →
@@ -112,7 +113,7 @@ export default function Research() {
                 <a
                   href={item.linkHref}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={linkRel(item.linkHref)}
                   className="text-[#38b1df] font-medium hover:text-[#2c97c2] transition-colors"
                 >
                   {item.linkText} →

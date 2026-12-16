@@ -2,6 +2,7 @@ import { getMarkdownData } from '@/lib/markdown';
 import Image from 'next/image';
 import Link from 'next/link';
 import { OG_DEFAULTS, TWITTER_DEFAULTS } from '@/lib/seo';
+import { linkRel } from '@/lib/links.mjs';
 
 interface TeamMember {
   name: string;
@@ -98,7 +99,7 @@ export default function AboutUs() {
                         <a 
                           href={member.socialLinks.twitter}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel={linkRel(member.socialLinks.twitter)}
                           className="text-gray-400 hover:text-[#38b1df]"
                         >
                           <span className="sr-only">X (Twitter)</span>
@@ -112,7 +113,7 @@ export default function AboutUs() {
                         <a 
                           href={member.socialLinks.linkedin}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel={linkRel(member.socialLinks.linkedin)}
                           className="text-gray-400 hover:text-[#38b1df]"
                         >
                           <span className="sr-only">LinkedIn</span>
@@ -161,7 +162,7 @@ export default function AboutUs() {
                           <a 
                             href={member.socialLinks.twitter}
                             target="_blank"
-                            rel="noopener noreferrer"
+                            rel={linkRel(member.socialLinks.twitter)}
                             className="text-gray-400 hover:text-[#38b1df]"
                           >
                             <span className="sr-only">X (Twitter)</span>
@@ -175,7 +176,7 @@ export default function AboutUs() {
                           <a 
                             href={member.socialLinks.linkedin}
                             target="_blank"
-                            rel="noopener noreferrer"
+                            rel={linkRel(member.socialLinks.linkedin)}
                             className="text-gray-400 hover:text-[#38b1df]"
                           >
                             <span className="sr-only">LinkedIn</span>
@@ -248,7 +249,7 @@ export default function AboutUs() {
               {pageData.partners.partners.map((partner, index) => (
                 <div key={index} className="relative h-12">
                   {partner.url ? (
-                    <a href={partner.url} target="_blank" rel="noopener noreferrer" className="block relative h-full w-full">
+                    <a href={partner.url} target="_blank" rel={linkRel(partner.url)} className="block relative h-full w-full">
                       <Image
                         src={partner.logo}
                         alt={partner.name}

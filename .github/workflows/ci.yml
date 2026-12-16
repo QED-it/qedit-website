@@ -33,3 +33,7 @@ jobs:
       # Catches things like /news/<slug> entries with no matching route.
       - name: Check sitemap URLs resolve to built pages
         run: node scripts/check-sitemap.mjs
+
+      # Fail the PR if an external link is missing nofollow
+      - name: Check external links are nofollow
+        run: node scripts/check-links.mjs

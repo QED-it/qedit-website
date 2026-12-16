@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { addNofollow } from '@/lib/links.mjs';
 
 interface FAQAccordionProps {
   questions: Array<{
@@ -58,7 +59,7 @@ export default function FAQAccordion({ questions }: FAQAccordionProps) {
             <div className="pb-6">
               <p 
                 className="text-gray-600 text-lg"
-                dangerouslySetInnerHTML={{ __html: faq.answer }}
+                dangerouslySetInnerHTML={{ __html: addNofollow(faq.answer) }}
               />
             </div>
           </div>

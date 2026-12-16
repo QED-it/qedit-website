@@ -1,6 +1,7 @@
 import { getMarkdownData } from '@/lib/markdown';
 import Image from 'next/image';
 import Link from 'next/link';
+import { linkRel } from '@/lib/links.mjs';
 
 interface SecurityContent {
   title: string;
@@ -65,7 +66,7 @@ export default function Security() {
                   href="https://www.iso.org/standard/27001"
                   className="text-[#38b1df] hover:text-[#2d8eb2]"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={linkRel('https://www.iso.org/standard/27001')}
                 >
                   {pageData.content.standardsLink1}
                 </Link>{' '}
@@ -81,7 +82,7 @@ export default function Security() {
                   href="https://www.iso.org/standard/27001"
                   className="text-[#38b1df] hover:text-[#2d8eb2]"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={linkRel('https://www.iso.org/standard/27001')}
                 >
                   {pageData.content.iso.standardsLink2}
                 </Link>{' '}

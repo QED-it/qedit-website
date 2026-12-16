@@ -3,6 +3,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { marked, type Tokens } from 'marked';
 import katex from 'katex';
+import { addNofollow } from './links.mjs';
 
 const contentDirectory = path.join(process.cwd(), 'src/content');
 
@@ -115,7 +116,10 @@ const mathInline = {
   },
 };
 
-marked.use({ extensions: [calloutExtension, ctaExtension, mathBlock, mathInline] });
+marked.use({
+  extensions: [calloutExtension, ctaExtension, mathBlock, mathInline],
+  hooks: { postprocess: addNofollow },
+});
 
 export function getMarkdownData<T>(subFolder: string, fileName: string): { data: T; content: string } {
     const filePath = path.join(contentDirectory, subFolder, fileName);

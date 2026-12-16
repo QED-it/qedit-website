@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "check:sitemap": "node scripts/check-sitemap.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "gen:icons": "node scripts/gen-capability-icons.mjs"
   },
   "dependencies": {

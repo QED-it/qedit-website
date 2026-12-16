@@ -2,6 +2,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { linkRel } from '@/lib/links.mjs';
 
 interface Testimonial {
   quote: string;
@@ -53,7 +54,7 @@ export default function TestimonialsCarousel({
                 href={items[currentSlide].link}
                 className="text-blue-600 hover:text-blue-700 mt-4 inline-block"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={linkRel(items[currentSlide].link)}
               >
                 Read more →
               </Link>

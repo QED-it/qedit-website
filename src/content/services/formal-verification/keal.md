@@ -46,7 +46,7 @@ Keal orchestrates two existing tools, [Charon](https://github.com/AeneasVerif/ch
 3. **You write** the specifications and proofs in Lean, plus handwritten fills for anything that did not translate.
 4. **Lean checks** every proof with `lake build`. A theorem that builds is a machine-checked statement about the Rust code.
 
-Charon and Aeneas do the translation. Keal is everything around it that a real verification project needs.
+Charon and Aeneas do the translation. Keal is everything around it that a real verification project needs. For how this differs from Google's verifier, read [Anneal vs Keal](/blog/anneal-vs-keal-rust-formal-verification/).
 
 ## What Keal adds to Charon and Aeneas
 

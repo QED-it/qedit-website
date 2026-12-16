@@ -27,7 +27,7 @@ zkInterface specifies a small, purely functional, message-based interface built 
 
 ## Why it matters
 
-Interoperability is a precondition for a healthy zero-knowledge proof ecosystem. It lets developers choose the best frontend for expressing a circuit and the best backend for proving it, reuse low-level building blocks across projects, and build shared benchmarks. By standardizing the boundary between frontends and backends, zkInterface reduces lock-in and makes advanced cryptography more composable — the same philosophy behind QEDIT's broader work on [zero-knowledge standardization](/research).
+Interoperability is a precondition for a healthy zero-knowledge proof ecosystem. It lets developers choose the best frontend for expressing a circuit and the best backend for proving it, reuse low-level building blocks across projects, and build shared benchmarks. By standardizing the boundary between frontends and backends, zkInterface reduces lock-in and makes advanced cryptography more composable — the same philosophy behind QEDIT's broader work on [zero-knowledge standardization](/research/).
 
 ## Resources
 

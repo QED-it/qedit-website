@@ -18,7 +18,7 @@ We specialize in cryptography-heavy codebases: protocol implementations, proof s
 
 ## Post-quantum cryptography audits
 
-We audit post-quantum implementations, such as ML-KEM, ML-DSA and SLH-DSA, against their specifications, including parameter choices, encodings, and constant-time behavior. We also review systems for post-quantum readiness: which components rely on assumptions a quantum computer breaks, which data or signatures are exposed first, and whether the design is crypto-agile enough to swap schemes. From there we can help plan the [migration to post-quantum cryptography](/services/protocol-design/).
+We audit post-quantum implementations, such as ML-KEM, ML-DSA and SLH-DSA, against their specifications, including parameter choices, encodings, and constant-time behavior. We also review systems for post-quantum readiness: which components rely on assumptions [a quantum computer breaks](/blog/post-quantum-cryptography-without-the-panic/), which data or signatures are exposed first, and whether the design is crypto-agile enough to swap schemes. From there we can help plan the [migration to post-quantum cryptography](/services/protocol-design/).
 
 ## Languages and ecosystems
 
@@ -27,3 +27,5 @@ We audit Rust cryptography above all — with additional experience in C++ and G
 ## How a cryptography audit works
 
 Every engagement starts from the specification. We compare the implementation against the spec line by line, reason about the security properties each component is relied on for — collision resistance, binding and hiding, zero-knowledge — and check that the constraint system enforces exactly what the protocol requires: no more and no less. When a scheme isn't fully specified, we can help close that gap as part of the audit — we've worked with teams to put a proper specification together first, then audited the implementation against it. You receive a written report with severity-rated findings, concrete reproductions, and actionable recommendations.
+
+For the most critical components, an audit pairs well with [formal verification](/services/formal-verification/). Our post on [formal verification vs security audits](/blog/formal-verification-vs-security-audit/) explains how to combine them. We also [audit formal verification work](/blog/formal-verification-vs-security-audit/#auditing-formal-verification-work) itself.

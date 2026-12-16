@@ -14,6 +14,8 @@ Testing shows the presence of bugs, never their absence. For consensus-critical 
 
 We work primarily in **Lean 4**, and we apply verification where it earns its cost: consensus-critical code, smart contracts and systems securing significant value, and protocols whose edge cases are impossible to enumerate by hand.
 
+For an introduction to the topic, read our [primer on formal verification](/blog/what-is-formal-verification/). To see how it compares with an audit, read [formal verification or security audit?](/blog/formal-verification-vs-security-audit/)
+
 ## Formal verification of Rust code
 
 Rust removes whole classes of memory-safety bugs, but the compiler cannot tell you whether a signature check, a range proof or a balance update computes the right thing. That is where formal verification of Rust comes in: we prove that a Rust implementation meets its specification, for every input.
@@ -36,6 +38,8 @@ Our formal verification work spans the same layers as our audits, and we can eng
 A verification engagement is a cryptography problem before it is a proof-engineering problem. We start by turning a system's security-critical mechanisms into precise mathematical statements — capturing the structure that actually matters, such as sigma-protocol soundness, range-proof correctness, or balance conservation — and only then design the theorem boundaries, proof strategy, and reusable Lean libraries needed to discharge them.
 
 We then connect the formal model back to the real codebase, building the extraction and checking workflow that keeps the proof tied to the implementation it is meant to be about. For Rust, one of the tools we use to structure and automate that workflow is [Keal](/services/formal-verification/keal/), which we have open-sourced. Where repetitive proof work can be accelerated with automation and LLM-assisted proof engineering, we use it — without weakening review standards.
+
+We also review existing verification work: the specification, the axioms, the model and the trusted computing base. Our post on [formal verification pitfalls](/blog/formal-verification-pitfalls/) covers what such a review looks for.
 
 ## The team
 

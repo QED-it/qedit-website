@@ -1,6 +1,7 @@
 import { getMarkdownData } from '@/lib/markdown';
 import Image from 'next/image';
 import Link from 'next/link';
+import { linkRel } from '@/lib/links.mjs';
 
 interface SpreadsheetPageContent {
   hero: {
@@ -62,7 +63,7 @@ export default function QeditForSpreadsheets() {
               <Link
                 href="https://appsource.microsoft.com/en-us/product/office/WA200001685"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={linkRel('https://appsource.microsoft.com/en-us/product/office/WA200001685')}
                 className="border-2 border-[#38b1df] text-white px-8 py-3 rounded-full text-lg font-normal hover:bg-[#38b1df] transition-all"
               >
                 {pageData.hero.cta}

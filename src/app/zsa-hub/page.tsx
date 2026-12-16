@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { ZsaHubPageContent } from '@/types/blocks';
 import { getServiceSlugs, getServiceMeta } from '@/lib/services';
 import { OG_DEFAULTS, TWITTER_DEFAULTS } from '@/lib/seo';
+import { linkRel } from '@/lib/links.mjs';
 
 export default function ZsaHub() {
   const { data } = getMarkdownData<ZsaHubPageContent>('pages', 'zsa-hub.md');
@@ -160,7 +161,7 @@ export default function ZsaHub() {
                   <a
                     href={m.href}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel={linkRel(m.href)}
                     className="inline-block mt-2 text-sm text-[#38b1df] font-medium hover:underline"
                   >
                     {m.linkLabel ?? 'Read more'} →
@@ -202,7 +203,7 @@ export default function ZsaHub() {
                       key={link.href}
                       href={link.href}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel={linkRel(link.href)}
                       className="block text-sm text-[#38b1df] font-medium hover:underline"
                     >
                       {link.label} →
@@ -239,7 +240,7 @@ export default function ZsaHub() {
                       key={link.href}
                       href={link.href}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel={linkRel(link.href)}
                       className="group block p-6 rounded-xl border border-gray-200 hover:border-[#38b1df] transition-colors"
                     >
                       <h3 className="text-base font-semibold text-gray-900 group-hover:text-[#38b1df] transition-colors mb-1">
@@ -285,7 +286,7 @@ export default function ZsaHub() {
                     <a
                       href={item.linkHref}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel={linkRel(item.linkHref)}
                       className="inline-block mt-3 text-sm text-[#38b1df] font-medium hover:underline"
                     >
                       {item.linkLabel ?? 'Learn more'} →

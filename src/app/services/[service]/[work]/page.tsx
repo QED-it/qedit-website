@@ -11,6 +11,7 @@ import { markdownToArticle } from '@/lib/markdown';
 import ArticleBody from '@/components/ArticleBody';
 import WorkCard from '@/components/WorkCard';
 import { socialMetadata } from '@/lib/seo';
+import { linkRel } from '@/lib/links.mjs';
 
 type Params = Promise<{ service: string; work: string }>;
 
@@ -100,7 +101,7 @@ export default async function WorkPage({ params }: { params: Params }) {
             <a
               href={w.report}
               target="_blank"
-              rel="noopener noreferrer"
+              rel={linkRel(w.report)}
               className="inline-block bg-[#38b1df] text-white px-6 py-3 rounded-full font-medium hover:bg-[#2c97c2] transition-colors mb-12"
             >
               {w.reportLabel ?? 'Read the report'} →

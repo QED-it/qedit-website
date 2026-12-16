@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import { linkRel } from '@/lib/links.mjs';
 
 type MenuItem = {
   title: string;
@@ -88,7 +89,7 @@ const Header = () => {
                     href={item.href}
                     className="text-white hover:text-[#38b1df] transition-colors text-xl"
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel={linkRel(item.href)}
                   >
                     {item.title}
                   </a>
@@ -151,7 +152,7 @@ const Header = () => {
                         href={item.href}
                         className="text-white hover:text-[#38b1df] transition-colors text-xl"
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel={linkRel(item.href)}
                       >
                         {item.title}
                       </a>

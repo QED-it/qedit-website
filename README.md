@@ -58,6 +58,10 @@ The website uses Markdown files for content management. Content is organized int
 
 Each Markdown file includes frontmatter for metadata and content organization.
 
+### External links
+
+External links are `nofollow` by default, in Markdown and in JSX. To let one be followed, add its domain or URL to `FOLLOW` in `src/lib/links.mjs`. In JSX, set `rel={linkRel(href)}` on external links. `npm run check:links` checks the built site, and CI runs it on every pull request.
+
 ## Development Features
 
 - **Turbopack**: Enabled for faster development experience

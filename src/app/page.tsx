@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { HomePageContent } from '@/types/blocks';
 import CapabilityIcon, { type CapabilityIconName } from '@/components/CapabilityIcon';
+import { linkRel } from '@/lib/links.mjs';
 
 const CONTAINER = 'max-w-[1200px] mx-auto px-6 min-[860px]:px-10';
 
@@ -262,7 +263,7 @@ export default function Home() {
                       <a
                         href={tool.repo}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel={linkRel(tool.repo)}
                         className={`font-bold text-[#39434A] hover:opacity-[0.72] ${MOTION}`}
                       >
                         {tool.repoText ?? 'GitHub'} ↗

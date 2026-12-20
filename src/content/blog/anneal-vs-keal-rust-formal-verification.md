@@ -58,13 +58,13 @@ Anneal takes the Rust compiler's own intermediate representation, MIR, and recor
 
 This is harder to work with, but it can express things that extraction cannot. "This pointer is aligned, live and points to initialized memory" is a statement about memory, so you need a model of memory to say it.
 
-Google is open about what has to be trusted. Anneal's [README](https://github.com/google/anneal#readme) and [threat model](https://github.com/google/anneal/blob/main/THREAT_MODEL.md) set out which components are trusted and why, and its MIR semantics are tested against `rustc` and Miri. For the basic scalar subset, they are also proved to agree with a reference model.
+Google is open about what has to be trusted. Anneal's [README](https://github.com/google/anneal#readme) and [threat model](https://github.com/google/anneal/blob/main/THREAT_MODEL.md) set out which components are trusted and why, and its MIR semantics are tested against `rustc` and Miri. For the basic scalar subset, they are also proved to soundly abstract a reference model of MIR, a pinned version of lean-miri.
 
 ## Does Anneal use Aeneas?
 
 Not today. According to its [acknowledgments](https://github.com/google/anneal/blob/main/ACKNOWLEDGMENTS.md), early versions of Anneal used Charon and Aeneas, and the current design replaced them with its own MIR capture and semantics.
 
-The reason is instructive. Aeneas assumes the code it extracts is free of undefined behavior, which is reasonable for safe Rust. Anneal's goal is to prove exactly that for `unsafe` code, so it cannot start by assuming it.
+The acknowledgments do not say why, but we can see a reason. Aeneas assumes the code it extracts is free of undefined behavior, which is reasonable for safe Rust. Anneal's goal is to prove exactly that for `unsafe` code, so it cannot start by assuming it. Anneal's [design notes](https://github.com/google/anneal/blob/main/docs/trust/mir-correspondence-design.md) make the same argument for not using Aeneas as their reference model.
 
 The two may meet again. Anneal's documentation describes a [planned bridge to Aeneas](https://github.com/google/anneal/blob/main/docs/extending/aeneas-interop-bridge.md): verify the safe code through Aeneas, verify the `unsafe` functions it calls with Anneal, and join the two proofs in Lean. It is a design, not a shipped feature, but we think it is the right direction. In a Keal project, an `unsafe` function is a gap that you fill by hand and then trust. A bridge like this could turn that trust into a proof.
 
@@ -74,9 +74,9 @@ The two may meet again. Anneal's documentation describes a [planned bridge to Ae
 
 Anneal's [alpha guide](https://github.com/google/anneal/blob/main/docs/alpha.md) is precise about its scope:
 
-- **The stable core is small.** The basic profile covers scalar code: integers, booleans, characters and simple enums, with no references or pointers.
-- **More is available as an experiment.** A second profile adds references, raw pointers, slices, structs, `Vec` and `Box`. It does not model pointer aliasing rules by default.
-- **Whole-crate verification needs a crate with no required dependencies.** You can also verify selected functions.
+- **The default profile is small.** It covers scalar code: integers, booleans, characters and simple enums, with no references or pointers.
+- **More is available as an experiment.** A second profile adds references, raw pointers, slices, structs, `Vec` and `Box`. It does not model pointer aliasing rules yet, so functions that mix references and raw pointers are refused.
+- **The crate must have no required dependencies,** whether you verify the whole crate or selected functions. The only exception is a low-level capture path that takes pinned, prebuilt dependencies.
 - **Overflow checks are off by default.** Anneal models a default release build, where `+` wraps. Pass `--overflow-checks` to model a build that panics instead.
 - **The trusted base has not been independently audited yet,** and Google says not to rely on the alpha as a production guarantee.
 

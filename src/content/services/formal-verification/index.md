@@ -6,6 +6,8 @@ intro: "Formal verification replaces 'we tested it' with 'we proved it.' We mode
 metaTitle: "Formal Verification of Rust & Cryptographic Code in Lean 4"
 metaDescription: "Formal verification of critical Rust and cryptographic code. We prove implementations correct with machine-checked proofs in Lean 4, using tooling such as our open-source Keal."
 order: 2
+blogTitle: "Formal verification articles"
+blogTopics: ["Formal verification"]
 ---
 
 ## Why formal verification

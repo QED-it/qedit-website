@@ -10,6 +10,8 @@ import {
 import { markdownToArticle } from '@/lib/markdown';
 import ArticleBody from '@/components/ArticleBody';
 import WorkCard from '@/components/WorkCard';
+import RelatedPosts from '@/components/RelatedPosts';
+import { getPostsByTopics } from '@/lib/blog';
 import { socialMetadata } from '@/lib/seo';
 import { linkRel } from '@/lib/links.mjs';
 
@@ -137,6 +139,15 @@ export default async function WorkPage({ params }: { params: Params }) {
             </div>
           </div>
         </section>
+      )}
+
+      {/* Blog posts on this service's topics */}
+      {(w.blogTopics ?? svc?.blogTopics) && (
+        <RelatedPosts
+          title={(w.blogTopics ? null : svc?.blogTitle) ?? 'From the blog'}
+          posts={getPostsByTopics(w.blogTopics ?? svc?.blogTopics ?? [])}
+          tone={otherWorks.length > 0 ? 'white' : 'gray'}
+        />
       )}
     </>
   );

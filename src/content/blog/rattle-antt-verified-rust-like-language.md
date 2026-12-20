@@ -3,6 +3,7 @@ title: "Rattle and AnTT vs Rust and Lean: Anthropic's formal verification stack"
 description: "What Anthropic's Rattle language and AnTT proof assistant are, how they verify software down to x86 bytes, and how they compare with Lean and Rust formal verification tools: Keal, Anneal, SeaLean and Zigolean."
 date: "2026-12-19"
 authors: ["Antoine Rondelet"]
+topics: ["Formal verification", "Rust", "Lean"]
 ---
 
 Anthropic has published [Rattle](https://github.com/anthropics/rattle), a Rust-like programming language whose programs carry machine-checked proofs, together with **AnTT**, the proof assistant in which those proofs are written. Both are released as a research preview.

@@ -3,6 +3,7 @@ title: "Post-quantum cryptography without the panic: what a quantum computer act
 description: "Not all cryptography falls to a quantum computer. What it breaks and what it does not, why key exchange is the weak link, the size and speed cost of post-quantum schemes, and how to plan a proportionate migration."
 date: "2026-12-01"
 authors: ["Antoine Rondelet"]
+topics: ["Post-quantum cryptography"]
 ---
 
 Whenever a headline announces that cryptography is broken, it is usually missing some nuance. Sometimes, a real result comes out showing that a specific curve, scheme or parameter set is weaker than we thought. That is news, and it deserves attention. But "cryptography is broken" is never the right way to think about it.

@@ -18,6 +18,8 @@ export interface ServiceMeta {
   ogImage?: string; // social share image, defaults to the QEDIT image
   ogImageAlt?: string;
   order?: number;
+  blogTitle?: string; // heading of the blog posts block
+  blogTopics?: string[]; // blog topics shown on the service and its work pages
   content: string; // markdown body (long-form intro)
 }
 
@@ -33,6 +35,7 @@ export interface WorkMeta {
   canonical?: string; // SEO canonical URL override; defaults to self
   ogImage?: string; // social share image, defaults to the QEDIT image
   ogImageAlt?: string;
+  blogTopics?: string[]; // overrides the service's blog topics; [] hides the block
   heroImage?: string; // image above the write-up, 1200x630
   heroImageAlt?: string;
   date?: string;
@@ -71,6 +74,8 @@ export function getServiceMeta(slug: string): ServiceMeta | null {
     ogImage: data.ogImage,
     ogImageAlt: data.ogImageAlt,
     order: data.order,
+    blogTitle: data.blogTitle,
+    blogTopics: data.blogTopics,
     content,
   };
 }
@@ -131,6 +136,7 @@ export function getWork(service: string, work: string): WorkMeta | null {
     ogImage: data.ogImage,
     ogImageAlt: data.ogImageAlt,
     heroImage: data.heroImage,
+    blogTopics: data.blogTopics,
     heroImageAlt: data.heroImageAlt,
     date: data.date,
     report: data.report,

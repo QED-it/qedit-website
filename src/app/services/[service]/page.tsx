@@ -8,6 +8,8 @@ import {
 import { markdownToArticle } from '@/lib/markdown';
 import ArticleBody from '@/components/ArticleBody';
 import WorkCard from '@/components/WorkCard';
+import RelatedPosts from '@/components/RelatedPosts';
+import { getPostsByTopics } from '@/lib/blog';
 import { socialMetadata } from '@/lib/seo';
 
 type Params = Promise<{ service: string }>;
@@ -153,6 +155,14 @@ export default async function ServicePage({ params }: { params: Params }) {
             </div>
           </div>
         </section>
+      )}
+
+      {/* Blog posts on this service's topics */}
+      {meta.blogTopics && (
+        <RelatedPosts
+          title={meta.blogTitle ?? 'From the blog'}
+          posts={getPostsByTopics(meta.blogTopics)}
+        />
       )}
     </>
   );

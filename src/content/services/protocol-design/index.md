@@ -6,6 +6,8 @@ intro: "We design quantum-secure cryptographic protocols, tailored to your secur
 metaTitle: "Post-Quantum Cryptography Migration & Protocol Design"
 metaDescription: "Post-quantum cryptography migration and crypto agility. We design quantum-secure cryptographic protocols tailored to your requirements, and help you plan and carry out the transition."
 order: 3
+blogTitle: "Post-quantum cryptography articles"
+blogTopics: ["Post-quantum cryptography"]
 ---
 
 ## Post-quantum cryptography migration

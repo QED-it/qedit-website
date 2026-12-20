@@ -5,18 +5,14 @@ date: "2026-12-16"
 authors: ["Antoine Rondelet"]
 ---
 
-Rust formal verification had a busy December. Google's [Anneal](https://github.com/google/anneal), a formal verifier for Rust built on Lean 4, reached the top of Hacker News on December 9. A few days later, we open-sourced [Keal](/services/formal-verification/keal/), our own tool for formal verification of Rust in Lean 4.
+Google's [Anneal](https://github.com/google/anneal) and [Keal](/services/formal-verification/keal/), the tool we open-sourced, both bring formal verification of Rust to Lean 4.
 
-Same language, same proof assistant, same month. So the obvious question is how they compare, and the short answer is that they solve different problems:
+Same language, same proof assistant. So the obvious question is how they compare, and the short answer is that they solve different problems:
 
 - **Anneal** reasons about what the compiled program does, step by step, memory included. Its main target is `unsafe` Rust.
 - **Keal** extracts Rust into ordinary Lean functions, using Charon and Aeneas, and gives the whole verification project a structure. Its main target is the functional correctness of safe Rust, such as cryptographic code.
 
-This post explains both approaches, what each tool supports today, what happened when we ran Anneal on our own example, and how to choose.
-
-:::info
-**Disclosure.** We build Keal, so we are not neutral. We have linked the sources so you can check our claims. Both projects are experimental and moving quickly: this post describes Keal 0.1.0 and Anneal 0.2.0-alpha.18, along with the documentation on Anneal's main branch as of December 15, 2026.
-:::
+This post explains both approaches, what each tool supports today, what happened when we ran Anneal on our own example, and how to choose. It is based on Keal 0.1.0 and Anneal 0.2.0-alpha.18, and both tools are moving quickly.
 
 ## Anneal vs Keal at a glance
 
@@ -62,7 +58,7 @@ Google is open about what has to be trusted. Anneal's [README](https://github.co
 
 ## Does Anneal use Aeneas?
 
-Not today. According to its [acknowledgments](https://github.com/google/anneal/blob/main/ACKNOWLEDGMENTS.md), early versions of Anneal used Charon and Aeneas, and the current design replaced them with its own MIR capture and semantics.
+Not anymore. According to its [acknowledgments](https://github.com/google/anneal/blob/main/ACKNOWLEDGMENTS.md), early versions of Anneal used Charon and Aeneas, and the current design replaced them with its own MIR capture and semantics.
 
 The acknowledgments do not say why, but we can see a reason. Aeneas assumes the code it extracts is free of undefined behavior, which is reasonable for safe Rust. Anneal's goal is to prove exactly that for `unsafe` code, so it cannot start by assuming it. Anneal's [design notes](https://github.com/google/anneal/blob/main/docs/trust/mir-correspondence-design.md) make the same argument for not using Aeneas as their reference model.
 
@@ -184,7 +180,7 @@ In both cases, no tool can tell you whether the specification is [the right theo
 - you need Mathlib for the mathematics in your specification
 - you are starting a project that has to follow a changing codebase
 
-**Use both** if you have a safe core that calls a few `unsafe` functions. Today, you would have to connect the two results by hand. The planned bridge aims to do that inside Lean.
+**Use both** if you have a safe core that calls a few `unsafe` functions. Until the planned bridge ships, you connect the two results by hand. The bridge aims to do that inside Lean.
 
 Neither is the only option. [Verus](https://github.com/verus-lang/verus) and [Creusot](https://github.com/creusot-rs/creusot) let you annotate Rust directly and hand most of the proof work to automated solvers. [Kani](https://github.com/model-checking/kani) checks Rust automatically by model checking. [hax](https://github.com/pereq-dev/hax) is another way to bring Rust into Lean, and its Lean backend also uses Charon and Aeneas. Our primer has [a short tour of formal verification tools](/blog/what-is-formal-verification/#a-short-tour-of-formal-verification-tools).
 

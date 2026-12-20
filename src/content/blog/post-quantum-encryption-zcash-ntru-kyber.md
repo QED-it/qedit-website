@@ -9,11 +9,7 @@ topics: ["Post-quantum cryptography", "Zero-knowledge proofs"]
 This document investigates the best candidates for post-quantum encryption and key exchange in Zcash. More specifically, we look at the best quantum secure encryption schemes to encrypt the data to be stored on Zcash (e.g. transaction payloads).
 
 :::info
-**About this post.** We wrote this post in September 2024 as an internal R&D draft, and are publishing it as it was written, to share our early work on post-quantum encryption for Zcash. Some things have changed since: notes marked "Update (December 2026)" flag them, with sources. Everything else is the original text.
-:::
-
-:::warning
-This piece of work was written in September 2024 and has been a **DRAFT** since then. It's aim is to start the conversation around post-quantum encryption in Zcash. This document hasn't been reviewed thoroughly and does **not** serve **(in any way)** as a recommendation or a formal proposal.
+**About this post.** This post was written in September 2024 as an internal R&D draft. It's aim was to start the conversation around post-quantum encryption in Zcash. This document hasn't been reviewed thoroughly and does **not** serve **(in any way)** as a recommendation or a formal proposal. We are publishing it as it was written, to share our early work on post-quantum encryption for Zcash. Some things have changed since: notes marked "Update (December 2026)" flag them, with sources. Everything else is the original text.
 :::
 
 In this document, we also look at post-quantum public-key encryption schemes that could be used within an arithmetic circuit. These will be used as building blocks for a post-quantum verifiable encryption protocol to e.g. prove predicates on encrypted transaction payloads and to prove the messages are correctly encrypted. Given our focus on verifiability, "performance" in the document, will refer to arithmetic circuit computation, not "native" (e.g. CPU/GPU) performance.

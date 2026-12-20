@@ -16,7 +16,7 @@ zkInterface IR is QEDIT's open-source toolbox for the **SIEVE Circuit IR**, the 
 
 DARPA's [SIEVE program](https://www.darpa.mil/research/programs/securing-information-for-encrypted-verification-and-evaluation) (Securing Information for Encrypted Verification and Evaluation) set out to make zero-knowledge proofs practical for far more complex statements than those used in cryptocurrencies: for example, proving that a piece of software has a vulnerability, or meets a safety property, without revealing the software itself.
 
-QEDIT took part in SIEVE as part of [Project Fromager](https://www.galois.com/project/fromager), led by Galois, and was [awarded $2 million](https://prnewswire.com/il/news-releases/qedit-joins-forces-with-galois-as-part-of-us-government-funded-initiative-to-advance-zero-knowledge-proof-cryptography-301132470.html) of the $12.6 million contract.
+QEDIT took part in SIEVE, one of the [research programs](/research/) we have contributed to, as part of [Project Fromager](https://www.galois.com/project/fromager), led by Galois, and was [awarded $2 million](https://prnewswire.com/il/news-releases/qedit-joins-forces-with-galois-as-part-of-us-government-funded-initiative-to-advance-zero-knowledge-proof-cryptography-301132470.html) of the $12.6 million contract.
 
 ## A common language for zero-knowledge statements
 

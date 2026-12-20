@@ -94,8 +94,8 @@ work:
 
 tools:
   eyebrow: "Open source"
-  title: "Contributing to open-source formal verification"
-  description: "Our work builds on open-source tools such as Lean, Charon and Aeneas, and we give back to that community. Keal, our tool for formal verification of Rust in Lean 4, is our latest open-source release."
+  title: "Contributing to open-source cryptography and formal verification"
+  description: "Our work builds on open-source tools such as Lean, Charon and Aeneas, and we give back to that community. Keal, our tool for formal verification of Rust in Lean 4, is our latest open-source release. zkInterface, our standard for zero-knowledge proof interoperability, is our most widely used."
   items:
     - name: "Keal"
       logo: "/images/tools/keal-mark.svg"
@@ -105,6 +105,14 @@ tools:
       link: "/services/formal-verification/keal"
       linkText: "About Keal"
       repo: "https://github.com/QED-it/keal"
+      repoText: "View on GitHub"
+    - name: "zkInterface"
+      status: "Stable"
+      tagline: "Interoperability between zero-knowledge proof systems"
+      description: "An open standard and toolkit that lets circuits written in one ZK framework, such as ZoKrates or libsnark, be proved by another, such as Groth16 or Bulletproofs."
+      link: "/services/protocol-design/zk-interface"
+      linkText: "About zkInterface"
+      repo: "https://github.com/QED-it/zkinterface"
       repoText: "View on GitHub"
 
 zsaHub:

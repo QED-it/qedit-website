@@ -71,7 +71,7 @@ From version 1.3, the tools stream messages, so they handle constraint systems t
 
 ## Live demo: ZoKrates to Bulletproofs in the browser
 
-The [zkInterface demo](/demos/zkinterface/) runs a complete zero-knowledge workflow in your browser. A ZoKrates program, compiled to WebAssembly, produces the constraints and the witness for the statement *x² + y² − 1 = z*. The Dalek Bulletproofs proving system, also compiled to WebAssembly, receives them as zkInterface messages and generates and verifies a proof. The two tools only share the zkInterface format. The [code of the WebAssembly modules](https://github.com/QED-it/zkinterface-wasm) is open source.
+The [zkInterface demo](https://qed-it.github.io/zkinterface-wasm-demo/) runs a complete zero-knowledge workflow in your browser. A ZoKrates program, compiled to WebAssembly, produces the constraints and the witness for the statement *x² + y² − 1 = z*. The Dalek Bulletproofs proving system, also compiled to WebAssembly, receives them as zkInterface messages and generates and verifies a proof. The two tools only share the zkInterface format. The [code of the WebAssembly modules](https://github.com/QED-it/zkinterface-wasm) is open source.
 
 ## From zkInterface to the SIEVE IR
 
@@ -105,6 +105,6 @@ The R1CS toolkit's last release was version 1.3.4, in 2021. Its successor for ci
 
 - **Specification:** [zkInterface specification (PDF)](https://github.com/QED-it/zkinterface/blob/master/zkInterface.pdf)
 - **Code:** [zkInterface on GitHub](https://github.com/QED-it/zkinterface), and the [Rust crate documentation](https://docs.rs/zkinterface/)
-- **Demo:** [ZoKrates to Bulletproofs in the browser](/demos/zkinterface/)
+- **Demo:** [ZoKrates to Bulletproofs in the browser](https://qed-it.github.io/zkinterface-wasm-demo/)
 - **Successor:** [zkInterface IR, the SIEVE IR toolbox](/services/protocol-design/zkinterface-ir/)
 - **Standardization:** [ZKProof](https://zkproof.org/), and our [research and standardization work](/research/)

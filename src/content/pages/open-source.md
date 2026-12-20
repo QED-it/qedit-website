@@ -41,9 +41,9 @@ Keal is our latest release and is under active development. Its tutorial verifie
 
 [zkInterface](/services/protocol-design/zk-interface/) is an open standard and toolkit that lets zero-knowledge circuits written in one framework be proved by another. It defines a common format for R1CS constraint systems and witnesses, and connects frontends such as ZoKrates, libsnark and Bellman to proving systems such as Groth16 and Bulletproofs. We created it in 2019 in the ZKProof community, and it is our most widely used open-source project.
 
-Try the [in-browser demo](/demos/zkinterface/), where a ZoKrates program is proved with Bulletproofs, both compiled to WebAssembly and connected only through zkInterface.
+Try the [in-browser demo](https://qed-it.github.io/zkinterface-wasm-demo/), where a ZoKrates program is proved with Bulletproofs, both compiled to WebAssembly and connected only through zkInterface.
 
-- [About zkInterface](/services/protocol-design/zk-interface/) · [GitHub](https://github.com/QED-it/zkinterface) · [Demo](/demos/zkinterface/) · [Rust crate](https://docs.rs/zkinterface/)
+- [About zkInterface](/services/protocol-design/zk-interface/) · [GitHub](https://github.com/QED-it/zkinterface) · [Demo](https://qed-it.github.io/zkinterface-wasm-demo/) · [Rust crate](https://docs.rs/zkinterface/)
 
 ## zkInterface IR: the SIEVE Circuit IR toolbox
 

@@ -8,6 +8,7 @@ metaDescription: "QEDIT and Deloitte built an end-to-end zero-knowledge proof sy
 date: "2018-06-24"
 report: "https://medium.com/qed-it/zero-knowledge-qed-it-sdk-b20a6526e0a6"
 order: 3
+blogTopics: []
 ---
 
 ## Overview

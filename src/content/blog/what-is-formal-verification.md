@@ -3,6 +3,7 @@ title: "What is formal verification? A primer for the age of AI"
 description: "What is formal verification, and how does it work? Proof assistants, type theory, what AI can and cannot automate, the usual gotchas, and tools like Lean and Rocq."
 date: "2026-11-25"
 authors: ["Antoine Rondelet"]
+topics: ["Formal verification", "Lean"]
 ---
 
 Formal verification has long been a niche pursuit: powerful, but slow, expensive, and only done by a handful of specialists. Two things are changing this. First, the software we care most about (cryptographic libraries, zero-knowledge circuits, consensus code, smart contracts) is software where a single bug can be catastrophic and cannot be patched after the fact. Second, large language models (LLMs) are getting surprisingly good at writing machine-checked proofs, which changes the economics of formally verifying large code bases that run in production.

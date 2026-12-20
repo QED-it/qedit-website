@@ -8,6 +8,7 @@ metaDescription: "QEDIT was selected as one of 14 teams in the Bank of Israel's 
 date: "2024-07-23"
 report: "https://www.globalgovernmentfinance.com/bank-of-israel-digital-shekel-challenge-14-projects/"
 order: 3
+blogTopics: []
 ---
 
 ## Overview

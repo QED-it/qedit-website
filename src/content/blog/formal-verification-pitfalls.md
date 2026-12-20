@@ -3,6 +3,7 @@ title: "Formal verification pitfalls: how verified code still fails"
 description: "Proving False, oversized trust bases, a vague trusted computing base, proving the wrong theorem, and the other formal verification pitfalls, with real cases and a checklist for reviewing a verification claim, in Rust and beyond."
 date: "2026-12-16"
 authors: ["Antoine Rondelet"]
+topics: ["Formal verification", "Security audits", "Rust"]
 ---
 
 "Formally verified" is a strong claim, but it is not the same as "bug-free". A machine-checked proof guarantees exactly what its theorem states, under exactly the assumptions it makes, for exactly the code it models. Everything outside that scope is unproven, and real systems have shipped serious bugs in that gap.

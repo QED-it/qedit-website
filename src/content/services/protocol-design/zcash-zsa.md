@@ -9,6 +9,7 @@ canonical: "https://qed-it.com/zsa-hub/"
 date: "2022-01-01"
 report: ""
 order: 1
+blogTopics: []
 ---
 
 OrchardZSA is a full protocol, not a feature. Extending Zcash's Orchard shielded protocol, OrchardZSA defines new issuance keys and asset identifiers, a note and commitment structure for custom assets, a version-6 transaction format, consensus rules for supply tracking and finalization, and an updated fee model — specified across two interdependent ZIPs, ZIP 226 (transfer and burn) and ZIP 227 (issuance).

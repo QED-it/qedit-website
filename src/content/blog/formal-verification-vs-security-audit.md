@@ -3,6 +3,7 @@ title: "Formal verification or security audit? How to choose for your Rust code"
 description: "Formal verification and security audits answer different questions, cost different amounts and deliver different things. When to choose each, how to formally verify Rust code, and why the strongest guarantees combine both."
 date: "2026-12-13"
 authors: ["Antoine Rondelet"]
+topics: ["Formal verification", "Security audits", "Rust"]
 ---
 
 A question we hear often from teams shipping critical Rust code: "Why would I pay for an audit if I can formally verify my code?" The opposite question comes up too: "Why go through formal verification if an audit already reviewed the code?"

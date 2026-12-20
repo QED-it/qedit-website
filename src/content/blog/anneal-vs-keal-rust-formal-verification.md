@@ -3,6 +3,7 @@ title: "Google Anneal vs Keal: Rust formal verification in Lean 4"
 description: "Google's Anneal and our own Keal both bring Rust formal verification to Lean 4, by different routes. How each works, what it supports today, and when to use it."
 date: "2026-12-20"
 authors: ["Antoine Rondelet"]
+topics: ["Formal verification", "Rust", "Lean"]
 ---
 
 Google's [Anneal](https://github.com/google/anneal) and [Keal](/services/formal-verification/keal/), the tool we open-sourced, both ease the formal verification of Rust codebases with Lean 4.

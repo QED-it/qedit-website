@@ -8,6 +8,7 @@ metaDescription: "zkInterface IR is QEDIT's open-source Rust toolbox for the SIE
 date: "2020-09-01"
 report: ""
 order: 6
+blogTopics: []
 ---
 
 zkInterface IR is QEDIT's open-source toolbox for the **SIEVE Circuit IR**, the intermediate representation used to exchange zero-knowledge statements in DARPA's SIEVE program. It is the successor to [zkInterface](/services/protocol-design/zk-interface/), our R1CS interoperability standard, and it lets statement generators and proving systems written by different teams work together.

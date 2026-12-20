@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getPost, getPosts } from '@/lib/blog';
+import { getPost, getPosts, getRelatedPosts } from '@/lib/blog';
+import { getAllServices } from '@/lib/services';
+import RelatedPosts from '@/components/RelatedPosts';
 import { markdownToArticle } from '@/lib/markdown';
 import ArticleBody from '@/components/ArticleBody';
 import { formatDate } from '@/lib/utils';
@@ -56,6 +58,16 @@ export default async function PostPage({ params }: { params: Params }) {
 
   const { html, headings } = await markdownToArticle(post.content);
 
+  const related = getRelatedPosts(post);
+  const mainTopic = post.topics[0];
+  const relatedTitle =
+    mainTopic && related.every((p) => p.topics.includes(mainTopic))
+      ? `More on ${mainTopic.toLowerCase()}`
+      : 'Related articles';
+  const serviceLinks = getAllServices()
+    .filter((s) => s.blogTopics?.some((t) => post.topics.includes(t)))
+    .map((s) => ({ href: `/services/${s.slug}/`, text: s.title }));
+
   return (
     <article className="bg-white">
       <script
@@ -70,6 +82,7 @@ export default async function PostPage({ params }: { params: Params }) {
             author: post.authors.map((name) => ({ '@type': 'Person', name })),
             publisher: { '@type': 'Organization', name: 'QEDIT' },
             mainEntityOfPage: `https://qed-it.com/blog/${slug}/`,
+            ...(post.topics.length > 0 && { keywords: post.topics.join(', ') }),
           }),
         }}
       />
@@ -90,6 +103,7 @@ export default async function PostPage({ params }: { params: Params }) {
 
         <ArticleBody html={html} headings={headings} label="In this post" />
       </div>
+      <RelatedPosts title={relatedTitle} posts={related} links={serviceLinks} tone="gray" />
     </article>
   );
 }

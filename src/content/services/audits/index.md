@@ -6,6 +6,8 @@ intro: "Our audits go deep into the cryptography itself, not just the surroundin
 metaTitle: "Cryptography Security Audits - Protocols, Code & ZK Circuits"
 metaDescription: "QEDIT audits cryptographic protocols and their implementations, post-quantum included. We review Rust, C++ and Go code for soundness and implementation bugs before they ship."
 order: 1
+blogTitle: "Security audit articles"
+blogTopics: ["Security audits"]
 ---
 
 ## What we audit

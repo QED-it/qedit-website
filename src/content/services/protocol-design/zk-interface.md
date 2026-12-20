@@ -8,6 +8,7 @@ metaDescription: "zkInterface is QEDIT's open standard and toolkit for zero-know
 date: "2019-01-01"
 report: ""
 order: 5
+blogTopics: []
 ---
 
 zkInterface is an open standard and toolkit for interoperability between zero-knowledge proof systems. It lets a circuit written with one tool be proved by another, by giving them a common format for the statement being proved and the secret inputs that satisfy it. QEDIT designed and built it in 2019, in the [ZKProof](https://zkproof.org/) standardization community, and it became one of our most widely used [open-source projects](/open-source/).

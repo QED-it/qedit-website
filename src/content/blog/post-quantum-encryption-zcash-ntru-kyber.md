@@ -9,7 +9,7 @@ topics: ["Post-quantum cryptography", "Zero-knowledge proofs"]
 This document investigates the best candidates for post-quantum encryption and key exchange in Zcash. More specifically, we look at the best quantum secure encryption schemes to encrypt the data to be stored on Zcash (e.g. transaction payloads).
 
 :::info
-**About this post.** This post was written in September 2024 as an internal R&D draft. It's aim was to start the conversation around post-quantum encryption in Zcash. This document hasn't been reviewed thoroughly and does **not** serve **(in any way)** as a recommendation or a formal proposal. We are publishing it as it was written, to share our early work on post-quantum encryption for Zcash. Some things have changed since: notes marked "Update (December 2026)" flag them, with sources. Everything else is the original text.
+**About this post.** This post was written in September 2024 as an internal R&D draft. Its aim was to start the conversation around post-quantum encryption in Zcash. This document hasn't been reviewed thoroughly and does **not** serve **(in any way)** as a recommendation or a formal proposal. We are publishing it as it was written, to share our early work on post-quantum encryption for Zcash. Some things have changed since: notes marked "Update (December 2026)" flag them, with sources. Everything else is the original text.
 :::
 
 In this document, we also look at post-quantum public-key encryption schemes that could be used within an arithmetic circuit. These will be used as building blocks for a post-quantum verifiable encryption protocol to e.g. prove predicates on encrypted transaction payloads and to prove the messages are correctly encrypted. Given our focus on verifiability, "performance" in the document, will refer to arithmetic circuit computation, not "native" (e.g. CPU/GPU) performance.
@@ -18,13 +18,13 @@ In this document, we also look at post-quantum public-key encryption schemes tha
 
 Below, we look at the PKE schemes used in several well known quantum-secure KEMs.
 
-| Scheme | Reference | SK (bytes) | PK (bytes) | Ct (bytes) | Security level |
+| Scheme | Reference | SK (bytes, KEM) | PK (bytes) | Ct (bytes) | Security level |
 | ------ | --------- | ---------- | ---------- | ---------- | -------------- |
 | Kyber-512$^{\dagger}$ (degree n = 256, modulus q = 3329) | [pq-crystals.org](https://pq-crystals.org/kyber/) (see also [this introduction](https://cryptopedia.dev/posts/kyber/) and [here](https://pq-crystals.org/kyber/data/kyber-specification-round3-20210131.pdf) for the parameter sets) | 1632 | 800 | 768 | 128 bits (see [here](https://csrc.nist.gov/csrc/media/Projects/post-quantum-cryptography/documents/faq/Kyber-512-FAQ.pdf)), although caveats about this security claim are shared [here](https://blog.cr.yp.to/20231125-kyber.html). See Table 1 page 11 [here](https://pq-crystals.org/kyber/data/kyber-specification-round3-20210131.pdf) for details on parameter instantiation. |
-| NTRU (ntruhps2048509, n=509, q=2048)\* | [ntru.org](https://ntru.org/) | 903 | 699 | 699 | Part of the recommended parameters (see Section 1.6 page 9). It has a security Category 1 relative to local models but misses a Category for non-local models. |
-| NTRU (ntruhps4096821, n=821, q=4096)\* | [ntru.org](https://ntru.org/) | 1558 | 1230 | 1230 | - |
-| Streamlined NTRU Prime (sntrup653) | [ntruprime.cr.yp.to](https://ntruprime.cr.yp.to/security.html) | | 994 | 897 | Category 1 (128-bit) - according to [this](https://ntruprime.cr.yp.to/warnings.html) sntrup has the least risks associated to the security analysis |
-| Streamlined NTRU Prime (sntrup761) | [ntruprime.cr.yp.to](https://ntruprime.cr.yp.to/security.html) | | 1158 | 1039 | 128+ bits - used in established crypto libraries (e.g. [libcrypt](https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgcrypt.git;a=commit;h=cf9923e1a59f2f535311f3676345d34e593ba108), [libssh (WIP)](https://gitlab.com/libssh/libssh-mirror/-/merge_requests/400), see [here](https://blog.josefsson.org/tag/openssh/) for more) |
+| NTRU (ntruhps2048509, n=509, q=2048)\* | [ntru.org](https://ntru.org/) | 935 | 699 | 699 | Part of the recommended parameters (see Section 1.6 page 9). It has a security Category 1 relative to local models but misses a Category for non-local models. |
+| NTRU (ntruhps4096821, n=821, q=4096)\* | [ntru.org](https://ntru.org/) | 1590 | 1230 | 1230 | - |
+| Streamlined NTRU Prime (sntrup653) | [ntruprime.cr.yp.to](https://ntruprime.cr.yp.to/security.html) | 1518 | 994 | 897 | Category 1 (128-bit) - according to [this](https://ntruprime.cr.yp.to/warnings.html) sntrup has the least risks associated to the security analysis |
+| Streamlined NTRU Prime (sntrup761) | [ntruprime.cr.yp.to](https://ntruprime.cr.yp.to/security.html) | 1763 | 1158 | 1039 | 128+ bits - used in established crypto libraries (e.g. [libcrypt](https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgcrypt.git;a=commit;h=cf9923e1a59f2f535311f3676345d34e593ba108), [libssh (WIP)](https://gitlab.com/libssh/libssh-mirror/-/merge_requests/400), see [here](https://blog.josefsson.org/tag/openssh/) for more) |
 | Classic McEliece | See [classic.mceliece.org](https://classic.mceliece.org/impl.html) for all instantiations | LARGE | VERY LARGE | SMALL | See all sizes for all parameters in the reference document. |
 
 $^{\dagger}$ *Kyber is now usually replaced by ML-KEM. ML-KEM is the name given to the algorithm (in the [FIPS 203 standard](https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf)) derived from CRYSTALS-KYBER.*
@@ -40,7 +40,7 @@ $^{\dagger}$ *Kyber is now usually replaced by ML-KEM. ML-KEM is the name given 
 Keep an eye on: https://crypto.stackexchange.com/questions/112415/what-are-the-recommended-parameters-for-ntruencrypt to get more clarity on the latest parameter set for NTRU. Although the slow rollout of sntrup761 in SSH libraries seems to indicate a consensus forming around this variant, there is still ongoing debate in the community.
 </details>
 
-As we can see from the table summary, two main encryption families emerge as promising post-quantum candidates for provable encryption: NTRU-type schemes and Kyber. These two categories of schemes are secure against quantum adversaries (to be best of our knowledge), can be instantiated with different parameter sets to target different security levels, and have moderate key and ciphertexts sizes.
+As we can see from the table summary, two main encryption families emerge as promising post-quantum candidates for provable encryption: NTRU-type schemes and Kyber. These two categories of schemes are secure against quantum adversaries (to the best of our knowledge), can be instantiated with different parameter sets to target different security levels, and have moderate key and ciphertexts sizes.
 
 Additionally, NTRU constructions and Kyber-512 have undergone significant review and cryptanalysis by the community through their NIST submissions. NIST standardized Kyber-512 (aka ML-KEM-512), and both Kyber and NTRU schemes are starting to be rolled out in production by reputable projects and organizations (e.g. [Cloudflare rolling out support for X25519+Kyber](https://blog.cloudflare.com/post-quantum-to-origins/) and [OpenSSH rolling out Streamlined NTRUPrime+x25519 key exchange method](https://www.openssh.com/txt/release-9.0) - see also [X-Wing](https://eprint.iacr.org/2024/039.pdf), implemented [here](https://github.com/X-Wing-KEM-Team/xwing)).
 
@@ -87,19 +87,19 @@ In fact, we first start by looking at the base version of NTRU.
 ### General NTRU Parameters
     
 - $N$: Degree bound. A prime that bounds the degree of all polynomials in the truncated ring over which the scheme is defined.
-- $p$: Small modulus. Frequently set to 3 in the litterature.
-- $q$: Large modulus. Must be much bigger than $p$ and must be co-prime with $p$. $q$ is usually choosen as a power of 2 in NTRU for efficient implementations (although it must be prime in the NTRU Prime variant).
+- $p$: Small modulus. Frequently set to 3 in the literature.
+- $q$: Large modulus. Must be much bigger than $p$ and must be co-prime with $p$. $q$ is usually chosen as a power of 2 in NTRU for efficient implementations (although it must be prime in the NTRU Prime variant).
 
 ### Key Generation Overview (outside of the circuit)
 
 We work over the ring of truncated polynomials $P = Z_q[X]/(X^N − 1)$.
 This means, all polynomials are of the form $a_0 + a_1 X + ... + a_{N−1} X^{N−1}$ (all polynomials of $P$ can be expressed as vectors of $N$ coefficients $a_i$ where $a_i \in Z_q$). Generating the keys is done via the following steps:
     
-- **Step 1:** $f \gets^{r} B(d_f)$ - $f$ must be invertible in $P \mod p$ and $\mod q$. If not, repeat the operation. Here $\gets^{r}$ represents a random sampling from a space, and $B(d_f)$ represents the space of polynomials with binary coefficients, having $d_f$ coefficients set to 1's.
+- **Step 1:** $f \gets^{r} T(d_f, d_f - 1)$ - $f$ must be invertible in $P \mod p$ and $\mod q$. If not, repeat the operation. Here $\gets^{r}$ represents a random sampling from a space, and $T(d_1, d_2)$ represents the space of ternary polynomials having $d_1$ coefficients equal to $1$, $d_2$ coefficients equal to $-1$, and all others equal to $0$.
 - **Step 2:** Compute the inverse of $f$ in $P \mod p$ and $\mod q$:
     - $f_p \equiv f^{-1} \mod p$
     - $f_q \equiv f^{-1} \mod q$
-- **Step 3:** $g \gets^{r} B(d_g)$, where $B(d_g)$ is the space of polynomials with binary coefficients, having $d_g$ coefficients set to 1's.
+- **Step 3:** $g \gets^{r} T(d_g, d_g)$.
 - **Step 4:** Compute $h$ as $h \equiv g * f_q \mod q$
     
 #### Output
@@ -110,8 +110,8 @@ This means, all polynomials are of the form $a_0 + a_1 X + ... + a_{N−1} X^{N�
 
 ### Encryption Overview (in the arithmetic circuit)
     
-- **Step 1:** Transform the plaintext message (a string in natural/spoken language) into an input message with the correct format for NTRU, i.e. a polynomial from the plaintext space $Z_p[X]/(X^N − 1)$.
-- **Step 2:** Pick a random $r$ as such: $r \gets^{r} B(d_r)$
+- **Step 1:** Transform the plaintext message (a string in natural/spoken language) into an input message with the correct format for NTRU, i.e. a polynomial from the plaintext space $Z_p[X]/(X^N − 1)$, with coefficients taken in $\{-1, 0, 1\}$ for $p = 3$.
+- **Step 2:** Pick a random $r$ as such: $r \gets^{r} T(d_r, d_r)$
 :::info
 **NOTE:** This step can either be done in circuit, by e.g. building $r$ from the hash of the plaintext message (to simulate a random sampling in the circuit, in the Random Oracle Model); or it can be done outside of the circuit and $r$ can be passed as a private input to the encryption circuit.
 :::
@@ -128,7 +128,7 @@ $$
     - Expected ciphertext: $e$
 
 - Private inputs (witness):
-    - Recipient's public key: $h$
+    - Recipient's public key: $h$ (private for recipient privacy, but it must be bound to the recipient, e.g. by a public commitment, otherwise the proof does not say who can decrypt)
     - Plaintext polynomial (encoded in NTRU's input space): $m$
     - Randomizer polynomial: $r$
 
@@ -157,10 +157,12 @@ For each $e_k$ there are at most $N$ pairs of $(r_i, h_j)$ such that $i+j \equiv
     
 Using simple multiplication gates, the computation of $e$ thus takes $N^2 + N$ constraints. In fact, for each coefficients $e_k$, we must compute $N$ multiplications for all the $N$ pairs of $(r_i, h_j)$ such that $i+j \equiv k \mod N$. Then, given these multiplied pairs (1 per gate) we can compute the linear combination $e_k \gets p * \sum_{i+j \equiv k \mod N} r_i * h_j + m_k$ with a single gate (e.g. using R1CS arithmetization). This gives $N+1$ constraints per $e_k$ coefficient. Given that $e$ has $N$ coefficients (i.e. $e$ is an element of the truncated polynomial ring over which NTRU is defined), then we must compute $N * (N+1)$ constraints to get the polynomial $e$ (i.e. ciphertext).
     
-If $N = 761$ ([sntrup761](https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf), see page 16 "List of parameter sets (part of 2.B.1)", where $p$ corresponds to our notation $N$ here), then this gives roughly $761^2 = 579,121$ constraints to compute $e$. Again, this is assuming that the plaintext is in the appropriate format and that there is no non-native field arithmetic overhead.
+If $N = 761$ ([sntrup761](https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf), see page 16 "List of parameter sets (part of 2.B.1)", where $p$ corresponds to our notation $N$ here), then this gives roughly $761^2 = 579,121$ constraints to compute $e$. Again, this is assuming that the plaintext is in the appropriate format and that there is no non-native field arithmetic overhead. Note that `sntrup761` itself works over a different ring, $Z_q[X]/(X^p - X - 1)$, and encrypts by rounding $h * r$, so this is an estimate for an NTRU-style scheme of the same size rather than for `sntrup761` exactly.
+
+This is a schoolbook upper bound. A polynomial product $c = a * b$ in the ring does not have to be computed coefficient by coefficient in the circuit: it can be checked by taking $c$ and the quotient $Q$ as witnesses and verifying $a(z) \cdot b(z) = c(z) + Q(z) \cdot (z^N - 1)$ at a random point $z$ (Schwartz-Zippel), which costs $O(N)$ constraints.
 
 :::info
-As noted, we omitted the overhead of doing non-native field artihmetic. That being said, given that the emulated field (e.g. q=4591, in [sntrup761](https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf)) is significantly smaller than the prime over which we do arithmetic in the Halo2 circuit, we have "plenty of space to overflow" when we do operations $\mod q$. We can then reduce $\mod q$ after multiple operations using a custom "ReductionModQ" gate. This keeps the overhead of doing "emulated field" arithmetic very low and makes full use of the fact that the NTRU field characteristic is much smaller than the field characteristic over which the circuit is defined. See [Arithmetization](#Arithmetization) for more details.
+As noted, we omitted the overhead of doing non-native field arithmetic. That being said, given that the emulated field (e.g. q=4591, in [sntrup761](https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf)) is significantly smaller than the prime over which we do arithmetic in the Halo2 circuit, we have "plenty of space to overflow" when we do operations $\mod q$. We can then reduce $\mod q$ after multiple operations using a custom "ReductionModQ" gate. This keeps the overhead of doing "emulated field" arithmetic very low and makes full use of the fact that the NTRU field characteristic is much smaller than the field characteristic over which the circuit is defined. See [Arithmetization](#Arithmetization) for more details.
 :::
     
 :::warning
@@ -170,9 +172,9 @@ It would be good to set the $q$ of NTRU to the characteristic of the scalar fiel
 <summary>But, we can't! ❌</summary>
 When q is too large, several aspects of the lattice problems become easier, which reduces the security of the cryptographic scheme.
     
-- The hardness of LWE is often reduced to the worst-case hardness of lattice problems like SVP. A larger q makes this reduction less tight, meaning the resulting lattice problem may not be as hard as intended.
-    - If we consider LWE, its security depends on the error e being small relative to q. As q increases, the relative size of the error decreases, making it easier to distinguish the error term from the noise. Note: increasing the error proportionally isn't as straightforward because e.g. it can lead to "error wrap-arounds" (i.e. larger errors increase the likelihood of wrapping around modulo q, which can complicate decryption and error analysis) + to increase `e`, we need to make sure that the "new" error probability distribution on $Z_q$ has the right shape and and properties to guarantee the security of the system. See [here](https://cims.nyu.edu/~regev/papers/lwesurvey.pdf) for a survey on LWE.
-- Large q results in lattice problems that can be approximated more easily. For example, algorithms like Babai's nearest plane algorithm can solve CVP within an approximation factor related to q. As q increases, the approximation factor improves, making the problem easier to solve. See e.g. [here](https://cims.nyu.edu/~regev/teaching/lattices_fall_2004/ln/cvp.pdf) for more info.
+- The security of these schemes depends on the secrets and the noise being small *relative to* $q$.
+    - If we consider LWE, its security depends on the error e being small relative to q. As q increases, the relative size of the error decreases, making it easier to distinguish the error term from the noise. Note: increasing the error proportionally isn't as straightforward because e.g. it can lead to "error wrap-arounds" (i.e. larger errors increase the likelihood of wrapping around modulo q, which can complicate decryption and error analysis) + to increase `e`, we need to make sure that the "new" error probability distribution on $Z_q$ has the right shape and properties to guarantee the security of the system. See [here](https://cims.nyu.edu/~regev/papers/lwesurvey.pdf) for a survey on LWE.
+- For NTRU specifically, keeping $f$ and $g$ small while $q$ becomes very large gives "overstretched" NTRU, for which dedicated lattice attacks recover the secret key far faster than for standard parameters (see [Albrecht, Bai and Ducas](https://eprint.iacr.org/2016/127) and [Kirchner and Fouque](https://www.di.ens.fr/~fouque/euro17a.pdf)). With $q$ equal to a 255-bit field characteristic, the scheme would be broken.
 </details>
 :::
     
@@ -201,7 +203,7 @@ Kyber-512 is a construction defined over polynomials of max degree n = 256, with
     - Expected ciphertext: $(\vec{u}, v)$, where $\vec{u}$ has dimension 2.
 
 - Private inputs (witness):
-    - Recipient's public key: $(\vec{M}, \vec{t})$ where $\vec{M}$ is a 2x2 matrix and $\vec{t}$ is a vector of dimension 2 whose elements are polynomials in $Z_q[X]/(X^n+1)$.
+    - Recipient's public key (bound to the recipient, as for NTRU): $(\vec{M}, \vec{t})$ where $\vec{M}$ is a 2x2 matrix and $\vec{t}$ is a vector of dimension 2 whose elements are polynomials in $Z_q[X]/(X^n+1)$.
     - Plaintext polynomial $m$
     - Error polynomials: $\vec{e_1}$ (dimension 2) and $e_2$ (simple polynomial)
     - Randomizer: $\vec{r}$ (dimension 2)
@@ -209,7 +211,7 @@ Kyber-512 is a construction defined over polynomials of max degree n = 256, with
 #### Intermediary values
 
 - $\vec{u'} = \vec{M}^{T} * \vec{r} + \vec{e_1}$, where $\vec{u'}$ is a vector with 2 elements and where $\vec{M}^{T}$ is the transpose matrix of $\vec{M}$.
-- $v' = \vec{t}^{T} * \vec{r} + e_2 + m$, where $v'$ is a single polynomial.
+- $v' = \vec{t}^{T} * \vec{r} + e_2 + \lceil q/2 \rfloor \cdot m$, where $v'$ is a single polynomial.
 
 Let's break these down.
 To do so, we denote by $t_i$ the ith element of vector $\vec{t}$ and we denote by $M_{ij}$ the element of matrix $\vec{M}$ on the ith row and jth column.
@@ -241,22 +243,24 @@ t_{1} & t_{2}
 \end{pmatrix} * \begin{pmatrix}
 r_1 \\
 r_2
-\end{pmatrix} + e_2 + m$
+\end{pmatrix} + e_2 + \lceil q/2 \rfloor \cdot m$
     
 which gives:
-- $v' = t_1 * r_1 + t_2 * r_2 + e_2 + m$
+- $v' = t_1 * r_1 + t_2 * r_2 + e_2 + \lceil q/2 \rfloor \cdot m$
     
 #### Constraints
     
 - $\vec{u} = \vec{u'}$
 - $v = v'$
+
+Here $m$ is the message polynomial with binary coefficients, scaled by $\lceil q/2 \rfloor$ as in Kyber, and $(\vec{u}, v)$ is the ciphertext before compression. Checking the compressed ciphertext additionally requires proving the rounding, with range checks.
     
 ### Approximative Costs
     
 As we see, computing the ciphertext in the circuit basically requires to compute the 3 following elements:
 - $u'_1 = M_{11} * r_1 + M_{21} * r_2 + (e_1)_1$
 - $u'_2 = M_{12} * r_1 + M_{22} * r_2 + (e_1)_2$
-- $v' = t_1 * r_1 + t_2 * r_2 + e_2 + m$
+- $v' = t_1 * r_1 + t_2 * r_2 + e_2 + \lceil q/2 \rfloor \cdot m$
 
 To do so, we need to do:
 - 6 polynomial multiplications
@@ -266,20 +270,19 @@ Given that Kyber-512 works with polynomials of max degree 256, a simple in-circu
 Given this, all the polynomial multiplications will require around $6 * 65,536 = 393,216$ multiplication gates in the circuit.
 
 :::info
-**IMPORTANTLY:** Polynomial division (to stay in the polynomial ring) adds more constraints. We might not need to run a polynomial division per se in the circuit, we might be able to just pass the quotient and remainder as witness inputs instead to verify that the resulting polynomials of each steps of the encryption are such that $RES = Q * (X^n+1) + REM$ where $RES$ is the polynomials obtained by computing the cipgertext, before modulos reduction, $Q$ is the quotient polynomial, $(X^n+1)$ is the polynomial used to define the polynomial ring of the scheme and $REM$ is the remainder polynomial, i.e. $REM = RES \mod (X^n + 1)$".
-To account for the modular reduction in the polynomial ring, we can add an extra step to prove the "correct reduction $\mod (X^n + 1)$ of $\vec{u'_1}$, $\vec{u'_2}$ and $v'$". We do so by proving that, for witness inputs $q_1, q_2, q_3$ and $rem_1, rem_2, rem_3$ the following constraints hold:
-- $u'_1 = q_1 * (X^n + 1) + rem_1$
-- $u'_2 = q_2 * (X^n + 1) + rem_2$
-- $v = q_3 * (X^n + 1) + rem_3$
-Hence, proving the "correct modular reduction of polynomials in the ring" comes at the expense of an additional polynomial multiplication AND polynomial addition.
+**IMPORTANTLY:** The products must also be reduced modulo $(X^n + 1)$ to stay in the polynomial ring. This does not add multiplications: in the schoolbook product, the reduction is folded into the coefficient formula, since $X^n = -1$ in the ring:
+$$
+    c_k = \sum_{i+j=k} a_i b_j - \sum_{i+j=k+n} a_i b_j
+$$
+so each output coefficient is a signed sum of $n$ products, as in the NTRU case. The total for Kyber is therefore:
+- 6 polynomial multiplications ($O(n^2)$ complexity, $n = 256$ being the polynomials degree bound)
+- 7 polynomial additions ($O(n)$ complexity)
 
-As such, following this approach brings the total number of polynomial multiplications \& addition, for Kyber, to:
-- 9 polynomial multiplications ($O(n^2)$ complexity, $n = 256$ being the polynomials degree bound)
-- 10 polynomial additions ($O(n)$ complexity)
 which brings the total number of operations to:
 $$
-    9 * 65,536 + 10 * 256 = 592,384
+    6 * 65,536 + 7 * 256 = 395,008
 $$
+As for NTRU, this is a schoolbook upper bound: checking each product at a random point, with the quotient by $(X^n + 1)$ as a witness, reduces each product to $O(n)$ constraints.
 :::
 
 ## NTRU 🍏 vs Kyber (ML-KEM) 🍊
@@ -293,7 +296,7 @@ Furthermore, bandwidth efficiency needs to be assessed to see how big are keys a
     
 Having said that, one scheme might be more efficient than another for, say the key generation, but less efficient, for, say, the encryption.
     
-In our case, given that only the encryption is done in the circuit, we mostly care about the performance (in the circuit) of the encryption step **(noting that peformance in a "zk circuit" is different from performance on a CPU)**. As such, we care about the computational cost of running the encryption scheme in the circuit which is a function of the public key size and the computational complexity of the encryption algorithm.
+In our case, given that only the encryption is done in the circuit, we mostly care about the performance (in the circuit) of the encryption step **(noting that performance in a "zk circuit" is different from performance on a CPU)**. As such, we care about the computational cost of running the encryption scheme in the circuit which is a function of the public key size and the computational complexity of the encryption algorithm.
     
 ## NTRU vs Kyber performance: an ongoing debate
     
@@ -337,7 +340,7 @@ NIST's opinion of NTRU Prime's performance ([page 50](https://web.archive.org/we
 Noting that these optimizations mentioned in the excerpts above might not be relevant to performances in arithmetic circuits!
 :::
     
-NIST's opinion of Kyber Prime's performance ([page 37](https://web.archive.org/web/20230824124130/https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf)):
+NIST's opinion of Kyber's performance ([page 37](https://web.archive.org/web/20230824124130/https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf)):
 > Like the other structured lattice KEMs, KYBER’s public key and ciphertext sizes are on the order of a thousand bytes, which should be acceptable for most applications (see Table 6). In comparison, **KYBER’s bandwidth is smaller than NTRU but about 10% larger than Saber. KYBER has fast key generation, encapsulation and decapsulation in software** [33] (see Section 2.2.2). There have been several works on optimizing implementations of KYBER in both software and hardware, as well as in hybrid hardware/software settings [35, 40– 45, 80]. **For high-speed FPGA implementations, [46] shows that in terms of speed and resource realization, KYBER is a leading performer for all operations: key generation, encapsulation and decapsulation (among the finalist lattice KEMs).**
 
 TL;DR: Kyber seems slightly more efficient, **for some params** (see Bernstein's post) than NTRU. NIST only wanted to standardize ONE scheme, see [page 17](https://web.archive.org/web/20230824124130/https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf):
@@ -348,9 +351,9 @@ and NIST mentioned that all 3 of NTRU, Kyber and Saber would be acceptable for g
     
 ### Performances: Conclusion
 
-Both NTRU and Kyber are fit for use in general-use applications according to NIST. However, NIST only wanted to standardize AT MOST one of the submission and decided to move with Kyber partly due to better performance on modern CPUs and FPGAs. Members of the community such as DJB actively refute NIST's computations claiming that the security of Kyber-512 is not as tight as it is claimed to be and that picking larger parameters for Kyber yields a scheme that loses it's efficiency edge against NTRU Prime, making NTRU Prime a better candidate overall (security and performance-wise) for standardization.
+Both NTRU and Kyber are fit for use in general-use applications according to NIST. However, NIST only wanted to standardize AT MOST one of the submission and decided to move with Kyber partly due to better performance on modern CPUs and FPGAs. Members of the community such as DJB actively refute NIST's computations claiming that the security of Kyber-512 is not as tight as it is claimed to be and that picking larger parameters for Kyber yields a scheme that loses its efficiency edge against NTRU Prime, making NTRU Prime a better candidate overall (security and performance-wise) for standardization.
     
-Given that FPGA/CPU computation is different from computation in an arithmetic circuit, the performance benchmark of Kyber/NTRU aren't immediately relevant to our setting. **In fact, modern PQC implementations use algorithms like [the Number Theoretic Transform (NTT)](https://eprint.iacr.org/2024/585.pdf) to carry out fast polynomial multiplication. Such algorithms can be prohibitively expensive to implement as arithmetic circuits, so some of the performance gains of Kyber implementations (which leverage NTT) might not translate inside of the circuit.** As such, it seems safe to pick the one scheme (between NTRU and Kyber) that better fits the computational model of circuit, and implement it in Halo2.
+Given that FPGA/CPU computation is different from computation in an arithmetic circuit, the performance benchmark of Kyber/NTRU aren't immediately relevant to our setting. **In fact, modern PQC implementations use algorithms like [the Number Theoretic Transform (NTT)](https://eprint.iacr.org/2024/585.pdf) to carry out fast polynomial multiplication. The cost model inside a circuit is different: the NTT is a linear map with constant twiddle factors (almost free in R1CS, $O(n \log n)$ rows in a PLONKish circuit), and a polynomial product can even be checked in $O(n)$ constraints at a random point. So the CPU and FPGA benchmarks of Kyber and NTRU do not translate directly inside of the circuit.** As such, it seems safe to pick the one scheme (between NTRU and Kyber) that better fits the computational model of circuit, and implement it in Halo2.
 
 If we want to stick to NIST's officially selected algorithm (for "political reasons") we can stick to Kyber-512, else, we can use NTRU Prime which [Openssh chose to implement](https://www.openssh.com/txt/release-9.0). These 2 choices look fine from both an implementation and CPU performance perspective. Their algorithmic complexity are very close, so what remains to be seen is whether these constructions can efficiently be implemented in an arithmetic circuit.
     
@@ -386,7 +389,7 @@ See also [this doc](https://hackmd.io/@JkY-zACaSqerTtn_UwFjKg/SJZw6x75o) that ex
     
 Importantly, in the case where NTRU and/or Kyber are implemented in a circuit, the primes used by the quantum secure PKE are significantly smaller than the characteristic of the prime field over which the Halo2 circuit is defined, i.e. the emulated field is much smaller than the native field over which we do circuit arithmetic. As such, we don't need to split elements into limbs etc as specified in the AZTEC paper. To do a modular multiplication over $F_p$ in a circuit defined over $F_n$ where $p << n$, we just need to:
 - **Step 0:** Range check $a$ and $b$ to be $< p$ (i.e. make sure the 2 numbers to multiply are indeed elements of $F_p$)
-- **Step 1:** Compute witnesses $k$ and $r$, such that: $c = ab = pk+r$. Here, $k, r$ are private inputs to the circuit and we prove constraint satisfaction of $c = pk+r$,
+- **Step 1:** Compute witnesses $k$ and $r$, such that: $c = ab = pk+r$. Here, $k, r$ are private inputs to the circuit and we prove constraint satisfaction of $c = pk+r$, **and we range check $k$** (e.g. $k < 2^{\ell}$ with $p \cdot 2^{\ell} < n$) so that $pk + r$ cannot wrap around the native modulus $n$. Without this check the constraint is meaningless: in $F_n$ we can divide by $p$, so for any $r$ the prover could set $k = (c - r)/p$.
 - **Step 2:** Use the value $r$ (i.e. the residue $\mod p$) in following computational steps and range check it to make sure it's a valid residue, i.e. prove that $r < p$. This ensures that the result $r$ is within the valid range of $F_p$. This way we can prove that $r$ is the residue of $c = ab$ modulo $p$. We can do the same with polynomials.
     
     
@@ -410,19 +413,19 @@ Likewise, doing the field translation ONLY ONCE at the end of the computation, b
 If we follow the approach aforementioned and do the "emulated field operations in the circuit's native field", then, if we sum and multiply emulated field elements indefinitely in the circuit, we might end up "wrapping around the wrong/native modulus".
     
 For instance, if the arithmetic circuit is defined over $F_{9973}$ and if the encryption scheme is defined over $F_{7}$, then if we do:
-- 6 + 6 = 12 ($\mod 9963 = 12$), 6 being the largest element of $F_7$
-- 12 + 6 = 18 ($\mod 9963 = 18$)
+- 6 + 6 = 12 ($\mod 9973 = 12$), 6 being the largest element of $F_7$
+- 12 + 6 = 18 ($\mod 9973 = 18$)
 - ...
 - 9966 (=6*1661) + 6 = 9972
 - 9972 + 6 = 9978 = $5 \mod 9973$ <-- wrapped around the native field modulus!!
     
-So if we add 6 ($\in F_7$) 1663 times to itself in the circuit (defined over $F_{9963}$) then we wrap around the field's circuit. This is an issue because then, if we only want to reduce modulo $7$ (the prime of the emulated field) at the end of the computation, then we will get $(9972 + 6 \mod 9973) \mod 7 = 5 \mod 7 = 5$ which is the wrong result because $9978 \mod 7 = 3$!
+So if we add 6 ($\in F_7$) 1663 times to itself in the circuit (defined over $F_{9973}$) then we wrap around the field's circuit. This is an issue because then, if we only want to reduce modulo $7$ (the prime of the emulated field) at the end of the computation, then we will get $(9972 + 6 \mod 9973) \mod 7 = 5 \mod 7 = 5$ which is the wrong result because $9978 \mod 7 = 3$!
     
 So, to make sure that the emulated field operations we do in the native fields don't "wrap around" the native field modulus, we must make sure that we reduce modulo the emulated field prime at the right moment in the circuit.
 
 Here's how to know when the right moment is to do a reduction modulo the emulated field's prime (i.e. here how  to know where to place "modulo reductions checkpoints" in the circuit). Let $p$ be the prime of the native field and let $q$ be the prime of the emulated field.
-1. The number of additions we can do without wrapping around the native field modulus is given to us by: $n = floor( (p-1)/(q-1) )$, where $floor$ rounds to the nearest and lowest integer.
-2. The number of multiplications we can do without wrapping around the native field modulus is given to us by: $n = floor(\log(p-1)/\log(q-1))$. In fact, we want to solve for $n$ in the following equation: $(q-1)^n > p-1$, which gives $n > \log(p-1) / \log(q-1)$. So, following our example with $p = 9973$ and $q = 7$, we know we can safely do 5 consecutive multiplications of $F_7$ elements using the native field arithmetic of $F_{9973}$ before having any issues w.r.t wrapping around the wrong modulus (i.e. $6^5 = 7776$ while $6^6 = 46,656$).
+1. The number of $F_q$ elements we can add together without wrapping around the native field modulus is given to us by: $n = floor( (p-1)/(q-1) )$, where $floor$ rounds down to the nearest integer.
+2. The number of $F_q$ elements we can multiply together without wrapping around the native field modulus is given to us by: $n = floor(\log(p-1)/\log(q-1))$. In fact, we want the largest $n$ such that $(q-1)^n \leq p-1$, which gives $n \leq \log(p-1) / \log(q-1)$. So, following our example with $p = 9973$ and $q = 7$, we know we can safely multiply 5 elements of $F_7$ (i.e. 4 consecutive multiplications) using the native field arithmetic of $F_{9973}$ before having any issues w.r.t wrapping around the wrong modulus (i.e. $6^5 = 7776$ while $6^6 = 46,656$).
 
 ## Using Kyber or NTRU as key encapsulation mechanisms (KEMs)
 
@@ -445,7 +448,7 @@ Despite heated debates in the cryptography community over which post-quantum pub
 Both NTRU and Kyber use similar types of operations a their core. They rely on polynomial multiplications and additions over specific polynomial rings, which give them similar computational asymptotics.
 We carried out rough estimates of the core polynomial operations for both NTRU-based schemes and Kyber. To do this, we omitted computational steps related to plaintext conversion and parsing, compression (if relevant), randomness sampling, non-native field arithmetic, polynomial division etc. Instead, we only focused on the cost of polynomial multiplications and additions.
 
-Given this, the degrees of the polynomials used by the selected scheme has tremendous influence over the number of constraints in the arithmetic circuit. Both Kyber-512 and `sntrup761` require very similar number of constraints to prove the correct computation of their core polynomial operations. However, more effort will need to be invested to design optimized arithmetic circuits for the relevant schemes in order to come up with tight in-circuit performance estimates for both schemes.
+Given this, the degrees of the polynomials used by the selected scheme has tremendous influence over the number of constraints in the arithmetic circuit. With schoolbook multiplication, Kyber-512 needs fewer multiplication constraints than an NTRU-style scheme of `sntrup761`'s size (about 395k vs 579k), because of its smaller polynomial degree. With products checked at a random point, both drop to a cost linear in the polynomial degree. However, more effort will need to be invested to design optimized arithmetic circuits for the relevant schemes in order to come up with tight in-circuit performance estimates for both schemes.
 
 :::info
 **Update (December 2026):** The timeline has also firmed up. NIST's final transition plan, NIST IR 8547 (October 2026), deprecates quantum-vulnerable public-key algorithms after 2030 and disallows them after 2035 ([NIST IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)). For blockchains that store encrypted data permanently, "harvest now, decrypt later" makes encryption the most urgent part of the migration. Our post [post-quantum cryptography without the panic](/blog/post-quantum-cryptography-without-the-panic/) covers what a quantum computer breaks, and what it does not.
@@ -461,7 +464,7 @@ Given this, the degrees of the polynomials used by the selected scheme has treme
 
 ## Key Private Encryption Scheme
 
-No mater which encryption scheme we use to encrypt the transaction data, we must make sure that the encryption key **cannot be inferred from the ciphertext to ensure user privacy / indistinguishability**. In other words, we must pick a "Key Private" scheme to limit information leakages about the transaction.
+No matter which encryption scheme we use to encrypt the transaction data, we must make sure that the encryption key **cannot be inferred from the ciphertext to ensure user privacy / indistinguishability**. In other words, we must pick a "Key Private" scheme to limit information leakages about the transaction.
 
 - TODO look more into this
 ---

@@ -355,7 +355,7 @@ Both NTRU and Kyber are fit for use in general-use applications according to NIS
     
 Given that FPGA/CPU computation is different from computation in an arithmetic circuit, the performance benchmark of Kyber/NTRU aren't immediately relevant to our setting. **In fact, modern PQC implementations use algorithms like [the Number Theoretic Transform (NTT)](https://eprint.iacr.org/2024/585.pdf) to carry out fast polynomial multiplication. The cost model inside a circuit is different: the NTT is a linear map with constant twiddle factors (almost free in R1CS, $O(n \log n)$ rows in a PLONKish circuit), and a polynomial product can even be checked in $O(n)$ constraints at a random point. So the CPU and FPGA benchmarks of Kyber and NTRU do not translate directly inside of the circuit.** As such, it seems safe to pick the one scheme (between NTRU and Kyber) that better fits the computational model of circuit, and implement it in Halo2.
 
-If we want to stick to NIST's officially selected algorithm (for "political reasons") we can stick to Kyber-512, else, we can use NTRU Prime which [Openssh chose to implement](https://www.openssh.com/txt/release-9.0). These 2 choices look fine from both an implementation and CPU performance perspective. Their algorithmic complexity are very close, so what remains to be seen is whether these constructions can efficiently be implemented in an arithmetic circuit.
+If we want to stick to NIST's officially selected algorithm (e.g. for compliance reasons) we can stick to Kyber-512, else, we can use NTRU Prime which [Openssh chose to implement](https://www.openssh.com/txt/release-9.0). These 2 choices look fine from both an implementation and CPU performance perspective. Their algorithmic complexity are very close, so what remains to be seen is whether these constructions can efficiently be implemented in an arithmetic circuit.
     
 :::info
 See also: https://blog.cloudflare.com/nist-post-quantum-surprise for further reading and benchmarks by Cloudflare.
@@ -462,13 +462,12 @@ Given this, the degrees of the polynomials used by the selected scheme has treme
 
 ## Appendix
 
-## Key Private Encryption Scheme
+### Key privacy (anonymity) for post-quantum encryption
 
 No matter which encryption scheme we use to encrypt the transaction data, we must make sure that the encryption key **cannot be inferred from the ciphertext to ensure user privacy / indistinguishability**. In other words, we must pick a "Key Private" scheme to limit information leakages about the transaction.
 
-- TODO look more into this
----
+This property is called *key privacy*, or *anonymity*: an eavesdropper who sees a ciphertext and a set of public keys should not be able to tell which key it was encrypted under ([Bellare, Boldyreva, Desai and Pointcheval, 2001](https://www.iacr.org/archive/asiacrypt2001/22480568.pdf)). On Zcash, it is what stops an observer from linking an encrypted note to its recipient.
 
-:::warning
-TODO: Check: https://eprint.iacr.org/2024/161.pdf for zk matrix operations - this could be useful for schemes like Kyber which rely on matrix multiplication.
-:::
+For the schemes discussed here, it has been studied in detail since the NIST competition. [Grubbs, Maram and Paterson (Eurocrypt 2022)](https://eprint.iacr.org/2021/708) started a systematic study of anonymity for post-quantum KEMs and the hybrid encryption schemes built from them. [Xagawa (Eurocrypt 2022)](https://iacr.org/archive/eurocrypt2022/132760209/132760209.pdf) showed that NTRU is anonymous in the quantum random oracle model, and [Maram and Xagawa](https://eprint.iacr.org/2022/1696) established the post-quantum anonymity of Kyber and of the hybrid encryption schemes derived from it.
+
+So both families can provide key privacy, but it is a property of the full construction (the KEM, the symmetric encryption and how keys and ciphertexts are encoded), and it must be checked for the exact scheme deployed.

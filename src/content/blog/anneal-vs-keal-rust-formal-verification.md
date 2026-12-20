@@ -5,14 +5,14 @@ date: "2026-12-16"
 authors: ["Antoine Rondelet"]
 ---
 
-Google's [Anneal](https://github.com/google/anneal) and [Keal](/services/formal-verification/keal/), the tool we open-sourced, both bring formal verification of Rust to Lean 4.
+Google's [Anneal](https://github.com/google/anneal) and [Keal](/services/formal-verification/keal/), the tool we open-sourced, both ease the formal verification of Rust codebases with Lean 4.
 
-Same language, same proof assistant. So the obvious question is how they compare, and the short answer is that they solve different problems:
+Both tools take Rust as input and target the same proof assistant. So the obvious question is how they compare, and the short answer is that they solve different problems:
 
 - **Anneal** reasons about what the compiled program does, step by step, memory included. Its main target is `unsafe` Rust.
-- **Keal** extracts Rust into ordinary Lean functions, using Charon and Aeneas, and gives the whole verification project a structure. Its main target is the functional correctness of safe Rust, such as cryptographic code.
+- **Keal** extracts Rust into ordinary Lean functions, using Charon and Aeneas, and gives the whole verification project a structure and a methodology to follow. Its main target is the functional correctness of safe Rust, such as cryptographic code.
 
-This post explains both approaches, what each tool supports today, what happened when we ran Anneal on our own example, and how to choose. It is based on Keal 0.1.0 and Anneal 0.2.0-alpha.18, and both tools are moving quickly.
+This post explains both approaches, what each tool supports today, and how to choose which to use for your formal verification project. This guide is based on Keal 0.1.0 and Anneal 0.2.0-alpha.18, and we will update it as both tools evolve.
 
 ## Anneal vs Keal at a glance
 
@@ -21,7 +21,7 @@ This post explains both approaches, what each tool supports today, what happened
 | **What it is** | A verifier for Rust, with its own model of Rust in Lean | A tool that extracts Rust to Lean and structures the verification project |
 | **How Rust reaches Lean** | Captures the compiler's MIR as data, and runs it in a Lean model of MIR | Charon and Aeneas turn the Rust into pure Lean functions |
 | **What you prove** | Running the code has no undefined behavior, and meets your spec | The extracted function returns what your spec says, without panicking |
-| **`unsafe` Rust** | The main goal. Raw pointers have experimental support | Not extracted: modeled by hand, and recorded as a gap |
+| **`unsafe` Rust** | The main goal. Raw pointers have experimental support | Not extracted: modeled by hand, and recorded as a Rust-to-Lean extraction gap |
 | **Unsupported code** | Refused, with the reason | Listed by name in a gap report, then patched, filled or trusted |
 | **Specs and proofs** | Lean files | Lean files, with Mathlib available |
 | **Platforms** | x86-64 Linux | Linux and macOS |
@@ -30,7 +30,7 @@ This post explains both approaches, what each tool supports today, what happened
 
 ## Two ways to verify Rust in Lean
 
-Lean knows nothing about Rust. Before you can prove anything, the Rust has to be represented in Lean, and how you do that decides what your theorems mean. Our primer calls this [connecting proofs to real code](/blog/what-is-formal-verification/#connecting-proofs-to-real-code).
+Lean, an interactive theorem prover, knows nothing about the Rust program you want to verify. Before you can prove anything, your Rust code has to be represented in Lean, and how you do that decides what your theorems mean. Our primer calls this [connecting proofs to real code](/blog/what-is-formal-verification/#connecting-proofs-to-real-code).
 
 <figure>
 <picture>
@@ -42,19 +42,19 @@ Lean knows nothing about Rust. Before you can prove anything, the Rust has to be
 
 ### How Keal works: extract Rust to Lean functions
 
-Keal orchestrates two existing open-source tools. [Charon](https://github.com/AeneasVerif/charon) lowers Rust to an intermediate language where borrows are explicit. [Aeneas](https://github.com/AeneasVerif/aeneas) turns that into pure Lean functions.
+Keal stands on the shoulders of giants. It orchestrates two existing open-source tools designed and maintained by a community of formal methods researchers. [Charon](https://github.com/AeneasVerif/charon) lowers Rust to an intermediate language where borrows are explicit. [Aeneas](https://github.com/AeneasVerif/aeneas) turns that into pure Lean functions.
 
 The key idea comes from Aeneas: in safe Rust, the borrow checker already rules out the hard aliasing problems, so you can do without pointers and memory altogether. A Rust function becomes a Lean function, and you reason about it as mathematics. Arithmetic that overflows, a failed assertion or an out-of-bounds index all become explicit failures that your proof has to rule out.
 
-Keal adds what a real project needs around that pipeline. It pins the source and the toolchain, records every run, applies the patches you commit for code that does not extract as written, and reports what is still missing.
+Aeneas runs on Charon's output, and together they cannot extract arbitrary Rust to Lean. They only cover a growing subset of safe Rust, which makes large verification projects tedious. Keal adds what a real project needs around that pipeline. It pins the source and the toolchain to specific commits, records every run of all the tools involved in the extraction (making the pipeline trace logs fully auditable), ships with agent skills that help you write patches for the parts of Rust that don't extract well, applies the patches, and reports what may still be missing from the Lean models derived from the Rust code to verify.
 
 ### How Anneal works: model what the compiler sees
 
 Anneal takes the Rust compiler's own intermediate representation, MIR, and records it in Lean as data. It then defines, in Lean, what running MIR means: how each instruction changes the state, how memory is read and written, and what counts as undefined behavior. Your theorem is about running that program.
 
-This is harder to work with, but it can express things that extraction cannot. "This pointer is aligned, live and points to initialized memory" is a statement about memory, so you need a model of memory to say it.
+This is harder to work with, but it can express things that a Rust-to-Lean extraction cannot. "This pointer is aligned, live and points to initialized memory" is a statement about memory, so you need a model of memory to say it.
 
-Google is open about what has to be trusted. Anneal's [README](https://github.com/google/anneal#readme) and [threat model](https://github.com/google/anneal/blob/main/THREAT_MODEL.md) set out which components are trusted and why, and its MIR semantics are tested against `rustc` and Miri. For the basic scalar subset, they are also proved to soundly abstract a reference model of MIR, a pinned version of lean-miri.
+In Anneal's [README](https://github.com/google/anneal#readme) and [threat model](https://github.com/google/anneal/blob/main/THREAT_MODEL.md), Google sets out which components are trusted and why, and its MIR semantics are tested against `rustc` and [Miri](https://github.com/rust-lang/miri). For the basic scalar subset, they are also proved to soundly abstract a reference model of MIR, a pinned version of lean-miri.
 
 ## Does Anneal use Aeneas?
 
@@ -62,7 +62,7 @@ Not anymore. According to its [acknowledgments](https://github.com/google/anneal
 
 The acknowledgments do not say why, but we can see a reason. Aeneas assumes the code it extracts is free of undefined behavior, which is reasonable for safe Rust. Anneal's goal is to prove exactly that for `unsafe` code, so it cannot start by assuming it. Anneal's [design notes](https://github.com/google/anneal/blob/main/docs/trust/mir-correspondence-design.md) make the same argument for not using Aeneas as their reference model.
 
-The two may meet again. Anneal's documentation describes a [planned bridge to Aeneas](https://github.com/google/anneal/blob/main/docs/extending/aeneas-interop-bridge.md): verify the safe code through Aeneas, verify the `unsafe` functions it calls with Anneal, and join the two proofs in Lean. It is a design, not a shipped feature, but we think it is the right direction. In a Keal project, an `unsafe` function is a gap that you fill by hand and then trust. A bridge like this could turn that trust into a proof.
+That being said, the two may still work together. Anneal's documentation describes a [planned bridge to Aeneas](https://github.com/google/anneal/blob/main/docs/extending/aeneas-interop-bridge.md): verify the safe code through Aeneas, verify the `unsafe` functions it calls with Anneal, and join the two proofs in Lean. It is a design, not a shipped feature, but we think it is the right direction. In a Keal project, an `unsafe` function is a gap that you fill by hand and then trust. A bridge like this could turn that trust into a proof.
 
 ## What each tool supports today
 
@@ -91,9 +91,9 @@ The extraction approach itself has been used at scale. A [2026 paper](https://ar
 
 We installed the published `cargo-anneal` 0.2.0-alpha.18 on x86-64 Linux and tried three things.
 
-**1. Anneal's own examples.** Its starter example proves that a function returns zero. It verified, and when we changed the Rust to return one, the same proof was rejected, as it should be.
+**1. Anneal's own examples.** Its [starter example](https://github.com/google/anneal/tree/main/trusted/cargo-anneal/assets/scalar) proves that a function returns zero. It verified, and when we changed the Rust to return one, the same proof was rejected, as it should be.
 
-The more interesting example is this function:
+The more interesting example is the [starter for its experimental profile](https://github.com/google/anneal/tree/main/trusted/cargo-anneal/assets/profile_v2), which `cargo anneal init --profile v2` creates, for this function:
 
 ```rust
 pub unsafe fn load_u32(p: *const u32) -> u32 {
@@ -145,9 +145,9 @@ theorem compress_spec (x : FieldElement) (d : U8) (hx : x.val < Fips203.q) (hd1 
     FieldElement.compress x d ⦃ r => r.val = Fips203.compress d.val x.val ⦄
 ```
 
-Its proof is about ten lines, on top of Mathlib and Aeneas's tactics. The proof file for Anneal's one-line `load_u32` is around 200 lines, because it works through memory and execution states explicitly.
+Its proof is about ten lines, on top of Mathlib and Aeneas's tactics. The [proof file](https://github.com/google/anneal/blob/main/trusted/cargo-anneal/assets/profile_v2/Proof.lean) for Anneal's one-line `load_u32` is over 200 lines, because it works through memory and execution states explicitly.
 
-That is not a like-for-like comparison: the two proofs establish different things, and Anneal's proof tooling is young. But it shows the trade-off. Modeling memory gives you more to say, and more to prove.
+That is not a like-for-like comparison: the two proofs establish different things, and Anneal's proof tooling is young. But it shows the trade-off. **Modeling memory gives you more to say, and more to prove.**
 
 ## What you have to trust
 
@@ -159,7 +159,7 @@ Every verification effort rests on a trusted computing base, and [leaving it vag
 | **Hand-written parts** | Assumptions, such as for FFI and inline assembly | Fills and axioms, listed in the gap report |
 | **Your specification** | Yes | Yes |
 | **Lean's kernel and the Rust compiler** | Yes | Yes |
-| **What you get to review** | A receipt for each verification | The gap report, and a record of every extraction run |
+| **What you get to review** | A receipt for each verification | The gap report, and a record of every extraction run and the patches, if any |
 
 Anneal goes further on one point that will matter more and more: untrusted proofs. If an AI agent writes your proofs, you need to be sure it cannot cheat. Anneal runs Lean in a sandbox and audits the result for tricks that get around the kernel. Keal's checks are lighter: CI re-runs the extraction, rebuilds the proofs and bans `native_decide`, and you list the axioms behind a theorem with `#print axioms`.
 

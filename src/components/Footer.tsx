@@ -33,6 +33,7 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-4">Resources</h3>
             <ul className="space-y-3">
               <li><Link href="/zsa-hub/" className="text-gray-400 hover:text-white">Zcash Shielded Assets</Link></li>
+              <li><Link href="/open-source/" className="text-gray-400 hover:text-white">Open Source</Link></li>
               <li><Link href="/blog/" className="text-gray-400 hover:text-white">Blog</Link></li>
               <li><Link href="https://zkproof.org/" rel={linkRel('https://zkproof.org/')} className="text-gray-400 hover:text-white">ZKProof Standards</Link></li>
             </ul>

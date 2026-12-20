@@ -162,6 +162,12 @@ export default function Research() {
               {darpa.title}
             </h2>
             <p className="text-lg text-gray-600 mb-8">{darpa.description}</p>
+            <Link
+              href={darpa.linkHref}
+              className="inline-block bg-[#38b1df] text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-[#2c97c2] transition-colors"
+            >
+              {darpa.linkText} →
+            </Link>
           </div>
         </div>
       </section>

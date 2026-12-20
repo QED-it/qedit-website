@@ -18,7 +18,7 @@ zkproof:
   eyebrow: "Standardization"
   title: "We co-founded ZKProof"
   image: "/images/logos/zkproof.png"
-  description: "ZKProof is the open, industry-and-academia initiative standardizing the use of zero-knowledge proofs. QEDIT was a founding contributor and remains active in the effort, helping define the references and best practices the field builds on. It is a direct expression of how we work: rigorous, open, and aimed at making advanced cryptography usable in practice."
+  description: "ZKProof is the open, industry-and-academia initiative standardizing the use of zero-knowledge proofs. QEDIT was a founding contributor and remains active in the effort, helping define the references and best practices the field builds on. Our zkInterface standard for zero-knowledge proof interoperability came out of this work. It is a direct expression of how we work: rigorous, open, and aimed at making advanced cryptography usable in practice."
   linkText: "Visit ZKProof.org"
   linkHref: "https://zkproof.org/"
 
@@ -52,7 +52,9 @@ ecosystems:
 darpa:
   eyebrow: "Government-funded research"
   title: "Advancing zero-knowledge proofs with DARPA"
-  description: "QEDIT partnered with Galois on Project Fromager, part of DARPA's SIEVE program, which advances zero-knowledge proofs for high-assurance applications such as proving that a vulnerability exists, or that software meets a safety guarantee, without revealing the underlying details. QEDIT was awarded $2 million of the $12.6 million contract, working alongside Galois and academic partners. The program also targeted post-quantum security and the efficiency of ZK proofs at scale."
+  description: "QEDIT partnered with Galois on Project Fromager, part of DARPA's SIEVE program, which advances zero-knowledge proofs for high-assurance applications such as proving that a vulnerability exists, or that software meets a safety guarantee, without revealing the underlying details. QEDIT was awarded $2 million of the $12.6 million contract, working alongside Galois and academic partners. The program also targeted post-quantum security and the efficiency of ZK proofs at scale. For SIEVE, we built and maintained zkInterface IR, the open-source toolbox for the program's common format for zero-knowledge statements."
+  linkText: "About zkInterface IR"
+  linkHref: "/services/protocol-design/zkinterface-ir/"
 
 closing:
   title: "Have a research problem worth solving?"

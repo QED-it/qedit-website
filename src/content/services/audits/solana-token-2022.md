@@ -10,6 +10,10 @@ report: ""
 order: 2
 ---
 
+:::info
+**Follow-up: formal verification.** We are now proving the zk-sdk verifiers behind confidential transfers correct in Lean 4. Read about our [formal verification of Solana's zk-sdk](/services/formal-verification/solana-zk-sdk/).
+:::
+
 ## Background
 
 Solana's Token-2022 Program, through the Confidential Transfer extensions, enables users to transact with encrypted balance amounts while preserving blockchain transaction verifiability through appropriate cryptographic schemes. Specifically, the extension employs twisted ElGamal encryption, sigma protocols for proving algebraic relationships, and Bulletproof-based range proofs to establish transaction validity without revealing actual amounts.

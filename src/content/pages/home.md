@@ -71,16 +71,16 @@ work:
       types: ["Audit"]
       description: "Security audit of Solana's confidential token extension."
       link: "/services/audits/solana-token-2022"
+    - title: "Solana zk-sdk in Lean 4"
+      context: "Solana"
+      types: ["Formal Verification", "Open Source"]
+      description: "Machine-checked proofs that the verifiers behind confidential transfers are correct."
+      link: "/services/formal-verification/solana-zk-sdk"
     - title: "Zcash Shielded Assets (ZSAs)"
       context: "Zcash"
       types: ["Protocol", "Implementation"]
       description: "Designed the protocol bringing arbitrary assets to Zcash, plus a decentralized ZSA swap."
       link: "/zsa-hub"
-    - title: "Sapling"
-      context: "Zcash"
-      types: ["Audit"]
-      description: "Audit of the Sapling shielded-transaction protocol."
-      link: "/services/audits/sapling"
     - title: "Digital Shekel"
       context: "Bank of Israel"
       types: ["Protocol"]

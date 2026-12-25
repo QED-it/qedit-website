@@ -1,13 +1,18 @@
 ---
 title: "Open-source cryptography and formal verification"
 metaTitle: "Open Source - Zero-Knowledge, Zcash and Rust Formal Verification Tools"
-description: "QEDIT's open-source projects: Keal for formal verification of Rust in Lean 4, the zkInterface and zkInterface IR standards for zero-knowledge proof interoperability, and the Zcash Shielded Assets implementation."
+description: "QEDIT's open-source projects: Keal for formal verification of Rust in Lean 4, Lean 4 proofs of Solana's zk-sdk, the zkInterface and zkInterface IR standards for zero-knowledge proof interoperability, and the Zcash Shielded Assets implementation."
 projects:
   - name: "Keal"
     description: "Formal verification of Rust in Lean 4, built on Charon and Aeneas."
     url: "https://qed-it.com/services/formal-verification/keal/"
     repo: "https://github.com/QED-it/keal"
     language: "Python"
+  - name: "zk-sdk-verification"
+    description: "Lean 4 proofs that the verifiers of Solana's zk-sdk, behind Token-2022 confidential transfers, are correct."
+    url: "https://qed-it.com/services/formal-verification/solana-zk-sdk/"
+    repo: "https://github.com/QED-it/zk-sdk-verification"
+    language: "Lean"
   - name: "zkInterface"
     description: "A standard and toolkit for interoperability between zero-knowledge proof systems, based on R1CS."
     url: "https://qed-it.com/services/protocol-design/zk-interface/"
@@ -20,7 +25,7 @@ projects:
     language: "Rust"
 faq:
   - question: "Are QEDIT's projects open source?"
-    answer: "Yes. Keal is released under the Apache 2.0 license, and zkInterface and zkInterface IR under the MIT license. Our Zcash Shielded Assets work is developed in public forks of the Zcash libraries."
+    answer: "Yes. Keal and zk-sdk-verification are released under the Apache 2.0 license, and zkInterface and zkInterface IR under the MIT license. Our Zcash Shielded Assets work is developed in public forks of the Zcash libraries."
   - question: "Can I contribute?"
     answer: "Yes. Issues and pull requests are welcome on Keal, which is under active development. zkInterface and zkInterface IR are stable and no longer actively developed, but their code and specifications remain available."
   - question: "Can QEDIT help us use these tools?"
@@ -36,6 +41,12 @@ We build on open-source cryptography and formal methods, and we publish our own 
 Keal is our latest release and is under active development. Its tutorial verifies functions from an ML-KEM implementation against the FIPS 203 standard.
 
 - [About Keal](/services/formal-verification/keal/) · [GitHub](https://github.com/QED-it/keal) · [Formal verification services](/services/formal-verification/)
+
+## Formal verification of Solana's zk-sdk
+
+[zk-sdk-verification](/services/formal-verification/solana-zk-sdk/) holds our Lean 4 proofs that the verifiers of [Solana's zk-sdk](https://github.com/solana-program/zk-elgamal-proof), the cryptography behind Token-2022 confidential transfers, compute exactly their documented checks. The Rust is translated to Lean with Charon and Aeneas, and every gap, patch and assumption is on the record. The encryption core and the sigma-proof verifiers are proven, and the range-proof verifier is in progress.
+
+- [About the project](/services/formal-verification/solana-zk-sdk/) · [GitHub](https://github.com/QED-it/zk-sdk-verification) · [Releases](https://github.com/QED-it/zk-sdk-verification/releases)
 
 ## zkInterface: zero-knowledge proof interoperability
 

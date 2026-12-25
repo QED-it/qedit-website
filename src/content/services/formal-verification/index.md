@@ -41,6 +41,8 @@ A verification engagement is a cryptography problem before it is a proof-enginee
 
 We then connect the formal model back to the real codebase, building the extraction and checking workflow that keeps the proof tied to the implementation it is meant to be about. For Rust, one of the tools we use to structure and automate that workflow is [Keal](/services/formal-verification/keal/), which we have open-sourced. Where repetitive proof work can be accelerated with automation and LLM-assisted proof engineering, we use it — without weakening review standards.
 
+Our [formal verification of Solana's zk-sdk](/services/formal-verification/solana-zk-sdk/) shows this method end to end: the Rust verifiers behind Token-2022 confidential transfers, translated to Lean and proven correct against the protocol math, in the open.
+
 We also review existing verification work: the specification, the axioms, the model and the trusted computing base. Our post on [formal verification pitfalls](/blog/formal-verification-pitfalls/) covers what such a review looks for.
 
 ## The team

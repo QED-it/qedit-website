@@ -86,7 +86,7 @@ Keal inherits its coverage from Aeneas, which handles [a subset of safe Rust](ht
 - **Dependencies are opaque by default,** so you can verify part of a large crate without extracting everything it uses.
 - **Commands and file layouts may still change,** as this is a first release.
 
-The extraction approach itself has been used at scale. A [2026 paper](https://arxiv.org/abs/2609.15648) by researchers from Microsoft, Google, Inria and CMU describes verifying Rust cryptography in Microsoft's SymCrypt, including SHA-3 and ML-KEM, with Aeneas and Lean.
+The extraction approach itself has been used at scale. A [2026 paper](https://arxiv.org/abs/2609.15648) by researchers from Microsoft, Google, Inria and CMU describes verifying Rust cryptography in Microsoft's SymCrypt, including SHA-3 and ML-KEM, with Aeneas and Lean. We use the same approach in our [formal verification of Solana's zk-sdk](/services/formal-verification/solana-zk-sdk/), the cryptography behind Token-2022 confidential transfers.
 
 ## Trying both on the same code
 

@@ -8,19 +8,23 @@ export default function RelatedPosts({
   posts,
   links = [],
   tone = 'white',
+  containerClassName = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20',
+  titleClassName = 'text-2xl md:text-3xl font-semibold text-gray-900',
 }: {
   title: string;
   posts: Post[];
   links?: { href: string; text: string }[];
   tone?: 'white' | 'gray';
+  containerClassName?: string;
+  titleClassName?: string;
 }) {
   if (posts.length === 0) return null;
 
   return (
     <section className={`${tone === 'gray' ? 'bg-gray-50' : 'bg-white'} border-t border-gray-100`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className={containerClassName}>
         <div className="flex flex-wrap items-baseline justify-between gap-4 mb-10">
-          <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">{title}</h2>
+          <h2 className={titleClassName}>{title}</h2>
           <div className="flex flex-wrap gap-6">
             {links.map((l) => (
               <Link key={l.href} href={l.href} className="text-[#38b1df] font-medium hover:underline">

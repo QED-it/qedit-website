@@ -115,6 +115,9 @@ tools:
       repo: "https://github.com/QED-it/zkinterface"
       repoText: "View on GitHub"
 
+blog:
+  title: "Latest articles on formal verification and applied cryptography"
+  limit: 3
 zsaHub:
   title: "The home of Zcash Shielded Assets"
   description: "We designed ZSAs and the protocol that lets arbitrary assets move privately on Zcash. The ZSA Hub is the reference for the specs, the swap protocol, talks, and everything we're building next."

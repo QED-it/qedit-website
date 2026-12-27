@@ -25,7 +25,12 @@ We know this code well: we [audited Token-2022 confidential transfers](/services
 
 ## What we prove: verifier correctness of the zk-sdk in Lean 4
 
-The work proves **verifier correctness**, the property that a [formal verification](/blog/what-is-formal-verification/) of a proof system's code should start with. For each verifier, we prove in Lean 4 that it accepts a proof exactly when the algebraic checks documented for that proof hold, with its identity-point guards in force, and that honest proofs are accepted except with negligible probability. These theorems are about the Rust code itself, through its translation to Lean.
+The work proves **verifier correctness**, the property that a [formal verification](/blog/what-is-formal-verification/) of a proof system's code should start with. For each verifier, we prove two things in Lean 4:
+
+- **Correctness.** The verifier accepts a proof if and only if the algebraic checks documented for that proof hold, including its checks that some points are not the identity.
+- **Completeness.** An honest proof is accepted, except with negligible probability. The exception is real: the sdk's provers do not avoid an identity commitment, which most verifiers reject, so a very unlucky draw of random scalars gives an honest proof that fails. We report this in our [findings](#what-formal-verification-found-in-the-zk-sdk).
+
+These theorems are about the Rust code itself, through its translation to Lean.
 
 | Milestone | What is proven | Status |
 | --- | --- | --- |
@@ -35,7 +40,7 @@ The work proves **verifier correctness**, the property that a [formal verificati
 
 We are explicit about the limits. Soundness of the proof systems, confidentiality of amounts, and zero knowledge are **named assumptions**, not theorems. So are the curve arithmetic, the transcript sponge and the HMAC-SHA512 key derivation. The complete list is in the [scope of record](https://github.com/QED-it/zk-sdk-verification/blob/master/docs/zk-sdk-scope.md), and the proofs cannot silently depend on anything outside it.
 
-This boundary is deliberate. A soundness bug like the one in the June 2025 post-mortem is a verifier that does not check what the protocol says it should. Verifier correctness is exactly the property that rules that out, for the code that actually runs.
+This boundary is deliberate. The June 2025 bug was in the code, not in the protocol: the verifier did not hash everything the protocol requires. Verifier correctness catches this kind of bug, because it proves that the deployed code checks exactly what the protocol specifies.
 
 ## Our methodology: formal verification of Rust cryptography in Lean
 
@@ -81,13 +86,11 @@ The on-chain verifiers we have proven so far compute exactly their documented ch
 
 Each one surfaced while stating a precise theorem or trying to prove it. That is a useful side effect of formal verification: it forces every assumption into the open. It is also why formal verification and audits work best together, as we explain in [formal verification or security audit?](/blog/formal-verification-vs-security-audit/)
 
-## lean-svm vs verifying existing Rust: two ways to use Lean on Solana
+## lean-svm and the zk-sdk: Solana programs vs native validator code
 
-[lean-svm](https://github.com/aeyakovenko/lean-svm) is a recent project that compiles Lean 4 programs directly to Solana sBPF. Developers write an on-chain program in Lean, prove properties such as lamport conservation in Lean, and compile the same definitions to a small binary. It is a promising direction: new programs that are verified by construction.
+[lean-svm](https://github.com/aeyakovenko/lean-svm) compiles Lean 4 programs to sBPF, the bytecode that Solana programs run as on the Solana Virtual Machine (SVM). You write an on-chain program in Lean, prove its properties in Lean, and deploy the compiled binary.
 
-Our work solves a different problem. The zk-sdk already exists, is written in Rust, and secures confidential balances today. Rewriting it is not realistic, so we verify the Rust that is deployed. Its verifiers are compiled natively into the validator and never run as sBPF, which is why we work on the Rust source, upstream of any compiler.
-
-The two approaches are complementary. lean-svm helps teams write new programs that come with proofs. Our approach brings proofs to critical code that was written without them.
+That does not apply to the zk-sdk. Its verifiers are not an SVM program. They are Rust, compiled into the validator binary itself as the native ZK ElGamal Proof program, and they never run on the SVM. So we verify the Rust source directly, by translating it to Lean.
 
 ## Next: formal verification of Token-2022 confidential transfers
 

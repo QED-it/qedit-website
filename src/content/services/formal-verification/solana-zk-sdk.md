@@ -25,10 +25,7 @@ We know this code well: we [audited Token-2022 confidential transfers](/services
 
 ## What we prove: verifier correctness of the zk-sdk in Lean 4
 
-The work proves **verifier correctness**, the property that a [formal verification](/blog/what-is-formal-verification/) of a proof system's code should start with. For each verifier, we prove two things in Lean 4:
-
-- **Correctness.** The verifier accepts a proof if and only if the algebraic checks documented for that proof hold, including its checks that some points are not the identity.
-- **Completeness.** An honest proof is accepted, except with negligible probability. The exception is real: the sdk's provers do not avoid an identity commitment, which most verifiers reject, so a very unlucky draw of random scalars gives an honest proof that fails. We report this in our [findings](#what-formal-verification-found-in-the-zk-sdk).
+The work proves **verifier correctness**, the property that a [formal verification](/blog/what-is-formal-verification/) of a proof system's code should start with. For each verifier, we prove in Lean 4 that it accepts a proof if and only if the algebraic checks documented for that proof hold, including its checks that some points are not the identity.
 
 These theorems are about the Rust code itself, through its translation to Lean.
 
@@ -58,7 +55,7 @@ Some Rust falls outside what Aeneas supports. Nothing is lost silently. Each gap
 - **A patch to the generated Lean** ([`patches/post`](https://github.com/QED-it/zk-sdk-verification/tree/master/patches/post)), reviewed like any other code.
 - **A hand-written model**, with a refinement proof where possible and a differential test where not.
 
-### Specifications written from the protocol math, not the code
+### Specifications are written from the protocol math, not the code
 
 Theorem statements are written by people, from the protocol math and the documented design, and never from the Rust. This is what makes the proofs meaningful: they check the code against the intended protocol, not against itself. Specifying from the code is how verification ends up [proving the wrong theorem](/blog/formal-verification-pitfalls/#4-proving-the-wrong-theorem).
 
@@ -96,6 +93,6 @@ That does not apply to the zk-sdk. Its verifiers are not an SVM program. They ar
 
 The next step is A3, the Bulletproofs range-proof verifier, the largest single piece of the zk-sdk. We also [audit cryptographic code](/services/audits/), and the two kinds of work inform each other.
 
-Beyond the zk-sdk, the same method applies to the Token-2022 code that uses it. Some of the most serious issues in our [confidential transfer audit](/services/audits/solana-token-2022/) were not in the cryptography but in how it composes with the rest of the token program, such as confidential transfers bypassing a permanent delegate. Proving that the right proofs are bound to the right accounts, and that the token's invariants hold alongside the other Token-2022 extensions, is where formal verification can add the most next.
+Beyond the zk-sdk, the same method applies to the Token-2022 code that uses it. Some of the most serious issues in our [confidential transfer audit](/services/audits/solana-token-2022/) were not in the cryptography but in how it composes with the rest of the token program, such as confidential transfers bypassing a permanent delegate. Proving that the right proofs are bound to the right accounts, and that the token's invariants hold alongside the other Token-2022 extensions, is the natural next target for formal verification.
 
 If you run critical Rust or cryptographic code on Solana or elsewhere, read about our [formal verification services](/services/formal-verification/) or [get in touch](/contact-us/).

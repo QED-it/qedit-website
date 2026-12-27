@@ -2,6 +2,7 @@
 title: "Post-quantum encryption for Zcash: NTRU vs Kyber (ML-KEM) in zero-knowledge circuits"
 description: "How NTRU and Kyber (ML-KEM) compare for post-quantum encryption of Zcash transaction data, and what each costs inside a zero-knowledge circuit such as Halo2."
 date: "2024-09-30"
+updated: "2026-12-27"
 authors: ["Antoine Rondelet"]
 topics: ["Post-quantum cryptography", "Zero-knowledge proofs"]
 ---

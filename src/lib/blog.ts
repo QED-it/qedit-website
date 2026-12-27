@@ -9,6 +9,7 @@ export interface Post {
   title: string;
   description: string;
   date: string;
+  updated?: string; // last substantive revision, if after `date`
   authors: string[];
   image?: string;
   topics: string[];
@@ -22,6 +23,7 @@ function readPost(slug: string): Post {
     title: data.title,
     description: data.description,
     date: data.date,
+    updated: data.updated,
     authors: data.authors ?? [],
     image: data.image,
     topics: data.topics ?? [],

@@ -11,7 +11,7 @@ order: 2
 ---
 
 :::info
-**Follow-up: formal verification.** We are now proving the zk-sdk verifiers behind confidential transfers correct in Lean 4. Read about our [formal verification of Solana's zk-sdk](/services/formal-verification/solana-zk-sdk/).
+**Follow-up: formal verification.** We followed this audit with a formal verification, in Lean 4, of the zk-sdk verifiers behind confidential transfers. Read about our [formal verification of Solana's zk-sdk](/services/formal-verification/solana-zk-sdk/).
 :::
 
 ## Background

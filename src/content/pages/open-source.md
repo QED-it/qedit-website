@@ -44,7 +44,7 @@ Keal is our latest release and is under active development. Its tutorial verifie
 
 ## Formal verification of Solana's zk-sdk
 
-[zk-sdk-verification](/services/formal-verification/solana-zk-sdk/) holds our Lean 4 proofs that the verifiers of [Solana's zk-sdk](https://github.com/solana-program/zk-elgamal-proof), the cryptography behind Token-2022 confidential transfers, compute exactly their documented checks. The Rust is translated to Lean with Charon and Aeneas, and every gap, patch and assumption is on the record. The encryption core and the sigma-proof verifiers are proven, and the range-proof verifier is in progress.
+[zk-sdk-verification](/services/formal-verification/solana-zk-sdk/) holds our Lean 4 proofs that the verifiers of [Solana's zk-sdk](https://github.com/solana-program/zk-elgamal-proof), the cryptography behind Token-2022 confidential transfers, compute exactly their documented checks. The Rust is translated to Lean with Charon and Aeneas, and every gap, patch and assumption is on the record. Each milestone is published as a [release](https://github.com/QED-it/zk-sdk-verification/releases).
 
 - [About the project](/services/formal-verification/solana-zk-sdk/) · [GitHub](https://github.com/QED-it/zk-sdk-verification) · [Releases](https://github.com/QED-it/zk-sdk-verification/releases)
 

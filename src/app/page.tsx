@@ -4,6 +4,8 @@ import Link from 'next/link';
 import type { HomePageContent } from '@/types/blocks';
 import CapabilityIcon, { type CapabilityIconName } from '@/components/CapabilityIcon';
 import { linkRel } from '@/lib/links.mjs';
+import RelatedPosts from '@/components/RelatedPosts';
+import { getPosts } from '@/lib/blog';
 
 const CONTAINER = 'max-w-[1200px] mx-auto px-6 min-[860px]:px-10';
 
@@ -56,7 +58,8 @@ const BADGE_TONE_NEUTRAL = 'bg-[#EEF1F3] text-[#39434A]';
 
 export default function Home() {
   const { data } = getMarkdownData<HomePageContent>('pages', 'home.md');
-  const { hero, trustedBy, capabilities, work, tools, zsaHub, closing } = data;
+  const { hero, trustedBy, capabilities, work, tools, zsaHub, blog, closing } = data;
+  const posts = blog ? getPosts().slice(0, blog.limit ?? 3) : [];
 
   return (
     <>
@@ -275,6 +278,17 @@ export default function Home() {
             </div>
           </div>
         </section>
+      )}
+
+      {/* Latest blog posts */}
+      {blog && (
+        <RelatedPosts
+          title={blog.title}
+          posts={posts}
+          tone="gray"
+          containerClassName={`${CONTAINER} py-[104px]`}
+          titleClassName="font-display font-bold text-[32px] min-[860px]:text-[44px] leading-[1.15] tracking-[-0.02em] text-[#1E252B] max-w-[760px]"
+        />
       )}
 
       {/* ZSA Hub spotlight */}

@@ -158,7 +158,13 @@ export interface HomePageContent {
   work: WorkContent;
   tools?: ToolsContent;
   zsaHub: ZsaHubContent;
+  blog?: HomeBlogContent;
   closing: ClosingCtaContent;
+}
+
+export interface HomeBlogContent {
+  title: string;
+  limit?: number;
 }
 
 // Research page specific blocks

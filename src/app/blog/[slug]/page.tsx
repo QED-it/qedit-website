@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: { params: Params }) {
       description: post.description,
       url,
       publishedTime: post.date,
+      ...(post.updated && { modifiedTime: post.updated }),
       authors: post.authors,
       images,
     },
@@ -79,6 +80,7 @@ export default async function PostPage({ params }: { params: Params }) {
             headline: post.title,
             description: post.description,
             datePublished: post.date,
+            dateModified: post.updated ?? post.date,
             author: post.authors.map((name) => ({ '@type': 'Person', name })),
             publisher: { '@type': 'Organization', name: 'QEDIT' },
             mainEntityOfPage: `https://qed-it.com/blog/${slug}/`,
@@ -93,6 +95,7 @@ export default async function PostPage({ params }: { params: Params }) {
 
         <p className="text-xs uppercase tracking-widest text-[#38b1df] font-medium mt-8 mb-2">
           {formatDate(post.date)}
+          {post.updated && <> · Updated {formatDate(post.updated)}</>}
         </p>
         <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-gray-900 mb-4 max-w-4xl">
           {post.title}

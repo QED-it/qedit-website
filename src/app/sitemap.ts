@@ -110,7 +110,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Blog posts (/blog/<slug>/)
     ...getPosts().map((post) => ({
       url: url(baseUrl, `/blog/${post.slug}`),
-      lastModified: new Date(post.date),
+      lastModified: new Date(post.updated ?? post.date),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
